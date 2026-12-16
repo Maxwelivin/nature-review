@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>從冰到水蒸氣｜水的加熱曲線與分子運動</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f4f8fd;
+    --white: #fff;
+    --ink: #102344;
+    --muted: #516683;
+    --line: #dce6f1;
+    --blue: #225add;
+    --stage: #3768e3;
+    --ice: #4f7feb;
+    --liquid: #087f86;
+    --vapour: #a45080;
+    --shadow: 0 9px 25px #2349780b;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+    font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); }
+  button, input, select { font: inherit; }
+  button, select { cursor: pointer; }
+  button { color: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #3579ef; outline-offset: 3px; }
+  button:disabled { cursor: default; opacity: .42; }
+  button, select, input { -webkit-tap-highlight-color: transparent; }
+  .app { max-width: 1392px; padding: 36px 42px 28px; margin: 0 auto; }
+  .site-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+  .site-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 5px; color: #2859bd; font-size: .83rem; font-weight: 750; letter-spacing: .08em; }
+  .brand-mark { position: relative; display: inline-block; width: 21px; height: 17px; }
+  .brand-mark i { position: absolute; display: block; border-radius: 50%; background: #225add; width: 10px; height: 10px; left: 5.5px; top: 6px; }
+  .brand-mark::before, .brand-mark::after { position: absolute; content: ''; border-radius: 50%; background: #79a9ff; width: 7px; height: 7px; top: 1px; }
+  .brand-mark::before { left: 1px; }
+  .brand-mark::after { right: 1px; }
+  h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.05em; line-height: 1.13; }
+  .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+  .projector, .secondary, .speed, .icon-button {
+    border: 1px solid #d5e1ef; border-radius: 9px; background: #fff; padding: 8px 12px;
+    font-size: .86rem; font-weight: 700; white-space: nowrap;
+  }
+  .projector:hover, .secondary:hover, .icon-button:hover:not(:disabled) { background: #edf4ff; border-color: #b5c9ed; }
+  .projector { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; }
+  .expand-icon { width: 13px; height: 13px; display: inline-block; border: 2px solid currentColor; border-radius: 3px; }
+  .site-meta { display: grid; justify-items: end; gap: 9px; flex: none; }
+  .conditions { color: var(--muted); font-size: .79rem; white-space: nowrap; }
+  .stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 15px; }
+  .stage {
+    --tab: #3768e3;
+    display: flex; align-items: center; gap: 10px; text-align: left; min-height: 62px;
+    background: var(--white); border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px;
+    transition: background-color .15s, border-color .15s;
+  }
+  .stage:hover { border-color: var(--tab); }
+  .stage[aria-pressed="true"] { background: color-mix(in srgb, var(--tab) 8%, white); border-color: var(--tab); }
+  .stage-letter {
+    display: grid; place-items: center; flex: 0 0 31px; height: 31px; border-radius: 8px;
+    background: color-mix(in srgb, var(--tab) 11%, white); color: var(--tab); font-weight: 800;
+  }
+  .stage[aria-pressed="true"] .stage-letter { background: var(--tab); color: #fff; }
+  .stage-name { display: block; font-size: .91rem; font-weight: 780; line-height: 1.2; white-space: nowrap; }
+  .stage-temp { display: block; font-size: .76rem; color: var(--muted); margin-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .workbench { display: grid; grid-template-columns: minmax(0, 1.47fr) minmax(0, 1fr); gap: 15px; align-items: stretch; }
+  .card { border: 1px solid var(--line); border-radius: 16px; background: var(--white); box-shadow: var(--shadow); min-width: 0; overflow: hidden; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 17px 10px; }
+  h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.018em; line-height: 1.35; }
+  .micro { color: #f0f7ff; background: #102441; border-color: #183455; }
+  .micro .card-head { padding-bottom: 11px; }
+  .micro-controls { display: flex; gap: 6px; }
+  .micro-control {
+    background: #182e4d; border: 1px solid #3d5676; color: #bed1ec; padding: 5px 9px;
+    border-radius: 8px; font-size: .75rem; font-weight: 700; white-space: nowrap;
+  }
+  .micro-control:hover, .micro-control[aria-pressed="true"] { background: #274d77; border-color: #81acf0; color: #fff; }
+  .chamber { position: relative; margin: 0 13px; overflow: hidden; border-radius: 10px; border: 1px solid #345171; background: #0b1b33; }
+  #scene { width: 100%; aspect-ratio: 640 / 274; display: block; }
+  .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 15px; padding: 9px 17px 11px; font-size: .74rem; color: #c4d3e8; }
+  .key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .molecule-key { position: relative; display: inline-block; width: 19px; height: 14px; }
+  .molecule-key i { position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #79bcff; }
+  .molecule-key::before, .molecule-key::after { position: absolute; content: ''; width: 6px; height: 6px; border-radius: 50%; top: 2px; background: #d9edff; }
+  .molecule-key::before { left: 1px; }
+  .molecule-key::after { right: 1px; }
+  .dash-key { width: 17px; border-top: 2px dashed #a2bddb; }
+  .tracked-key { width: 12px; height: 12px; border: 1.5px solid #ffd584; border-radius: 50%; }
+  .bubble-key { width: 13px; height: 13px; border: 1.5px solid #ecaee1; border-radius: 50%; }
+  .plot-card { display: flex; flex-direction: column; }
+  .plot-card .card-head { padding-bottom: 5px; }
+  .axis-switch { display: flex; align-items: center; padding: 2px; gap: 2px; border-radius: 8px; background: #edf2fa; white-space: nowrap; }
+  .axis-switch button { border: 0; padding: 4px 8px; border-radius: 6px; background: transparent; color: #445a7a; font-size: .74rem; font-weight: 700; }
+  .axis-switch button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 5px #223a6426; color: #194dad; }
+  .readout { display: flex; align-items: center; gap: 13px; margin: 0 17px; min-height: 45px; }
+  .readout strong { color: var(--stage); font-size: 2rem; line-height: 1; font-weight: 800; letter-spacing: -.065em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .readout strong span { font-size: .95rem; letter-spacing: normal; margin-left: 3px; }
+  .readout-phase { font-size: .8rem; min-width: 0; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; }
+  .readout-phase b { color: var(--ink); font-size: .85rem; }
+  .curve-container { flex: 1; min-height: 202px; position: relative; margin: 0 10px; }
+  #curve { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: pan-y; cursor: ew-resize; }
+  .axis-note { font-size: .73rem; color: var(--muted); margin: 0 17px 9px; text-align: center; }
+  .phase-meter { border-top: 1px solid #edf2f8; padding: 8px 17px 10px; }
+  .phase-bar { display: flex; height: 6px; background: #edf2f8; overflow: hidden; border-radius: 6px; }
+  .phase-bar i { width: 0; }
+  .phase-bar i:nth-child(1), .ice-dot { background: var(--ice); }
+  .phase-bar i:nth-child(2), .liquid-dot { background: var(--liquid); }
+  .phase-bar i:nth-child(3), .vapour-dot { background: var(--vapour); }
+  .phase-labels { display: flex; justify-content: space-between; gap: 5px; margin-top: 6px; font-size: .73rem; color: #405571; font-variant-numeric: tabular-nums; }
+  .phase-labels i { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; vertical-align: 1px; }
+  .transport { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 15px; margin-top: 13px; padding: 11px 14px; }
+  .transport-main, .transport-other { display: flex; align-items: center; gap: 6px; }
+  .primary {
+    min-height: 39px; border: 1px solid #225add; padding: 7px 11px; border-radius: 9px; background: #225add;
+    color: #fff; font-size: .86rem; font-weight: 760; min-width: 109px; white-space: nowrap;
+  }
+  .primary:hover { background: #1349c0; }
+  .play-icon { display: inline-block; margin-right: 5px; font-size: .74em; width: 12px; }
+  .icon-button { width: 32px; min-height: 36px; padding: 4px; font-size: 1.12rem; }
+  .secondary, .speed { min-height: 36px; }
+  .speed { padding: 4px 7px; color: #263d61; }
+  .scrubber { display: grid; gap: 1px; min-width: 0; }
+  .scrub-label { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: var(--muted); font-size: .72rem; line-height: 1.25; }
+  #progress { margin: 0; width: 100%; accent-color: var(--blue); cursor: ew-resize; min-height: 18px; }
+  .observation { display: grid; grid-template-columns: 1.5fr 1fr; margin-top: 13px; }
+  .what, .energy { padding: 14px 17px 15px; }
+  .what { border-left: 4px solid var(--stage); padding-left: 14px; }
+  .energy { border-left: 1px solid #e4edf7; background: #f7faff; }
+  .observation p { margin: 5px 0 0; font-size: .9rem; color: #394e6d; line-height: 1.62; }
+  .observation strong { color: #203c69; }
+  .explain-title { color: var(--stage); font-size: .74rem; font-weight: 800; margin-bottom: 3px; }
+  #question-panel { margin-top: 12px; padding: 11px 16px; }
+  summary { color: #234d9b; font-size: .84rem; font-weight: 760; cursor: pointer; }
+  .answer { margin: 7px 0 0; font-size: .87rem; line-height: 1.65; color: #354d6b; }
+  .method { margin-top: 12px; padding: 0 1px; }
+  .method summary { color: #47607f; font-weight: 650; }
+  .method p { margin: 6px 0; font-size: .8rem; line-height: 1.65; color: #48617d; }
+  .method a { color: #1951bb; }
+  .projecting { background: var(--paper); }
+  .projecting .app { max-width: 1500px; padding-top: 18px; }
+  .projecting .site-kicker, .projecting .subtitle { display: none; }
+  .projecting .site-head { margin-bottom: 14px; }
+  .projecting .observation p { font-size: 1.03rem; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1050px) {
+    .app { padding: 25px 24px; }
+    .stage { padding: 8px; gap: 7px; }
+    .stage-letter { flex-basis: 27px; height: 27px; }
+    .curve-container { min-height: 160px; }
+  }
+  @media (max-width: 790px) {
+    .app { display: flex; flex-direction: column; max-width: 660px; padding: 23px 15px; }
+    .site-head { margin-bottom: 17px; gap: 10px; }
+    .site-meta { gap: 5px; }
+    .conditions { font-size: .68rem; }
+    .workbench { display: contents; }
+    .plot-card { order: 2; }
+    .curve-container { min-height: 227px; }
+    .stages { gap: 5px; margin-bottom: 10px; }
+    .stage { padding: 7px 4px; text-align: center; flex-direction: column; gap: 4px; min-height: 74px; }
+    .stage-letter { flex: 0 0 24px; height: 24px; width: 24px; border-radius: 6px; font-size: .79rem; }
+    .stage-name { font-size: .76rem; }
+    .stage-temp { font-size: .65rem; }
+    .transport { order: 1; gap: 8px; margin: 10px 0; }
+    .observation { order: 3; margin-top: 10px; }
+    #question-panel { order: 4; }
+    .method { order: 5; }
+  }
+  @media (max-width: 510px) {
+    .app { padding: 17px 11px 24px; }
+    .site-kicker { font-size: .72rem; }
+    h1 { font-size: clamp(1.6rem, 7vw, 2rem); }
+    .subtitle { font-size: .79rem; margin-top: 6px; }
+    .projector { padding: 5px 7px; font-size: .71rem; min-height: 33px; gap: 5px; }
+    .expand-icon { width: 10px; height: 10px; }
+    .card-head { padding: 10px 11px 8px; }
+    h2 { font-size: 1rem; }
+    .chamber { margin: 0 8px; }
+    .legend { padding: 7px 10px 8px; gap: 5px 10px; font-size: .68rem; }
+    .micro-control { font-size: .69rem; padding: 5px 6px; }
+    .transport { grid-template-columns: 1fr auto; padding: 7px 9px; row-gap: 4px; }
+    .scrubber { grid-row: 1; grid-column: 1 / -1; }
+    .transport-main { grid-row: 2; grid-column: 1; }
+    .transport-other { grid-row: 2; grid-column: 2; }
+    .primary { min-height: 34px; min-width: 95px; padding: 5px 7px; font-size: .78rem; }
+    .secondary, .speed, .icon-button { min-height: 31px; font-size: .78rem; }
+    .observation { grid-template-columns: 1fr; }
+    .energy { border-left: 0; border-top: 1px solid var(--line); }
+    .what, .energy { padding-top: 10px; padding-bottom: 11px; }
+    .observation p { font-size: .84rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="site-head">
+    <div>
+      <p class="site-kicker"><span class="brand-mark" aria-hidden="true"><i></i></span>水的加熱曲線</p>
+      <h1>從冰到水蒸氣</h1>
+      <p class="subtitle">沿著加熱曲線，觀察水分子的運動與排列。</p>
+    </div>
+    <div class="site-meta">
+      <button class="projector" id="projector" type="button" aria-pressed="false"><span class="expand-icon" aria-hidden="true"></span><span id="projector-text">投影模式</span></button>
+      <span class="conditions">純水・1 大氣壓</span>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="選擇加熱階段" id="stages"></nav>
+
+  <div class="workbench">
+    <section class="card micro" aria-labelledby="micro-heading">
+      <div class="card-head">
+        <h2 id="micro-heading">分子觀察窗</h2>
+        <div class="micro-controls">
+          <button class="micro-control" type="button" id="bonds" aria-pressed="true">氫鍵</button>
+          <button class="micro-control" type="button" id="track" aria-pressed="false">追蹤一顆</button>
+          <button class="micro-control" type="button" id="motion" aria-pressed="false">凍結畫面</button>
+        </div>
+      </div>
+      <div class="chamber"><canvas id="scene" role="img" aria-label="水分子運動的二維示意圖"></canvas></div>
+      <div class="legend">
+        <span class="key"><span class="molecule-key" aria-hidden="true"><i></i></span>一顆 H₂O</span>
+        <span class="key" id="bond-key"><span class="dash-key" aria-hidden="true"></span>分子間的氫鍵</span>
+        <span class="key" id="track-key" hidden><span class="tracked-key" aria-hidden="true"></span>同一顆水分子</span>
+        <span class="key" id="bubble-key" hidden><span class="bubble-key" aria-hidden="true"></span>水蒸氣泡</span>
+      </div>
+    </section>
+
+    <section class="card plot-card" aria-labelledby="curve-heading">
+      <div class="card-head">
+        <h2 id="curve-heading">溫度與加熱量</h2>
+        <div class="axis-switch" role="group" aria-label="曲線橫軸">
+          <button type="button" id="teaching" aria-pressed="true">分段放大</button>
+          <button type="button" id="physical" aria-pressed="false">熱量比例</button>
+        </div>
+      </div>
+      <div class="readout">
+        <strong id="temperature"></strong>
+        <div class="readout-phase"><b id="phase"></b><div id="heat"></div></div>
+      </div>
+      <div class="curve-container"><canvas id="curve" role="img" aria-label="水的加熱曲線，兩個平台分別在攝氏零度和一百度。可點擊或使用下方滑桿改變進度。"></canvas></div>
+      <p class="axis-note" id="axis-note">橫軸分段放大。各段寬度為教學展示調整。</p>
+      <div class="phase-meter" id="phase-meter" aria-label="各相質量比例">
+        <div class="phase-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="phase-labels">
+          <span><i class="ice-dot"></i>冰 <b id="ice-pct"></b></span>
+          <span><i class="liquid-dot"></i>液態水 <b id="liquid-pct"></b></span>
+          <span><i class="vapour-dot"></i>水蒸氣 <b id="gas-pct"></b></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card transport" aria-label="加熱播放控制">
+    <div class="transport-main">
+      <button class="primary" type="button" id="play"><span class="play-icon" id="play-icon" aria-hidden="true">▶</span><span id="play-text">播放加熱</span></button>
+      <button class="icon-button" type="button" id="prev" aria-label="上一階段" title="上一階段">‹</button>
+      <button class="icon-button" type="button" id="next" aria-label="下一階段" title="下一階段">›</button>
+    </div>
+    <label class="scrubber" for="progress">
+      <span class="scrub-label"><span>拖曳加熱滑桿</span><span id="scrub-state"></span></span>
+      <input type="range" id="progress" min="0" max="10000" value="0" step="1">
+    </label>
+    <div class="transport-other">
+      <select class="speed" id="speed" aria-label="播放速度">
+        <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+      <button class="secondary" type="button" id="reset">回到起點</button>
+    </div>
+  </section>
+
+  <section class="card observation" aria-labelledby="observation-heading">
+    <div class="what">
+      <div class="explain-title" id="observation-heading">仔細看分子</div>
+      <h2 id="observation-title"></h2>
+      <p id="observation-text"></p>
+    </div>
+    <div class="energy">
+      <div class="explain-title">吸收的熱用在哪裡？</div>
+      <h2 id="energy-title"></h2>
+      <p id="energy-text"></p>
+    </div>
+  </section>
+
+  <details class="card" id="question-panel">
+    <summary id="question"></summary>
+    <p class="answer" id="answer"></p>
+  </details>
+  <details class="method">
+    <summary>模型假設與熱量資料</summary>
+    <p>假設純水維持在 1 大氣壓，近似均勻、緩慢加熱，忽略容器吸熱、熱散失與沸騰前的表面蒸發。水蒸氣仍可在恆壓下受熱。若加熱功率固定，吸收的熱量與加熱時間成正比。</p>
+    <p>分子位置、速度、氫鍵、氣泡與體積是二維教學示意。選取「凍結畫面」可停住分子動畫與加熱。單獨暫停加熱進度時，仍可觀察這個溫度下的分子熱運動。</p>
+    <p>每公斤的加熱量以固定比熱近似。使用冰 2.09、液態水 4.18、水蒸氣 1.86 kJ/(kg·°C)，熔化潛熱約 334 kJ/kg，汽化潛熱約 2257 kJ/kg。參考 <a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions">OpenStax《Chemistry 2e》10.3 Phase Transitions</a>。</p>
+  </details>
+</main>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const STAGES = [
+  {
+    name: '冰升溫', phase: '冰', temp: '−20 → 0°C', color: '#305cd0',
+    t0: -20, t1: 0, heat: 41.8, display: 0.15,
+    title: '分子在晶格原位附近振動',
+    text: '虛線代表分子之間的氫鍵。冰晶的規則排列仍在，溫度愈高，水分子在原位附近的振動通常愈明顯。',
+    energyTitle: '熱運動增強，溫度上升',
+    energy: '吸熱使冰的內能增加，分子在晶格中的熱運動變得更明顯。',
+    question: '晶格裡的分子有在動嗎？',
+    answer: '有。固體分子會在原位附近振動。比較 −20°C 和接近 0°C 的畫面，觀察振動幅度的差別。'
+  },
+  {
+    name: '冰熔化', phase: '冰＋液態水', temp: '0°C', color: '#6550bd',
+    t0: 0, t1: 0, heat: 334, display: 0.23,
+    title: '冰水交界的分子開始換鄰居',
+    text: '交界處有分子離開冰晶，也有分子接回去。持續吸熱時，離開的比接回去的多。液態中的分子能換鄰居，也能填進冰晶原本撐開的空隙。',
+    energyTitle: '冰轉為液態水，維持 0°C',
+    energy: '冰晶中的部分分子間作用被克服，氫鍵網絡重新排列，分子間的平均位能上升。平台愈往右，液態水的比例愈高。',
+    question: '同樣是 0°C，平台左端和右端差在哪裡？',
+    answer: '越往右，累計吸收的熱量越多，冰越少，液態水越多。比較兩處的分子排列與三態質量比例。'
+  },
+  {
+    name: '水升溫', phase: '液態水', temp: '0 → 100°C', color: '#08767d',
+    t0: 0, t1: 100, heat: 418, display: 0.24,
+    title: '分子在彼此附近移動、交換鄰居',
+    text: '液態的水分子靠得近，彼此之間會反覆形成和重組氫鍵。升溫時，分子的熱運動更劇烈，移動得更快。',
+    energyTitle: '熱運動增強，溫度上升',
+    energy: '液態水吸熱後內能增加。拖動這一段，觀察分子運動的快慢和溫度如何一起改變。',
+    question: '液態水裡還有氫鍵嗎？',
+    answer: '有。分子移動時，有些氫鍵斷開，有些氫鍵形成。液態水的分子因此能不斷交換鄰居。'
+  },
+  {
+    name: '水沸騰', phase: '液態水＋水蒸氣', temp: '100°C', color: '#a74375',
+    t0: 100, t1: 100, heat: 2257, display: 0.23,
+    title: '液體內部出現水蒸氣泡',
+    text: '有些水分子進入氣泡。水蒸氣泡在液體內部形成、長大並上升，到達液面後，水蒸氣散入液面上方。',
+    energyTitle: '液態水汽化，維持 100°C',
+    energy: '吸收的熱主要用於克服分子間吸引，也讓水蒸氣膨脹時能對外做功。平台愈往右，水蒸氣的比例愈高。',
+    question: '沸騰時，氣泡裡主要是什麼？',
+    answer: '主要是水蒸氣，也就是氣態的 H₂O。氣泡從液體內升到液面。分離的是原先相鄰的水分子，每顆水分子的結構仍保持。'
+  },
+  {
+    name: '水蒸氣升溫', phase: '水蒸氣', temp: '100 → 120°C', color: '#92522a',
+    t0: 100, t1: 120, heat: 37.2, display: 0.15,
+    title: '水分子分散，在空間中快速移動',
+    text: '水分子彼此相隔較遠，在碰撞之間向各個方向移動。全部汽化之後繼續加熱，分子的平均速率會提高。',
+    energyTitle: '氣態的熱運動增強，溫度再上升',
+    energy: '分子仍然是 H₂O。此時樣品已全是水蒸氣，繼續吸熱會讓蒸氣升溫。',
+    question: '冰、水和水蒸氣裡的單顆分子有什麼共同點？',
+    answer: '每顆都是 H₂O，由一個氧原子和兩個氫原子組成。加熱改變的是熱運動、分子間距與排列。'
+  }
+];
+
+const LETTERS = 'ABCDE';
+const HEAT_BOUNDS = [0];
+const DISPLAY_BOUNDS = [0];
+for (const stage of STAGES) {
+  HEAT_BOUNDS.push(HEAT_BOUNDS.at(-1) + stage.heat);
+  DISPLAY_BOUNDS.push(DISPLAY_BOUNDS.at(-1) + stage.display);
+}
+DISPLAY_BOUNDS[5] = 1;
+const HEAT_TOTAL = HEAT_BOUNDS.at(-1);
+const PHYSICAL_BOUNDS = HEAT_BOUNDS.map(heat => heat / HEAT_TOTAL);
+const W = 640;
+const H = 274;
+const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
+const mix = (a, b, t) => a + (b - a) * t;
+const pct = new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 1 });
+let coordinate = 0;
+let axisMode = 'teaching';
+let playback = false;
+let frozen = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let showBonds = true;
+let tracking = false;
+let previousStage = -1;
+let trackTrail = [];
+let trackClock = 0;
+let sceneTime = 0;
+let chartLayout;
+let chartPointer = null;
+let snapshot;
+let projectMode = false;
+
+const nav = $('stages');
+STAGES.forEach((stage, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'stage';
+  button.style.setProperty('--tab', stage.color);
+  button.innerHTML = `<span class="stage-letter">${LETTERS[index]}</span><span><span class="stage-name">${stage.name}</span><span class="stage-temp">${stage.temp}</span></span>`;
+  button.addEventListener('click', () => chooseStage(index));
+  nav.append(button);
+});
+const stageButtons = Array.from(nav.children);
+const phaseBars = Array.from($('phase-meter').querySelectorAll('.phase-bar i'));
+
+function understand(value) {
+  const index = Math.min(Math.floor(value), 4);
+  const fraction = clamp(value - index, 0, 1);
+  const stage = STAGES[index];
+  const phaseAmounts = [
+    index === 0 ? 1 : index === 1 ? 1 - fraction : 0,
+    index === 1 ? fraction : index === 2 ? 1 : index === 3 ? 1 - fraction : 0,
+    index === 3 ? fraction : index === 4 ? 1 : 0
+  ];
+  return { index, stage, fraction, phaseAmounts, temperature: mix(stage.t0, stage.t1, fraction),
+    heat: HEAT_BOUNDS[index] + stage.heat * fraction };
+}
+
+function bounds() {
+  return axisMode === 'teaching' ? DISPLAY_BOUNDS : PHYSICAL_BOUNDS;
+}
+
+function toAxis(value, edges = bounds()) {
+  const index = Math.min(Math.floor(value), 4);
+  return mix(edges[index], edges[index + 1], value - index);
+}
+
+function fromAxis(value, edges = bounds()) {
+  value = clamp(value, 0, 1);
+  const upper = edges.findIndex(edge => edge > value);
+  if (upper < 1) return 5;
+  const left = edges[upper - 1];
+  return upper - 1 + (value - left) / (edges[upper] - left);
+}
+
+function phaseName(amounts) {
+  return ['冰', '液態水', '水蒸氣'].filter((_, index) => amounts[index] > 0.000001).join('＋');
+}
+
+function updateUI() {
+  const data = understand(coordinate);
+  snapshot = data;
+  const { index, stage, fraction, phaseAmounts, heat, temperature } = data;
+  const icePercent = Math.round(phaseAmounts[0] * 100);
+  const gasPercent = Math.round(phaseAmounts[2] * 100);
+  const rounding = [icePercent, 100 - icePercent - gasPercent, gasPercent];
+  const temperatureText = String(Math.round(temperature)).replace('-', '−');
+  const phase = phaseName(phaseAmounts);
+  $('temperature').innerHTML = `${temperatureText}<span>°C</span>`;
+  $('phase').textContent = phase;
+  $('heat').textContent = `累計吸熱 ${pct.format(heat)} kJ/kg`;
+  $('scrub-state').textContent = `${LETTERS[index]} · ${stage.name} ${Math.round(fraction * 100)}%`;
+  $('progress').value = Math.round(toAxis(coordinate) * 10000);
+  $('progress').setAttribute('aria-valuetext', `${stage.name}，攝氏 ${temperatureText} 度，階段進度 ${Math.round(fraction * 100)}%`);
+  ['ice-pct', 'liquid-pct', 'gas-pct'].forEach((id, i) => {
+    $(id).textContent = `${rounding[i]}%`;
+    phaseBars[i].style.width = `${(phaseAmounts[i] * 100).toFixed(3)}%`;
+  });
+  $('bubble-key').hidden = index !== 3 || fraction <= 0;
+  if (index !== previousStage) {
+    previousStage = index;
+    document.documentElement.style.setProperty('--stage', stage.color);
+    stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === 4;
+    $('observation-title').textContent = stage.title;
+    $('observation-text').textContent = stage.text;
+    $('energy-title').textContent = stage.energyTitle;
+    $('energy-text').textContent = stage.energy;
+    $('question-panel').open = false;
+    $('question').textContent = stage.question;
+    $('answer').textContent = stage.answer;
+    $('scene').setAttribute('aria-label', stage.title);
+  }
+  drawChart();
+}
+
+function setPlayback(on) {
+  playback = on;
+  $('play-text').textContent = on ? '暫停加熱' : coordinate >= 5 ? '重播加熱' : '播放加熱';
+  $('play-icon').textContent = on ? 'Ⅱ' : '▶';
+}
+
+function setFrozen(on) {
+  frozen = on;
+  if (on && playback) setPlayback(false);
+  $('motion').setAttribute('aria-pressed', String(on));
+  $('motion').textContent = on ? '分子動起來' : '凍結畫面';
+}
+
+function seek(value) {
+  const target = clamp(value, 0, 5);
+  const rebuild = !snapshot || Math.abs(target - coordinate) > .15;
+  coordinate = target;
+  setPlayback(false);
+  trackTrail = [];
+  updateUI();
+  updateScene(0, rebuild);
+  drawScene();
+}
+
+function chooseStage(index) {
+  if (index >= 0 && index < 5) seek(index + 0.5);
+}
+
+function togglePlayback() {
+  if (playback) {
+    setPlayback(false);
+    return;
+  }
+  if (coordinate >= 5) seek(0);
+  if (frozen) setFrozen(false);
+  setPlayback(true);
+}
+
+function changeAxis(mode) {
+  axisMode = mode;
+  $('teaching').setAttribute('aria-pressed', String(mode === 'teaching'));
+  $('physical').setAttribute('aria-pressed', String(mode === 'physical'));
+  $('axis-note').textContent = mode === 'teaching'
+    ? '橫軸分段放大。各段寬度為教學展示調整。'
+    : '橫軸為累計吸熱量。固定功率加熱時也與時間成正比。';
+  updateUI();
+}
+
+const normalFont = '"PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif';
+
+function prepareCanvas(canvas, width, height) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelsWide = Math.max(1, Math.round(width * dpr));
+  const pixelsHigh = Math.max(1, Math.round(height * dpr));
+  if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) {
+    canvas.width = pixelsWide;
+    canvas.height = pixelsHigh;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  return ctx;
+}
+
+function line(ctx, x0, y0, x1, y1) {
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+}
+
+function circle(ctx, x, y, radius) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+}
+
+function drawChart() {
+  const canvas = $('curve');
+  const { width, height } = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+  const ctx = prepareCanvas(canvas, width, height);
+  ctx.clearRect(0, 0, width, height);
+  const left = 42;
+  const right = width - 13;
+  const top = 23;
+  const bottom = height - 34;
+  const x = position => mix(left, right, position);
+  const y = temp => mix(bottom, top, (temp + 24) / 150);
+  chartLayout = { left, right };
+  const edges = bounds();
+  const selected = snapshot.index;
+
+  ctx.fillStyle = snapshot.stage.color + '0c';
+  ctx.fillRect(x(edges[selected]), top, x(edges[selected + 1]) - x(edges[selected]), bottom - top);
+  ctx.font = `11px ${normalFont}`;
+  ctx.textBaseline = 'middle';
+  for (const temp of [-20, 0, 50, 100, 120]) {
+    ctx.strokeStyle = temp === 0 || temp === 100 ? '#b3c5de' : '#e7eef7';
+    ctx.setLineDash(temp === 0 || temp === 100 ? [4, 4] : []);
+    line(ctx, left, y(temp), right, y(temp));
+    ctx.fillStyle = '#506685';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(temp).replace('-', '−'), left - 7, y(temp));
+  }
+  ctx.setLineDash([]);
+  ctx.strokeStyle = '#91a7c3';
+  line(ctx, left, top, left, bottom);
+  line(ctx, left, bottom, right, bottom);
+  ctx.fillStyle = '#405b7c';
+  ctx.textAlign = 'left';
+  ctx.fillText('溫度（°C）', 8, 10);
+
+  ctx.lineCap = 'round';
+  STAGES.forEach((stage, index) => {
+    const x0 = x(edges[index]);
+    const x1 = x(edges[index + 1]);
+    const y0 = y(stage.t0);
+    const y1 = y(stage.t1);
+    ctx.strokeStyle = stage.color;
+    ctx.lineWidth = index === selected ? 4 : 2.6;
+    line(ctx, x0, y0, x1, y1);
+    if (axisMode === 'teaching') {
+      ctx.font = `700 11px ${normalFont}`;
+      ctx.fillStyle = stage.color;
+      ctx.textAlign = 'center';
+      ctx.fillText(LETTERS[index], (x0 + x1) / 2, bottom + 10);
+    }
+  });
+  ctx.lineWidth = 1;
+  if (axisMode === 'physical') {
+    const ticks = width < 385 ? [0, 1000, 2000, 3000] : [0, 500, 1000, 1500, 2000, 2500, 3000];
+    ctx.font = `10px ${normalFont}`;
+    ctx.textAlign = 'center';
+    for (const tick of ticks) {
+      const pos = x(tick / HEAT_TOTAL);
+      ctx.strokeStyle = '#91a7c3';
+      line(ctx, pos, bottom, pos, bottom + 3);
+      ctx.fillStyle = '#536984';
+      ctx.fillText(String(tick), pos, bottom + 11);
+    }
+  }
+  ctx.fillStyle = '#405b7c';
+  ctx.font = `11px ${normalFont}`;
+  ctx.textAlign = 'right';
+  ctx.fillText(axisMode === 'teaching' ? '加熱進度 →' : '累計吸熱量（kJ/kg）→', right, height - 7);
+
+  const cx = x(toAxis(coordinate, edges));
+  const cy = y(snapshot.temperature);
+  ctx.strokeStyle = '#6b829f';
+  ctx.setLineDash([3, 4]);
+  line(ctx, cx, cy + 7, cx, Math.max(cy + 7, bottom));
+  ctx.setLineDash([]);
+  ctx.fillStyle = snapshot.stage.color + '29';
+  circle(ctx, cx, cy, 10);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  circle(ctx, cx, cy, 6);
+  ctx.fill();
+  ctx.fillStyle = snapshot.stage.color;
+  circle(ctx, cx, cy, 3.6);
+  ctx.fill();
+  ctx.lineCap = 'butt';
+}
+
+function makeLattice() {
+  const spacing = 27;
+  const points = [];
+  for (let column = 0; column < 5; column++) {
+    for (let row = 0; row < 4; row++) {
+      const x = column * spacing * 1.5;
+      const y = (row + (column % 2) / 2) * spacing * Math.sqrt(3);
+      for (let side = 0; side < 6; side++) {
+        const angle = side * Math.PI / 3;
+        const px = x + Math.cos(angle) * spacing;
+        const py = y + Math.sin(angle) * spacing;
+        if (!points.some(p => Math.hypot(p.x - px, p.y - py) < 1)) points.push({ x: px, y: py });
+      }
+    }
+  }
+  const midX = (Math.min(...points.map(p => p.x)) + Math.max(...points.map(p => p.x))) / 2;
+  const midY = (Math.min(...points.map(p => p.y)) + Math.max(...points.map(p => p.y))) / 2;
+  points.sort((a, b) => a.x - b.x || b.y - a.y);
+  return points.map(p => ({ x: p.x - midX, y: p.y - midY }));
+}
+
+let seed = 9287;
+function random() {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+const lattice = makeLattice();
+const particles = lattice.map((anchor, id) => {
+  const rotation = random() * Math.PI * 2;
+  const heading = random() * Math.PI * 2;
+  return { id, anchor, x: anchor.x + W / 2, y: anchor.y + 136,
+    phase: 'ice', rotation, heading, vx: Math.cos(heading), vy: Math.sin(heading),
+    jitter: random() * 9, turn: (random() - .5) * 2.5 };
+});
+const count = particles.length;
+const gasOrder = particles.map(p => p.id);
+for (let i = gasOrder.length - 1; i > 0; i--) {
+  const j = Math.floor(random() * (i + 1));
+  [gasOrder[i], gasOrder[j]] = [gasOrder[j], gasOrder[i]];
+}
+const gasRank = new Array(count);
+gasOrder.forEach((id, rank) => { gasRank[id] = rank; });
+const crystalBonds = [];
+for (let i = 0; i < count; i++) {
+  for (let j = i + 1; j < count; j++) {
+    if (Math.abs(Math.hypot(lattice[i].x - lattice[j].x, lattice[i].y - lattice[j].y) - 27) < 1) {
+      crystalBonds.push([particles[i], particles[j]]);
+    }
+  }
+}
+const tracked = particles[Math.floor(count * .56)];
+let sceneGeometry;
+let sceneCanvasSize;
+
+function fluidGeometry(data) {
+  const [ice, liquid, gas] = data.phaseAmounts;
+  // Use a separate representative view of the two phases while they coexist.
+  const fit = ice > 0 ? Math.pow(Math.sin((1 - ice) * Math.PI / 2), .75) : 1;
+  const liquidLeft = mix(430, 136, fit);
+  const liquidRight = mix(570, 504, fit);
+  const wallBase = gas > 0 ? mix(231, 245, gas) : 241;
+  const depth = liquid > 0 ? 23 + 101 * Math.pow(liquid, .72) : 0;
+  const meltShift = ice > 0 ? 117 * Math.sin((1 - ice) * Math.PI) : 0;
+  const iceCenter = W / 2 - meltShift;
+  const surface = wallBase - depth;
+  // Keep coexistence views separated as the solid front recedes.
+  const iceCount = Math.round(count * ice);
+  const iceEdge = iceCount ? iceCenter + lattice[iceCount - 1].x : 0;
+  return { ice, liquid, gas, left: ice > 0 ? Math.max(liquidLeft, iceEdge + 19) : liquidLeft,
+    right: liquidRight, base: wallBase, surface, depth, iceCenter, iceCount };
+}
+
+function waveY(x, time, fluid) {
+  return fluid.surface + 1.7 * Math.sin(x * .071 - time * 2.5) + 1.2 * Math.sin(x * .121 + time * 1.8);
+}
+
+function bubbleLane(lane, fluid) {
+  const available = Math.max(0, fluid.depth - 12);
+  const progress = sceneTime * (.53 + lane * .054) + lane * .43;
+  const cycle = progress % 1;
+  const y = fluid.base - 6 - available * cycle;
+  const x = mix(fluid.left, fluid.right, .29 + lane * .43) + 9 * Math.sin(sceneTime * 1.75 + lane * 3);
+  const radius = Math.min(5.4 + available * .08 * cycle, (fluid.base - y) * .65 + 2, (y - fluid.surface) * .75 + 2);
+  return { x, y, radius, cycle, count: Math.floor(progress) };
+}
+
+function fixWithin(p, left, right, ceiling, base) {
+  if (p.x < left || p.x > right) {
+    p.vx = p.x < left ? Math.abs(p.vx) : -Math.abs(p.vx);
+    p.x = clamp(p.x, left, right);
+  }
+  if (p.y < ceiling || p.y > base) {
+    p.vy = p.y < ceiling ? Math.abs(p.vy) : -Math.abs(p.vy);
+    p.y = clamp(p.y, ceiling, base);
+  }
+}
+
+function updateScene(dt, rebuild = false) {
+  const data = snapshot;
+  const fluid = fluidGeometry(data);
+  const [, liquid, gas] = data.phaseAmounts;
+  const nGas = Math.round(count * gas);
+  const nIce = fluid.iceCount;
+  const gasBubbles = data.index === 3 && nGas > 0 && liquid > .018;
+  const inside = gasBubbles ? Math.min(4, nGas) : 0;
+  const lanes = gasBubbles ? [bubbleLane(0, fluid)] : [];
+  if (inside > 2) lanes.push(bubbleLane(1, fluid));
+  const inBubble = new Map();
+  lanes.forEach((bubble, lane) => {
+    const passengers = Math.min(inside - lane * 2, 2);
+    for (let i = 0; i < passengers; i++) {
+      let rank = (bubble.count * 2 + lane * 7 + i) % nGas;
+      while (inBubble.has(rank)) rank = (rank + 1) % nGas;
+      inBubble.set(rank, { bubble, seat: i });
+    }
+  });
+  sceneGeometry = { fluid, lanes };
+  const movingLiquid = [];
+  const pushing = [];
+  const iceWarmth = clamp((data.temperature + 20) / 20, 0, 1);
+  const waterWarmth = clamp(data.temperature / 100, 0, 1);
+  const gasWarmth = clamp((data.temperature - 100) / 20, 0, 1);
+
+  for (const p of particles) {
+    const rank = gasRank[p.id];
+    const seat = inBubble.get(rank);
+    const phase = p.id < nIce ? 'ice' : rank >= nGas ? 'liquid' : seat ? 'bubble' : 'gas';
+    const prior = p.phase;
+    p.phase = phase;
+    if (rebuild || phase !== 'liquid') p.melting = null;
+    if (phase === 'ice') {
+      const s = sceneTime * (8 + 3.5 * iceWarmth);
+      const amplitude = mix(.8, 3.8, iceWarmth);
+      p.x = fluid.iceCenter + p.anchor.x + Math.sin(s + p.jitter) * amplitude;
+      p.y = 136 + p.anchor.y + Math.cos(s * .86 + p.jitter * 1.29) * amplitude;
+      p.angle = p.rotation + Math.sin(s * .7 + p.jitter) * (.035 + iceWarmth * .17);
+      continue;
+    }
+    if (phase === 'bubble') {
+      const { bubble } = seat;
+      const angle = sceneTime * 3 + seat.seat * Math.PI;
+      p.x = bubble.x + Math.cos(angle) * bubble.radius * .34;
+      p.y = bubble.y + Math.sin(angle) * bubble.radius * .34;
+      p.angle = p.rotation + sceneTime * p.turn;
+      continue;
+    }
+    const isGas = phase === 'gas';
+    const left = isGas ? 25 : fluid.left + 10;
+    const right = isGas ? W - 25 : fluid.right - 10;
+    const ceiling = isGas ? 24 : fluid.surface + 8;
+    const base = isGas ? liquid > 0 ? Math.max(33, fluid.surface - 9) : H - 25 : fluid.base - 8;
+    if (!rebuild && !frozen && prior === 'ice' && phase === 'liquid') {
+      p.melting = { x: p.x, y: p.y, progress: 0, targetX: Math.min(right, left + 12 + random() * 35) };
+    }
+    if (p.melting) {
+      const leap = p.melting;
+      leap.progress = Math.min(1, leap.progress + dt / .55);
+      const t = leap.progress * leap.progress * (3 - 2 * leap.progress);
+      p.x = mix(leap.x, leap.targetX, t);
+      p.y = mix(leap.y, ceiling + 7, t);
+      p.angle = p.rotation + t * p.turn;
+      if (leap.progress >= 1) p.melting = null;
+      continue;
+    }
+    if (!rebuild && prior === 'bubble' && isGas) {
+      p.y = base;
+      p.vx = p.vx < 0 ? -.43 : .43;
+      p.vy = -.90;
+    } else if (rebuild || prior !== phase) {
+      p.x = mix(left, right, random());
+      p.y = isGas && !rebuild ? base - 1 : mix(ceiling, base, random());
+      p.vx = Math.cos(p.heading + sceneTime * .56);
+      p.vy = Math.sin(p.heading + sceneTime * .56);
+    }
+    const speed = isGas ? mix(91, 127, gasWarmth) : mix(16, 48, waterWarmth);
+    if (!isGas) {
+      p.vx += Math.sin(sceneTime * 2 + p.jitter) * dt * 1.6;
+      p.vy += Math.cos(sceneTime * 2.1 + p.jitter * .7) * dt * 1.6;
+      const norm = Math.max(.1, Math.hypot(p.vx, p.vy));
+      p.vx /= norm;
+      p.vy /= norm;
+      movingLiquid.push(p);
+      pushing.push([p, left, right, ceiling, base]);
+    }
+    p.x += p.vx * speed * dt;
+    p.y += p.vy * speed * dt;
+    fixWithin(p, left, right, ceiling, base);
+    p.angle = p.rotation + sceneTime * p.turn * (isGas ? 2 : .45 + waterWarmth * .9);
+  }
+
+  const passes = rebuild ? 14 : 2;
+  for (let pass = 0; pass < passes; pass++) {
+    for (let i = 0; i < movingLiquid.length; i++) {
+      const p = movingLiquid[i];
+      for (let j = i + 1; j < movingLiquid.length; j++) {
+        const q = movingLiquid[j];
+        const dx = q.x - p.x;
+        const dy = q.y - p.y;
+        if (Math.abs(dx) > 19 || Math.abs(dy) > 19) continue;
+        const distance = Math.max(.01, Math.hypot(dx, dy));
+        if (distance >= 19) continue;
+        const offset = (19 - distance) * .40 / distance;
+        p.x -= dx * offset;
+        p.y -= dy * offset;
+        q.x += dx * offset;
+        q.y += dy * offset;
+      }
+    }
+    for (const args of pushing) fixWithin(...args);
+  }
+
+  if (tracking && dt > 0) {
+    trackClock += dt;
+    if (trackClock > .055) {
+      trackClock = 0;
+      const last = trackTrail.at(-1);
+      if (last && (last.phase !== tracked.phase || Math.hypot(last.x - tracked.x, last.y - tracked.y) > 30)) trackTrail = [];
+      trackTrail.push({ x: tracked.x, y: tracked.y, phase: tracked.phase });
+      if (trackTrail.length > 23) trackTrail.shift();
+    }
+  }
+}
+
+const colors = {
+  ice: { oxygen: '#75b7ff', hydrogen: '#d9ebff', shade: '#4e78e0' },
+  liquid: { oxygen: '#57d7d9', hydrogen: '#dbfff5', shade: '#219aa5' },
+  gas: { oxygen: '#e496d3', hydrogen: '#ffe4f8', shade: '#a54d98' }
+};
+
+function molecule(ctx, p) {
+  const phase = p.phase === 'bubble' ? 'gas' : p.phase;
+  const tint = colors[phase];
+  const scale = p.phase === 'bubble' ? .57 : 1;
+  const angle = p.angle;
+  for (const offset of [-.91, .91]) {
+    const x = p.x + Math.cos(angle + offset) * 6.6 * scale;
+    const y = p.y + Math.sin(angle + offset) * 6.6 * scale;
+    ctx.fillStyle = tint.hydrogen;
+    circle(ctx, x, y, 2.9 * scale);
+    ctx.fill();
+  }
+  ctx.fillStyle = tint.shade;
+  circle(ctx, p.x, p.y, 5.4 * scale);
+  ctx.fill();
+  ctx.fillStyle = tint.oxygen;
+  circle(ctx, p.x - .45 * scale, p.y - .55 * scale, 4.7 * scale);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff7b';
+  circle(ctx, p.x - 1.65 * scale, p.y - 1.75 * scale, 1.25 * scale);
+  ctx.fill();
+}
+
+function sceneLabel(ctx, label, x, y, color) {
+  ctx.font = `700 13px ${normalFont}`;
+  const width = ctx.measureText(label).width + 18;
+  ctx.beginPath();
+  ctx.roundRect(clamp(x - width / 2, 8, W - width - 8), y - 11, width, 22, 6);
+  ctx.fillStyle = '#102441';
+  ctx.fill();
+  ctx.strokeStyle = color + '55';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(label, clamp(x, 8 + width / 2, W - 8 - width / 2), y);
+}
+
+function drawScene() {
+  if (!sceneCanvasSize) return;
+  const { width, height } = sceneCanvasSize;
+  if (!width || !height) return;
+  const ctx = prepareCanvas($('scene'), width, height);
+  ctx.scale(width / W, height / H);
+  const { fluid, lanes } = sceneGeometry;
+
+  const background = ctx.createRadialGradient(W * .48, H * .42, 18, W * .48, H * .42, 340);
+  background.addColorStop(0, '#173657');
+  background.addColorStop(1, '#0a1b34');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = '#769bca22';
+  ctx.lineWidth = .65;
+  for (let x = 16; x < W; x += 24) line(ctx, x, 0, x, H);
+  for (let y = 16; y < H; y += 24) line(ctx, 0, y, W, y);
+
+  if (fluid.liquid > 0 && fluid.right > fluid.left + 20) {
+    const gradient = ctx.createLinearGradient(0, fluid.surface, 0, fluid.base);
+    gradient.addColorStop(0, '#55d8cc23');
+    gradient.addColorStop(1, '#3d9cb42b');
+    ctx.beginPath();
+    ctx.moveTo(fluid.left, waveY(fluid.left, sceneTime, fluid));
+    for (let x = fluid.left + 2; x <= fluid.right; x += 3) ctx.lineTo(x, waveY(x, sceneTime, fluid));
+    ctx.lineTo(fluid.right, waveY(fluid.right, sceneTime, fluid));
+    ctx.lineTo(fluid.right, fluid.base - 4);
+    ctx.quadraticCurveTo(fluid.right, fluid.base, fluid.right - 6, fluid.base);
+    ctx.lineTo(fluid.left + 6, fluid.base);
+    ctx.quadraticCurveTo(fluid.left, fluid.base, fluid.left, fluid.base - 4);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.strokeStyle = '#61c9cf55';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  if (showBonds) {
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = '#9ed3ffa5';
+    ctx.lineWidth = 1.15;
+    for (const [a, b] of crystalBonds) {
+      if (a.phase === 'ice' && b.phase === 'ice') line(ctx, a.x, a.y, b.x, b.y);
+    }
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#9ceee875';
+    const liquid = particles.filter(p => p.phase === 'liquid');
+    for (let i = 0; i < liquid.length; i++) {
+      const a = liquid[i];
+      let links = 0;
+      for (let j = i + 1; j < liquid.length && links < 2; j++) {
+        const b = liquid[j];
+        const separation = Math.hypot(a.x - b.x, a.y - b.y);
+        const duration = Math.sin(sceneTime * (1.5 + snapshot.temperature * .021) + a.jitter + b.jitter);
+        if (separation < 32 && duration > .16) {
+          line(ctx, a.x, a.y, b.x, b.y);
+          links++;
+        }
+      }
+    }
+    ctx.setLineDash([]);
+  }
+
+  for (const bubble of lanes) {
+    circle(ctx, bubble.x, bubble.y, bubble.radius);
+    ctx.fillStyle = '#74588e6b';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#ffc5ebce';
+    ctx.stroke();
+  }
+
+  if (tracking && trackTrail.length > 1) {
+    ctx.beginPath();
+    trackTrail.forEach((point, i) => i ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+    ctx.strokeStyle = '#ffda8cb0';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  }
+  for (const p of particles) molecule(ctx, p);
+  if (tracking) {
+    circle(ctx, tracked.x, tracked.y, tracked.phase === 'bubble' ? 6.5 : 11.3);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#ffdb85';
+    ctx.stroke();
+  }
+
+  if (fluid.ice > 0) sceneLabel(ctx, '冰晶', fluid.iceCenter - (1 - fluid.ice) * 77, 20, '#bad9ff');
+  if (fluid.liquid > 0) sceneLabel(ctx, '液態水', (fluid.left + fluid.right) / 2, fluid.ice > 0 ? 26 : 258, '#95eee4');
+  if (fluid.gas > 0) sceneLabel(ctx, '水蒸氣', fluid.liquid > 0 ? 83 : W / 2, 20, '#fac8ee');
+}
+
+$('play').addEventListener('click', togglePlayback);
+$('prev').addEventListener('click', () => chooseStage(snapshot.index - 1));
+$('next').addEventListener('click', () => chooseStage(snapshot.index + 1));
+$('reset').addEventListener('click', () => seek(0));
+$('progress').addEventListener('input', event => seek(fromAxis(Number(event.target.value) / 10000)));
+$('teaching').addEventListener('click', () => changeAxis('teaching'));
+$('physical').addEventListener('click', () => changeAxis('physical'));
+$('bonds').addEventListener('click', () => {
+  showBonds = !showBonds;
+  $('bonds').setAttribute('aria-pressed', String(showBonds));
+  $('bond-key').hidden = !showBonds;
+  drawScene();
+});
+$('track').addEventListener('click', () => {
+  tracking = !tracking;
+  trackTrail = [];
+  $('track').setAttribute('aria-pressed', String(tracking));
+  $('track-key').hidden = !tracking;
+  drawScene();
+});
+$('motion').addEventListener('click', () => setFrozen(!frozen));
+
+function setProjecting(on) {
+  projectMode = on;
+  document.body.classList.toggle('projecting', on);
+  $('projector').setAttribute('aria-pressed', String(on));
+  $('projector-text').textContent = on ? '退出投影' : '投影模式';
+}
+$('projector').addEventListener('click', async () => {
+  if (projectMode) {
+    setProjecting(false);
+    if (document.fullscreenElement) await document.exitFullscreen();
+    return;
+  }
+  setProjecting(true);
+  try {
+    await document.documentElement.requestFullscreen?.();
+  } catch {
+    // The enlarged page layout is also usable without browser fullscreen.
+  }
+});
+document.addEventListener('fullscreenchange', () => setProjecting(Boolean(document.fullscreenElement)));
+
+function seekChart(event) {
+  if (!chartLayout) return;
+  const canvasRect = $('curve').getBoundingClientRect();
+  const { left, right } = chartLayout;
+  seek(fromAxis((event.clientX - canvasRect.left - left) / (right - left)));
+}
+$('curve').addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  chartPointer = event.pointerId;
+  $('curve').setPointerCapture(event.pointerId);
+  seekChart(event);
+});
+$('curve').addEventListener('pointermove', event => {
+  if (event.pointerId === chartPointer) seekChart(event);
+});
+$('curve').addEventListener('lostpointercapture', () => { chartPointer = null; });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && projectMode && !document.fullscreenElement) setProjecting(false);
+  if (event.target.closest('button, input, select, summary, a') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.code === 'Space') {
+    event.preventDefault();
+    togglePlayback();
+  }
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    seek(coordinate + (event.key === 'ArrowLeft' ? -.05 : .05));
+  }
+});
+
+const canvasObserver = new ResizeObserver(() => {
+  sceneCanvasSize = $('scene').getBoundingClientRect();
+  drawScene();
+  drawChart();
+});
+canvasObserver.observe($('scene'));
+canvasObserver.observe($('curve'));
+
+sceneCanvasSize = $('scene').getBoundingClientRect();
+setFrozen(frozen);
+seek(0);
+
+let lastFrame;
+let uiClock = 0;
+function frame(now) {
+  const dt = lastFrame === undefined ? 0 : Math.min((now - lastFrame) / 1000, .05);
+  lastFrame = now;
+  if (playback) {
+    const speed = Number($('speed').value);
+    // Advance at a constant rate on the currently selected horizontal axis.
+    coordinate = fromAxis(toAxis(coordinate) + dt * speed / 44);
+    uiClock += dt;
+    if (uiClock > .045 || coordinate === 5 || Math.min(Math.floor(coordinate), 4) !== previousStage) {
+      updateUI();
+      uiClock = 0;
+    } else {
+      snapshot = understand(coordinate);
+    }
+    if (coordinate === 5) setPlayback(false);
+  }
+  if (!frozen) {
+    sceneTime += dt;
+    updateScene(dt);
+    drawScene();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
