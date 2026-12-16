@@ -318,12 +318,12 @@ const STAGES = [
   {
     name: '冰熔化', phase: '冰＋液態水', temp: '0°C', color: '#6550bd',
     t0: 0, t1: 0, heat: 334, display: 0.23,
-    title: '冰水交界的分子開始換鄰居',
-    text: '交界處有分子離開冰晶，也有分子接回去。持續吸熱時，離開的比接回去的多。液態中的分子能換鄰居，也能填進冰晶原本撐開的空隙。',
+    title: '冰從表面融化，液態水出現在周圍',
+    text: '看冰晶外緣。水分子離開原本的晶格位置，就成為貼著冰面的液態水，可以在周圍移動、交換鄰居。持續吸熱時，離開冰晶的分子多於接回去的分子，冰晶的邊界逐步往內退。',
     energyTitle: '冰轉為液態水，維持 0°C',
     energy: '冰晶中的部分分子間作用被克服，氫鍵網絡重新排列，分子間的平均位能上升。平台愈往右，液態水的比例愈高。',
     question: '同樣是 0°C，平台左端和右端差在哪裡？',
-    answer: '越往右，累計吸收的熱量越多，冰越少，液態水越多。比較兩處的分子排列與三態質量比例。'
+    answer: '越往右，累計吸收的熱量越多，還排在冰晶裡的分子越少，在冰晶周圍移動的液態分子越多。兩者接觸的地方就是冰水交界。'
   },
   {
     name: '水升溫', phase: '液態水', temp: '0 → 100°C', color: '#08767d',
@@ -652,8 +652,10 @@ function makeLattice() {
   }
   const midX = (Math.min(...points.map(p => p.x)) + Math.max(...points.map(p => p.x))) / 2;
   const midY = (Math.min(...points.map(p => p.y)) + Math.max(...points.map(p => p.y))) / 2;
-  points.sort((a, b) => a.x - b.x || b.y - a.y);
-  return points.map(p => ({ x: p.x - midX, y: p.y - midY }));
+  const centered = points.map(p => ({ x: p.x - midX, y: p.y - midY }));
+  // Retain the inner lattice as exposed sites melt.
+  const radius = p => Math.hypot(p.x, p.y) + 2 * Math.sin(p.x * .18 + p.y * .07);
+  return centered.sort((a, b) => radius(a) - radius(b));
 }
 
 let seed = 9287;
@@ -662,11 +664,13 @@ function random() {
   return seed / 4294967296;
 }
 
+const ICE_X = W / 2;
+const ICE_Y = 136;
 const lattice = makeLattice();
 const particles = lattice.map((anchor, id) => {
   const rotation = random() * Math.PI * 2;
   const heading = random() * Math.PI * 2;
-  return { id, anchor, x: anchor.x + W / 2, y: anchor.y + 136,
+  return { id, anchor, x: anchor.x + ICE_X, y: anchor.y + ICE_Y,
     phase: 'ice', rotation, heading, vx: Math.cos(heading), vy: Math.sin(heading),
     jitter: random() * 9, turn: (random() - .5) * 2.5 };
 });
@@ -689,23 +693,48 @@ for (let i = 0; i < count; i++) {
 const tracked = particles[Math.floor(count * .56)];
 let sceneGeometry;
 let sceneCanvasSize;
+let previousCoreCount = -1;
+let coreHull = [];
+
+function crystalOutline(iceCount) {
+  if (iceCount === previousCoreCount) return coreHull;
+  previousCoreCount = iceCount;
+  const points = lattice.slice(0, iceCount).sort((a, b) => a.x - b.x || a.y - b.y);
+  if (points.length < 3) {
+    coreHull = points;
+    return coreHull;
+  }
+  const side = ordered => {
+    const edges = [];
+    for (const p of ordered) {
+      while (edges.length > 1) {
+        const a = edges.at(-2);
+        const b = edges.at(-1);
+        if ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) > 0) break;
+        edges.pop();
+      }
+      edges.push(p);
+    }
+    return edges.slice(0, -1);
+  };
+  coreHull = side(points).concat(side(points.slice().reverse()));
+  return coreHull;
+}
 
 function fluidGeometry(data) {
   const [ice, liquid, gas] = data.phaseAmounts;
-  // Use a separate representative view of the two phases while they coexist.
-  const fit = ice > 0 ? Math.pow(Math.sin((1 - ice) * Math.PI / 2), .75) : 1;
-  const liquidLeft = mix(430, 136, fit);
-  const liquidRight = mix(570, 504, fit);
   const wallBase = gas > 0 ? mix(231, 245, gas) : 241;
   const depth = liquid > 0 ? 23 + 101 * Math.pow(liquid, .72) : 0;
-  const meltShift = ice > 0 ? 117 * Math.sin((1 - ice) * Math.PI) : 0;
-  const iceCenter = W / 2 - meltShift;
-  const surface = wallBase - depth;
-  // Keep coexistence views separated as the solid front recedes.
   const iceCount = Math.round(count * ice);
-  const iceEdge = iceCount ? iceCenter + lattice[iceCount - 1].x : 0;
-  return { ice, liquid, gas, left: ice > 0 ? Math.max(liquidLeft, iceEdge + 19) : liquidLeft,
-    right: liquidRight, base: wallBase, surface, depth, iceCenter, iceCount };
+  const fluid = { ice, liquid, gas, left: 136, right: 504, base: wallBase,
+    surface: wallBase - depth, depth, iceCount };
+  if (data.index === 1 && liquid > 0) {
+    const runoff = clamp((liquid - .66) / .34, 0, 1);
+    const settle = runoff * runoff * (3 - 2 * runoff);
+    fluid.meltPool = { x: ICE_X, y: mix(ICE_Y, 179, settle), rx: mix(150, 184, settle),
+      ry: mix(118, 62, settle), power: mix(3, 12, settle), iceCount, hull: crystalOutline(iceCount) };
+  }
+  return fluid;
 }
 
 function waveY(x, time, fluid) {
@@ -733,9 +762,45 @@ function fixWithin(p, left, right, ceiling, base) {
   }
 }
 
+function containMeltWater(p, pool) {
+  const shell = 19;
+  for (let i = 0; i < pool.iceCount; i++) {
+    const dx = p.x - ICE_X - lattice[i].x;
+    const dy = p.y - ICE_Y - lattice[i].y;
+    if (Math.abs(dx) >= shell || Math.abs(dy) >= shell) continue;
+    const distance = Math.hypot(dx, dy);
+    if (distance <= .001 || distance >= shell) continue;
+    const nx = dx / distance;
+    const ny = dy / distance;
+    p.x += (shell - distance) * nx;
+    p.y += (shell - distance) * ny;
+    const inward = p.vx * nx + p.vy * ny;
+    if (inward < 0) {
+      p.vx -= inward * nx;
+      p.vy -= inward * ny;
+    }
+  }
+
+  const dx = p.x - pool.x;
+  const dy = p.y - pool.y;
+  const u = dx / (pool.rx - 8);
+  const v = dy / (pool.ry - 8);
+  const distance = Math.pow(Math.abs(u) ** pool.power + Math.abs(v) ** pool.power, 1 / pool.power);
+  if (distance <= 1) return;
+  p.x = pool.x + dx / distance;
+  p.y = pool.y + dy / distance;
+  const norm = Math.hypot(dx, dy);
+  const outward = (p.vx * dx + p.vy * dy) / norm;
+  if (outward > 0) {
+    p.vx -= 1.7 * outward * dx / norm;
+    p.vy -= 1.7 * outward * dy / norm;
+  }
+}
+
 function updateScene(dt, rebuild = false) {
   const data = snapshot;
   const fluid = fluidGeometry(data);
+  const pool = fluid.meltPool;
   const [, liquid, gas] = data.phaseAmounts;
   const nGas = Math.round(count * gas);
   const nIce = fluid.iceCount;
@@ -754,7 +819,9 @@ function updateScene(dt, rebuild = false) {
   });
   sceneGeometry = { fluid, lanes };
   const movingLiquid = [];
-  const pushing = [];
+  const keepLiquidWithin = pool
+    ? p => containMeltWater(p, pool)
+    : p => fixWithin(p, fluid.left + 10, fluid.right - 10, fluid.surface + 8, fluid.base - 8);
   const iceWarmth = clamp((data.temperature + 20) / 20, 0, 1);
   const waterWarmth = clamp(data.temperature / 100, 0, 1);
   const gasWarmth = clamp((data.temperature - 100) / 20, 0, 1);
@@ -765,12 +832,12 @@ function updateScene(dt, rebuild = false) {
     const phase = p.id < nIce ? 'ice' : rank >= nGas ? 'liquid' : seat ? 'bubble' : 'gas';
     const prior = p.phase;
     p.phase = phase;
-    if (rebuild || phase !== 'liquid') p.melting = null;
+    if (rebuild || phase !== 'liquid') p.meltedAt = undefined;
     if (phase === 'ice') {
       const s = sceneTime * (8 + 3.5 * iceWarmth);
       const amplitude = mix(.8, 3.8, iceWarmth);
-      p.x = fluid.iceCenter + p.anchor.x + Math.sin(s + p.jitter) * amplitude;
-      p.y = 136 + p.anchor.y + Math.cos(s * .86 + p.jitter * 1.29) * amplitude;
+      p.x = ICE_X + p.anchor.x + Math.sin(s + p.jitter) * amplitude;
+      p.y = ICE_Y + p.anchor.y + Math.cos(s * .86 + p.jitter * 1.29) * amplitude;
       p.angle = p.rotation + Math.sin(s * .7 + p.jitter) * (.035 + iceWarmth * .17);
       continue;
     }
@@ -783,30 +850,31 @@ function updateScene(dt, rebuild = false) {
       continue;
     }
     const isGas = phase === 'gas';
-    const left = isGas ? 25 : fluid.left + 10;
-    const right = isGas ? W - 25 : fluid.right - 10;
-    const ceiling = isGas ? 24 : fluid.surface + 8;
-    const base = isGas ? liquid > 0 ? Math.max(33, fluid.surface - 9) : H - 25 : fluid.base - 8;
-    if (!rebuild && !frozen && prior === 'ice' && phase === 'liquid') {
-      p.melting = { x: p.x, y: p.y, progress: 0, targetX: Math.min(right, left + 12 + random() * 35) };
-    }
-    if (p.melting) {
-      const leap = p.melting;
-      leap.progress = Math.min(1, leap.progress + dt / .55);
-      const t = leap.progress * leap.progress * (3 - 2 * leap.progress);
-      p.x = mix(leap.x, leap.targetX, t);
-      p.y = mix(leap.y, ceiling + 7, t);
-      p.angle = p.rotation + t * p.turn;
-      if (leap.progress >= 1) p.melting = null;
-      continue;
-    }
+    const leavesIce = !rebuild && prior === 'ice' && phase === 'liquid';
+    const gasBase = liquid > 0 ? Math.max(33, fluid.surface - 9) : H - 25;
     if (!rebuild && prior === 'bubble' && isGas) {
-      p.y = base;
+      p.y = gasBase;
       p.vx = p.vx < 0 ? -.43 : .43;
       p.vy = -.90;
+    } else if (leavesIce || (pool && !isGas && (rebuild || prior !== phase))) {
+      const heading = Math.atan2(p.anchor.y, p.anchor.x) + (random() - .5) * .55;
+      p.vx = Math.cos(heading);
+      p.vy = Math.sin(heading);
+      if (leavesIce) {
+        // A newly liquid molecule leaves from its last position on the crystal.
+        p.meltedAt = sceneTime;
+      } else {
+        p.x = ICE_X + p.anchor.x + (random() - .5) * 13;
+        p.y = ICE_Y + p.anchor.y + (random() - .5) * 13;
+      }
     } else if (rebuild || prior !== phase) {
-      p.x = mix(left, right, random());
-      p.y = isGas && !rebuild ? base - 1 : mix(ceiling, base, random());
+      if (isGas) {
+        p.x = mix(25, W - 25, random());
+        p.y = rebuild ? mix(24, gasBase, random()) : gasBase - 1;
+      } else {
+        p.x = mix(fluid.left + 10, fluid.right - 10, random());
+        p.y = mix(fluid.surface + 8, fluid.base - 8, random());
+      }
       p.vx = Math.cos(p.heading + sceneTime * .56);
       p.vy = Math.sin(p.heading + sceneTime * .56);
     }
@@ -818,11 +886,10 @@ function updateScene(dt, rebuild = false) {
       p.vx /= norm;
       p.vy /= norm;
       movingLiquid.push(p);
-      pushing.push([p, left, right, ceiling, base]);
     }
     p.x += p.vx * speed * dt;
     p.y += p.vy * speed * dt;
-    fixWithin(p, left, right, ceiling, base);
+    if (isGas) fixWithin(p, 25, W - 25, 24, gasBase);
     p.angle = p.rotation + sceneTime * p.turn * (isGas ? 2 : .45 + waterWarmth * .9);
   }
 
@@ -844,7 +911,7 @@ function updateScene(dt, rebuild = false) {
         q.y += dy * offset;
       }
     }
-    for (const args of pushing) fixWithin(...args);
+    for (const p of movingLiquid) keepLiquidWithin(p);
   }
 
   if (tracking && dt > 0) {
@@ -904,6 +971,44 @@ function sceneLabel(ctx, label, x, y, color) {
   ctx.fillText(label, clamp(x, 8 + width / 2, W - 8 - width / 2), y);
 }
 
+function drawMeltPool(ctx, pool, liquid) {
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, .18 + liquid * 2.6);
+  ctx.beginPath();
+  for (let step = 0; step < 80; step++) {
+    const angle = step * Math.PI / 40;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const scale = 1 / Math.pow(Math.abs(cos) ** pool.power + Math.abs(sin) ** pool.power, 1 / pool.power);
+    const ripple = 1 + .009 * Math.sin(angle * 6 + sceneTime * 1.7);
+    const x = pool.x + pool.rx * cos * scale * ripple;
+    const y = pool.y + pool.ry * sin * scale * ripple;
+    if (step === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = '#61c9cf49';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  if (pool.hull.length >= 3) {
+    pool.hull.forEach((point, i) => {
+      const expansion = 1 + 7 / Math.max(7, Math.hypot(point.x, point.y));
+      const x = ICE_X + point.x * expansion;
+      const y = ICE_Y + point.y * expansion;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+  }
+  const gradient = ctx.createLinearGradient(0, pool.y - pool.ry, 0, pool.y + pool.ry);
+  gradient.addColorStop(0, '#4dcbcb22');
+  gradient.addColorStop(1, '#3fb5b737');
+  ctx.fillStyle = gradient;
+  ctx.fill('evenodd');
+  ctx.restore();
+}
+
 function drawScene() {
   if (!sceneCanvasSize) return;
   const { width, height } = sceneCanvasSize;
@@ -923,7 +1028,9 @@ function drawScene() {
   for (let x = 16; x < W; x += 24) line(ctx, x, 0, x, H);
   for (let y = 16; y < H; y += 24) line(ctx, 0, y, W, y);
 
-  if (fluid.liquid > 0 && fluid.right > fluid.left + 20) {
+  if (fluid.meltPool) {
+    if (fluid.iceCount < count) drawMeltPool(ctx, fluid.meltPool, fluid.liquid);
+  } else if (fluid.liquid > 0) {
     const gradient = ctx.createLinearGradient(0, fluid.surface, 0, fluid.base);
     gradient.addColorStop(0, '#55d8cc23');
     gradient.addColorStop(1, '#3d9cb42b');
@@ -966,6 +1073,15 @@ function drawScene() {
         }
       }
     }
+    if (fluid.meltPool) {
+      ctx.strokeStyle = '#99e5ec8c';
+      for (const a of liquid) {
+        const neighbor = particles.find(b => b.phase === 'ice' && Math.hypot(a.x - b.x, a.y - b.y) < 28);
+        if (neighbor && Math.sin(sceneTime * 2.5 + a.jitter) > .30) {
+          line(ctx, a.x, a.y, neighbor.x, neighbor.y);
+        }
+      }
+    }
     ctx.setLineDash([]);
   }
 
@@ -985,7 +1101,21 @@ function drawScene() {
     ctx.lineWidth = 1.4;
     ctx.stroke();
   }
-  for (const p of particles) molecule(ctx, p);
+  for (const p of particles) {
+    molecule(ctx, p);
+    if (fluid.meltPool && p.meltedAt !== undefined) {
+      const age = (sceneTime - p.meltedAt) / .65;
+      if (age < 1) {
+        ctx.save();
+        ctx.globalAlpha = .65 * (1 - age);
+        circle(ctx, p.x, p.y, 9 + age * 4);
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = '#9effed';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
   if (tracking) {
     circle(ctx, tracked.x, tracked.y, tracked.phase === 'bubble' ? 6.5 : 11.3);
     ctx.lineWidth = 1.6;
@@ -993,8 +1123,12 @@ function drawScene() {
     ctx.stroke();
   }
 
-  if (fluid.ice > 0) sceneLabel(ctx, '冰晶', fluid.iceCenter - (1 - fluid.ice) * 77, 20, '#bad9ff');
-  if (fluid.liquid > 0) sceneLabel(ctx, '液態水', (fluid.left + fluid.right) / 2, fluid.ice > 0 ? 26 : 258, '#95eee4');
+  if (fluid.iceCount > 0) sceneLabel(ctx, '冰晶', ICE_X, 20, '#bad9ff');
+  if (fluid.meltPool && fluid.iceCount < count) {
+    sceneLabel(ctx, '周圍的液態水', ICE_X + fluid.meltPool.rx + 48, 48, '#95eee4');
+  } else if (!fluid.meltPool && fluid.liquid > 0) {
+    sceneLabel(ctx, '液態水', ICE_X, 258, '#95eee4');
+  }
   if (fluid.gas > 0) sceneLabel(ctx, '水蒸氣', fluid.liquid > 0 ? 83 : W / 2, 20, '#fac8ee');
 }
 
