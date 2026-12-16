@@ -89,6 +89,12 @@
   .dash-key { width: 17px; border-top: 2px dashed #a2bddb; }
   .tracked-key { width: 12px; height: 12px; border: 1.5px solid #ffd584; border-radius: 50%; }
   .bubble-key { width: 13px; height: 13px; border: 1.5px solid #ecaee1; border-radius: 50%; }
+  .temperature-key { margin-inline-start: auto; }
+  .temperature-scale { position: relative; width: clamp(50px, 10vw, 100px); height: 6px; border-radius: 5px; }
+  .temperature-scale i {
+    position: absolute; top: 50%; left: 0%; width: 9px; height: 9px; transform: translate(-50%, -50%);
+    border: 1.5px solid #fff; border-radius: 50%; background: #163053;
+  }
   .plot-card { display: flex; flex-direction: column; }
   .plot-card .card-head { padding-bottom: 5px; }
   .axis-switch { display: flex; align-items: center; padding: 2px; gap: 2px; border-radius: 8px; background: #edf2fa; white-space: nowrap; }
@@ -180,6 +186,7 @@
     h2 { font-size: 1rem; }
     .chamber { margin: 0 8px; }
     .legend { padding: 7px 10px 8px; gap: 5px 10px; font-size: .68rem; }
+    .temperature-key { margin-inline-start: 0; }
     .micro-control { font-size: .69rem; padding: 5px 6px; }
     .transport { grid-template-columns: 1fr auto; padding: 7px 9px; row-gap: 4px; }
     .scrubber { grid-row: 1; grid-column: 1 / -1; }
@@ -229,6 +236,9 @@
         <span class="key" id="bond-key"><span class="dash-key" aria-hidden="true"></span>分子間的氫鍵</span>
         <span class="key" id="track-key" hidden><span class="tracked-key" aria-hidden="true"></span>同一顆水分子</span>
         <span class="key" id="bubble-key" hidden><span class="bubble-key" aria-hidden="true"></span>水蒸氣泡</span>
+        <span class="key temperature-key" aria-label="分子以藍色表示低溫、橘紅色表示高溫">
+          低溫 <span class="temperature-scale" id="temperature-scale" aria-hidden="true"><i id="temperature-marker"></i></span> 高溫
+        </span>
       </div>
     </section>
 
@@ -295,7 +305,7 @@
   <details class="method">
     <summary>模型假設與熱量資料</summary>
     <p>假設純水維持在 1 大氣壓，近似均勻、緩慢加熱，忽略容器吸熱、熱散失與沸騰前的表面蒸發。水蒸氣仍可在恆壓下受熱。若加熱功率固定，吸收的熱量與加熱時間成正比。</p>
-    <p>分子位置、速度、氫鍵、氣泡與體積是二維教學示意。選取「凍結畫面」可停住分子動畫與加熱。單獨暫停加熱進度時，仍可觀察這個溫度下的分子熱運動。</p>
+    <p>分子的顏色代表溫度。二維動畫放大了振動幅度與速度的變化，虛線代表分子之間的氫鍵。選取「凍結畫面」可停住分子動畫與加熱。單獨暫停加熱進度時，仍可觀察這個溫度下的分子熱運動。</p>
     <p>每公斤的加熱量以固定比熱近似。使用冰 2.09、液態水 4.18、水蒸氣 1.86 kJ/(kg·°C)，熔化潛熱約 334 kJ/kg，汽化潛熱約 2257 kJ/kg。參考 <a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions">OpenStax《Chemistry 2e》10.3 Phase Transitions</a>。</p>
   </details>
 </main>
@@ -309,7 +319,7 @@ const STAGES = [
     name: '冰升溫', phase: '冰', temp: '−20 → 0°C', color: '#305cd0',
     t0: -20, t1: 0, heat: 41.8, display: 0.15,
     title: '分子在晶格原位附近振動',
-    text: '虛線代表分子之間的氫鍵。冰晶的規則排列仍在，溫度愈高，水分子在原位附近的振動通常愈明顯。',
+    text: '虛線代表分子之間的氫鍵。從 −20°C 往 0°C 拖，看每顆水分子在自己的晶格位置附近振動得愈來愈大。',
     energyTitle: '熱運動增強，溫度上升',
     energy: '吸熱使冰的內能增加，分子在晶格中的熱運動變得更明顯。',
     question: '晶格裡的分子有在動嗎？',
@@ -321,7 +331,7 @@ const STAGES = [
     title: '冰從表面融化，液態水出現在周圍',
     text: '看冰晶外緣。水分子離開原本的晶格位置，就成為貼著冰面的液態水，可以在周圍移動、交換鄰居。持續吸熱時，離開冰晶的分子多於接回去的分子，冰晶的邊界逐步往內退。',
     energyTitle: '冰轉為液態水，維持 0°C',
-    energy: '冰晶中的部分分子間作用被克服，氫鍵網絡重新排列，分子間的平均位能上升。平台愈往右，液態水的比例愈高。',
+    energy: '氫鍵網絡重新排列，分子間的平均位能上升。平台愈往右，液態水愈多。溫度維持 0°C，所以冰和水的分子顏色保持一致。',
     question: '同樣是 0°C，平台左端和右端差在哪裡？',
     answer: '越往右，累計吸收的熱量越多，還排在冰晶裡的分子越少，在冰晶周圍移動的液態分子越多。兩者接觸的地方就是冰水交界。'
   },
@@ -331,7 +341,7 @@ const STAGES = [
     title: '分子在彼此附近移動、交換鄰居',
     text: '液態的水分子靠得近，彼此之間會反覆形成和重組氫鍵。升溫時，分子的熱運動更劇烈，移動得更快。',
     energyTitle: '熱運動增強，溫度上升',
-    energy: '液態水吸熱後內能增加。拖動這一段，觀察分子運動的快慢和溫度如何一起改變。',
+    energy: '比較接近 0°C 和接近 100°C 的畫面。分子由藍轉橘紅，同一段時間內移動得更遠。',
     question: '液態水裡還有氫鍵嗎？',
     answer: '有。分子移動時，有些氫鍵斷開，有些氫鍵形成。液態水的分子因此能不斷交換鄰居。'
   },
@@ -341,7 +351,7 @@ const STAGES = [
     title: '液體內部出現水蒸氣泡',
     text: '有些水分子進入氣泡。水蒸氣泡在液體內部形成、長大並上升，到達液面後，水蒸氣散入液面上方。',
     energyTitle: '液態水汽化，維持 100°C',
-    energy: '吸收的熱主要用於克服分子間吸引，也讓水蒸氣膨脹時能對外做功。平台愈往右，水蒸氣的比例愈高。',
+    energy: '吸收的熱主要用於克服分子間吸引，也讓水蒸氣膨脹時能對外做功。平台上水蒸氣愈來愈多，分子顏色維持在 100°C 的橘紅色。',
     question: '沸騰時，氣泡裡主要是什麼？',
     answer: '主要是水蒸氣，也就是氣態的 H₂O。氣泡從液體內升到液面。分離的是原先相鄰的水分子，每顆水分子的結構仍保持。'
   },
@@ -371,6 +381,44 @@ const W = 640;
 const H = 274;
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const mix = (a, b, t) => a + (b - a) * t;
+const TEMPERATURE_COLORS = [
+  { temperature: -20, rgb: [92, 176, 255] },
+  { temperature: 0, rgb: [168, 215, 255] },
+  { temperature: 26, rgb: [255, 217, 137] },
+  { temperature: 63, rgb: [255, 163, 71] },
+  { temperature: 100, rgb: [255, 104, 75] },
+  { temperature: 120, rgb: [255, 54, 87] }
+];
+const temperatureProgress = temperature => clamp((temperature + 20) / 140, 0, 1);
+const rgb = (channels, opacity = 1) => `rgb(${channels.join(' ')} / ${opacity})`;
+$('temperature-scale').style.background = `linear-gradient(to right, ${TEMPERATURE_COLORS.map(
+  stop => `${rgb(stop.rgb)} ${temperatureProgress(stop.temperature) * 100}%`
+).join(', ')})`;
+
+function moleculeTint(temperature) {
+  const upper = TEMPERATURE_COLORS.findIndex(stop => stop.temperature > temperature);
+  if (upper < 0) return TEMPERATURE_COLORS.at(-1).rgb;
+  if (upper === 0) return TEMPERATURE_COLORS[0].rgb;
+  const from = TEMPERATURE_COLORS[upper - 1];
+  const to = TEMPERATURE_COLORS[upper];
+  const fraction = (temperature - from.temperature) / (to.temperature - from.temperature);
+  return from.rgb.map((channel, index) => Math.round(mix(channel, to.rgb[index], fraction)));
+}
+
+function molecularMotion(temperature) {
+  const iceWarmth = clamp((temperature + 20) / 20, 0, 1);
+  const waterWarmth = clamp(temperature / 100, 0, 1);
+  const gasWarmth = clamp((temperature - 100) / 20, 0, 1);
+  return {
+    iceAmplitude: mix(.65, 6.5, iceWarmth),
+    iceSwing: mix(.035, .30, iceWarmth),
+    liquidSpeed: mix(16, 89, waterWarmth),
+    gasSpeed: mix(98, 173, gasWarmth),
+    liquidSpin: mix(.65, 2.85, waterWarmth),
+    gasSpin: mix(2.8, 5.0, gasWarmth),
+    liquidBondRate: mix(1.5, 4.2, waterWarmth)
+  };
+}
 const pct = new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 1 });
 let coordinate = 0;
 let axisMode = 'teaching';
@@ -382,6 +430,9 @@ let previousStage = -1;
 let trackTrail = [];
 let trackClock = 0;
 let sceneTime = 0;
+let liquidAngleTime = 0;
+let gasAngleTime = 0;
+let liquidBondTime = 0;
 let chartLayout;
 let chartPointer = null;
 let snapshot;
@@ -444,6 +495,7 @@ function updateUI() {
   const temperatureText = String(Math.round(temperature)).replace('-', '−');
   const phase = phaseName(phaseAmounts);
   $('temperature').innerHTML = `${temperatureText}<span>°C</span>`;
+  $('temperature-marker').style.left = `${temperatureProgress(temperature) * 100}%`;
   $('phase').textContent = phase;
   $('heat').textContent = `累計吸熱 ${pct.format(heat)} kJ/kg`;
   $('scrub-state').textContent = `${LETTERS[index]} · ${stage.name} ${Math.round(fraction * 100)}%`;
@@ -817,15 +869,15 @@ function updateScene(dt, rebuild = false) {
       inBubble.set(rank, { bubble, seat: i });
     }
   });
-  sceneGeometry = { fluid, lanes };
+  const movement = molecularMotion(data.temperature);
+  sceneGeometry = { fluid, lanes, movement };
+  liquidAngleTime += dt * movement.liquidSpin;
+  gasAngleTime += dt * movement.gasSpin;
+  liquidBondTime += dt * movement.liquidBondRate;
   const movingLiquid = [];
   const keepLiquidWithin = pool
     ? p => containMeltWater(p, pool)
     : p => fixWithin(p, fluid.left + 10, fluid.right - 10, fluid.surface + 8, fluid.base - 8);
-  const iceWarmth = clamp((data.temperature + 20) / 20, 0, 1);
-  const waterWarmth = clamp(data.temperature / 100, 0, 1);
-  const gasWarmth = clamp((data.temperature - 100) / 20, 0, 1);
-
   for (const p of particles) {
     const rank = gasRank[p.id];
     const seat = inBubble.get(rank);
@@ -834,11 +886,15 @@ function updateScene(dt, rebuild = false) {
     p.phase = phase;
     if (rebuild || phase !== 'liquid') p.meltedAt = undefined;
     if (phase === 'ice') {
-      const s = sceneTime * (8 + 3.5 * iceWarmth);
-      const amplitude = mix(.8, 3.8, iceWarmth);
-      p.x = ICE_X + p.anchor.x + Math.sin(s + p.jitter) * amplitude;
-      p.y = ICE_Y + p.anchor.y + Math.cos(s * .86 + p.jitter * 1.29) * amplitude;
-      p.angle = p.rotation + Math.sin(s * .7 + p.jitter) * (.035 + iceWarmth * .17);
+      const s = sceneTime * 9.6;
+      const xPhase = s + p.jitter;
+      const yPhase = s * .86 + p.jitter * 1.29;
+      const amplitude = movement.iceAmplitude;
+      p.x = ICE_X + p.anchor.x + Math.sin(xPhase) * amplitude;
+      p.y = ICE_Y + p.anchor.y + Math.cos(yPhase) * amplitude;
+      p.trailX = (Math.sin(xPhase) - Math.sin(xPhase - 1.1)) * amplitude;
+      p.trailY = (Math.cos(yPhase) - Math.cos(yPhase - .95)) * amplitude;
+      p.angle = p.rotation + Math.sin(s * .7 + p.jitter) * movement.iceSwing;
       continue;
     }
     if (phase === 'bubble') {
@@ -846,7 +902,7 @@ function updateScene(dt, rebuild = false) {
       const angle = sceneTime * 3 + seat.seat * Math.PI;
       p.x = bubble.x + Math.cos(angle) * bubble.radius * .34;
       p.y = bubble.y + Math.sin(angle) * bubble.radius * .34;
-      p.angle = p.rotation + sceneTime * p.turn;
+      p.angle = p.rotation + gasAngleTime * p.turn;
       continue;
     }
     const isGas = phase === 'gas';
@@ -878,7 +934,7 @@ function updateScene(dt, rebuild = false) {
       p.vx = Math.cos(p.heading + sceneTime * .56);
       p.vy = Math.sin(p.heading + sceneTime * .56);
     }
-    const speed = isGas ? mix(91, 127, gasWarmth) : mix(16, 48, waterWarmth);
+    const speed = isGas ? movement.gasSpeed : movement.liquidSpeed;
     if (!isGas) {
       p.vx += Math.sin(sceneTime * 2 + p.jitter) * dt * 1.6;
       p.vy += Math.cos(sceneTime * 2.1 + p.jitter * .7) * dt * 1.6;
@@ -890,7 +946,7 @@ function updateScene(dt, rebuild = false) {
     p.x += p.vx * speed * dt;
     p.y += p.vy * speed * dt;
     if (isGas) fixWithin(p, 25, W - 25, 24, gasBase);
-    p.angle = p.rotation + sceneTime * p.turn * (isGas ? 2 : .45 + waterWarmth * .9);
+    p.angle = p.rotation + (isGas ? gasAngleTime : liquidAngleTime) * p.turn;
   }
 
   const passes = rebuild ? 14 : 2;
@@ -926,15 +982,7 @@ function updateScene(dt, rebuild = false) {
   }
 }
 
-const colors = {
-  ice: { oxygen: '#75b7ff', hydrogen: '#d9ebff', shade: '#4e78e0' },
-  liquid: { oxygen: '#57d7d9', hydrogen: '#dbfff5', shade: '#219aa5' },
-  gas: { oxygen: '#e496d3', hydrogen: '#ffe4f8', shade: '#a54d98' }
-};
-
-function molecule(ctx, p) {
-  const phase = p.phase === 'bubble' ? 'gas' : p.phase;
-  const tint = colors[phase];
+function molecule(ctx, p, tint) {
   const scale = p.phase === 'bubble' ? .57 : 1;
   const angle = p.angle;
   for (const offset of [-.91, .91]) {
@@ -953,6 +1001,25 @@ function molecule(ctx, p) {
   ctx.fillStyle = '#ffffff7b';
   circle(ctx, p.x - 1.65 * scale, p.y - 1.75 * scale, 1.25 * scale);
   ctx.fill();
+}
+
+function drawMotionTrails(ctx, movement, color) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.7;
+  ctx.strokeStyle = rgb(color, .42);
+  ctx.beginPath();
+  for (const p of particles) {
+    if (p.phase === 'bubble') continue;
+    const speed = p.phase === 'gas' ? movement.gasSpeed : movement.liquidSpeed;
+    const dx = p.phase === 'ice' ? p.trailX : p.vx * speed * .15;
+    const dy = p.phase === 'ice' ? p.trailY : p.vy * speed * .15;
+    if (dx * dx + dy * dy < 18) continue;
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x - dx, p.y - dy);
+  }
+  ctx.stroke();
+  ctx.restore();
 }
 
 function sceneLabel(ctx, label, x, y, color) {
@@ -1015,10 +1082,19 @@ function drawScene() {
   if (!width || !height) return;
   const ctx = prepareCanvas($('scene'), width, height);
   ctx.scale(width / W, height / H);
-  const { fluid, lanes } = sceneGeometry;
+  const { fluid, lanes, movement } = sceneGeometry;
+  const color = moleculeTint(snapshot.temperature);
+  const tint = {
+    oxygen: rgb(color),
+    hydrogen: rgb(color.map(channel => Math.round(mix(channel, 255, .62)))),
+    shade: rgb(color.map(channel => Math.round(channel * .66)))
+  };
 
   const background = ctx.createRadialGradient(W * .48, H * .42, 18, W * .48, H * .42, 340);
-  background.addColorStop(0, '#173657');
+  const backgroundAccent = [23, 54, 87].map((channel, index) =>
+    Math.round(mix(channel, color[index], mix(.10, .24, temperatureProgress(snapshot.temperature))))
+  );
+  background.addColorStop(0, rgb(backgroundAccent));
   background.addColorStop(1, '#0a1b34');
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, W, H);
@@ -1066,7 +1142,7 @@ function drawScene() {
       for (let j = i + 1; j < liquid.length && links < 2; j++) {
         const b = liquid[j];
         const separation = Math.hypot(a.x - b.x, a.y - b.y);
-        const duration = Math.sin(sceneTime * (1.5 + snapshot.temperature * .021) + a.jitter + b.jitter);
+        const duration = Math.sin(liquidBondTime + a.jitter + b.jitter);
         if (separation < 32 && duration > .16) {
           line(ctx, a.x, a.y, b.x, b.y);
           links++;
@@ -1094,6 +1170,7 @@ function drawScene() {
     ctx.stroke();
   }
 
+  drawMotionTrails(ctx, movement, color);
   if (tracking && trackTrail.length > 1) {
     ctx.beginPath();
     trackTrail.forEach((point, i) => i ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
@@ -1102,7 +1179,7 @@ function drawScene() {
     ctx.stroke();
   }
   for (const p of particles) {
-    molecule(ctx, p);
+    molecule(ctx, p, tint);
     if (fluid.meltPool && p.meltedAt !== undefined) {
       const age = (sceneTime - p.meltedAt) / .65;
       if (age < 1) {
