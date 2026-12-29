@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>國中自然 2上｜第5、6章 段考複習（檢核＋複習）</title>
+<style>:root{
+  --bg:#f5f7fa;--card:#fff;--line:#dfe4ea;--text:#1d2733;--text2:#46566a;--muted:#6b7a8c;
+  --c3:#0e7c86;--c3s:#e3f4f5;--c4:#5b45b8;--c4s:#ece8fa;--good:#1f8a4c;--goods:#e6f5ec;--bad:#c62828;--bads:#fdecec;--warn:#b26a00;--warns:#fff4dc;
+  --sh:0 1px 3px rgba(20,40,70,.08),0 4px 14px rgba(20,40,70,.05);--r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--c3)}
+h1,h2,h3,h4{line-height:1.4;margin:.2em 0 .5em}
+h2{font-size:24px} h3{font-size:19px} h4{font-size:16.5px}
+p{margin:.5em 0}
+.muted{color:var(--muted);font-size:14.5px}
+/* 上方列 */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(20,40,70,.06)}
+.top-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--text2);font-weight:700;border:1.5px solid transparent;white-space:nowrap}
+.nav a.on{background:var(--c3);color:#fff}
+.nav a:hover:not(.on){border-color:var(--line)}
+.me{font-size:13.5px;color:var(--text2);white-space:nowrap}
+.pbar{height:6px;background:#e7ebf0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3),var(--good));transition:width .4s}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.grow{flex:1;min-width:0}
+.btn{font:inherit;font-weight:700;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;text-decoration:none;display:inline-block;line-height:1.5}
+.btn:hover{border-color:var(--c3)}
+.btn.primary{background:var(--c3);border-color:var(--c3);color:#fff}
+.btn.ok{background:var(--good);border-color:var(--good);color:#fff}
+.btn.warn{background:var(--warns);border-color:#e6b95c;color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.in{font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;width:120px}
+.in.wide{width:190px;font-size:18px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--c3s);color:var(--c3)}
+.chip.c4{background:var(--c4s);color:var(--c4)}
+.chip.gray{background:#eef1f5;color:var(--text2)}
+/* 首頁 */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.hero a{display:block;text-decoration:none;color:var(--text);border-radius:18px;padding:22px 22px 18px;border:2px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.hero a:hover{transform:translateY(-2px)}
+.hero .h1{border-color:#9fd2d6;background:linear-gradient(180deg,#f2fbfb,#fff)}
+.hero .h2{border-color:#c5baf0;background:linear-gradient(180deg,#f6f3ff,#fff)}
+.hero a>b{font-size:22px;display:block}
+.hero span{color:var(--text2);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.steps b{display:block;color:var(--c3)}
+.ident .row{margin:6px 0 0}
+.prog-big{display:flex;gap:18px;align-items:center}
+.prog-big .num{font-size:40px;font-weight:800;color:var(--good);line-height:1}
+.prog-big .num small{font-size:20px;color:var(--text2);font-weight:600}
+/* 章節與任務列表 */
+.sec-h{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.sec-h h3{margin:0}
+.sec-h .sp{margin-left:auto;font-size:14px;color:var(--muted)}
+.ch-h{margin:28px 0 4px;padding:8px 14px;border-radius:12px;color:#fff;font-size:20px;font-weight:800}
+.ch-h.c3{background:var(--c3)} .ch-h.c4{background:var(--c4)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:8px 0}
+.tk{display:block;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--line);border-left:6px solid var(--c3);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.tk.c4{border-left-color:var(--c4)}
+.tk:hover{transform:translateY(-2px)}
+.tk.done{background:var(--goods);border-left-color:var(--good)}
+.tk .tt{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tk h4{margin:6px 0 4px;font-size:16px}
+.tk .codes{font-size:12.5px;color:var(--muted)}
+.st{font-size:13px;font-weight:700;white-space:nowrap}
+.st.ok{color:var(--good)} .st.go{color:var(--c4)} .st.no{color:var(--muted)} .st.hint{color:var(--warn)}
+.tk .tl2{display:flex;gap:6px;margin-top:8px}
+.tk .tl2 a{font-size:13px;font-weight:700;padding:2px 10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--text2)}
+/* 作答 */
+.streak{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700;color:var(--text2)}
+.streak i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.streak i.on{background:var(--good);border-color:var(--good)}
+.q-stem{font-size:18px;line-height:1.85;margin-top:0}
+.svgbox{margin:8px 0;text-align:center}
+.svgbox svg{max-width:100%;height:auto}
+.q-opts{display:grid;gap:8px;margin:6px 0}
+.q-opt{font:inherit;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;line-height:1.6}
+.q-opt:hover:not(:disabled){border-color:var(--c3)}
+.q-opt.sel{border-color:var(--c3);background:var(--c3s);font-weight:700}
+.q-opt.is-right{border-color:var(--good);background:var(--goods)}
+.q-opt.is-wrong{border-color:var(--bad);background:var(--bads)}
+.step{margin:12px 0 4px;font-weight:700;color:var(--text2)}
+.fb{margin-top:12px;padding:12px 16px;border-radius:12px;line-height:1.75}
+.fb.ok{background:var(--goods);border:1.5px solid var(--good)}
+.fb.no{background:var(--bads);border:1.5px solid var(--bad)}
+.fb p{margin:4px 0}
+.pass-box{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--goods);border:2px solid var(--good)}
+.rv-box{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--warns);border:1.5px solid #e6b95c}
+.warn-box{padding:12px 16px;border-radius:12px;background:var(--bads);border:2px solid var(--bad);margin:10px 0}
+/* 複習卡 */
+.rcard h2{margin-top:6px}
+.rcard .goal{font-size:17px;font-weight:700;margin:2px 0 8px}
+.kp{margin:10px 0;padding:12px 16px;border-left:5px solid var(--c3);background:var(--c3s);border-radius:0 12px 12px 0}
+.kp.c4{border-left-color:var(--c4);background:var(--c4s)}
+.kp b.t{display:block;margin-bottom:2px}
+.trap{margin:10px 0;padding:12px 16px;border-left:5px solid var(--bad);background:var(--bads);border-radius:0 12px 12px 0}
+.trap ul,.kp ul{margin:4px 0 4px 1.2em;padding:0}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:center;vertical-align:middle}
+table.t th{background:#eef2f7}
+table.t td.l{text-align:left}
+.tbl-scroll{overflow-x:auto}
+details.qc{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+details.qc summary{cursor:pointer;font-weight:700}
+.nav2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0}
+/* 模擬 */
+.sim{margin:14px 0;border:2px solid #b9c7d8;border-radius:16px;background:#fbfcfe;padding:12px 14px}
+.sim .sh{display:flex;gap:8px;align-items:center;font-weight:800;margin-bottom:6px}
+.sim .sh .chip{background:#fff3d6;color:#8a5a00}
+.sim .obs{margin:0 0 8px;font-size:15px;color:var(--text2)}
+.sim svg{width:100%;max-width:760px;margin:0 auto;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:pan-y}
+.sim svg[data-drag]{touch-action:none}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:8px 0}
+.sim .ctl label{display:flex;gap:6px;align-items:center;font-size:14.5px;font-weight:600}
+.sim .ctl input[type=range]{width:150px}
+.sim .out{font-size:15px;background:#fff;border:1px dashed #b9c7d8;border-radius:10px;padding:6px 12px;margin-top:6px;line-height:1.7}
+.sim .seg button{font:inherit;font-size:14px;font-weight:700;padding:4px 12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;border-radius:8px}
+.sim .seg button.on{background:var(--c3);border-color:var(--c3);color:#fff}
+/* 地圖 */
+.map-sec{margin:12px 0}
+.mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mp a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--text);padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.mp a:hover{border-color:var(--c3)}
+.mp a.done{background:var(--goods);border-color:#9fd5b3}
+.mp a.sugg{background:var(--warns);border-color:#e6b95c}
+.mp .id{font-weight:800;color:var(--c3);min-width:32px}
+.mp .c4 .id{color:var(--c4)}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .top-in{padding:6px 10px}.brand small{display:none}.nav{margin-left:0;width:100%;justify-content:space-between}
+  .nav a{flex:1;text-align:center;padding:6px 8px}
+  main{padding:12px 10px 60px}.card{padding:14px}.q-stem{font-size:17px}
+  .sim .ctl input[type=range]{width:120px}
+}
+
+/* v10：答完後選項不要變淡，並用文字標出「你選的／正確」 */
+.q-opt:disabled{opacity:1;cursor:default;color:var(--ink,#222)}
+.q-opt .mk{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.82em;font-weight:700;white-space:nowrap;vertical-align:baseline}
+.q-opt .mk.ok{background:var(--good);color:#fff}
+.q-opt .mk.no{background:var(--bad);color:#fff}
+.codes,.lc{font-size:.8em;color:#8a8f98}
+.chip .lc{color:inherit;opacity:.65;font-weight:400}
+
+/* v11：手機上的互動元件放大 */
+@media (pointer:coarse),(max-width:640px){
+  .sim .ctl label{min-height:44px;font-size:15px}
+  .sim .ctl input[type=checkbox]{width:26px;height:26px;flex:none}
+  .sim .ctl input[type=range]{height:34px;flex:1 1 140px;min-width:120px}
+  .sim .seg button{min-height:44px;padding:8px 14px}
+}
+.fb .why{background:rgba(255,255,255,.65);border-left:4px solid var(--bad);padding:6px 10px;border-radius:6px}
+.sim .ctl label{white-space:nowrap}
+.nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;vertical-align:.95em;margin-right:1px}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="#/">段考複習<small>第5章 溫度與熱 × 第6章 物質的基本結構</small></a>
+<nav class="nav"><a data-k="home" href="#/">首頁</a><a data-k="check" href="#/check">🎯 檢核</a><a data-k="review" href="#/review">📖 複習</a></nav>
+<span class="me">👤 <span id="me"></span>　通過 <b id="ptxt"></b></span></div><div class="pbar"><i id="pbar"></i></div></header>
+<main id="view"></main>
+<script>
+/* ---- a_base.js ---- */
+'use strict';
+/* ===== 國中自然 2上 第5、6章 段考複習：基礎工具、題型建構、任務／複習卡登錄 ===== */
+const EXAM = 'e3';                 // 第三次段考（回傳時用來分開兩次段考的紀錄）
+const PASS = 3;                    // 連續答對幾題才算通過
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbze_RHP4FSaRdN54hviuC_IamEAJ2X6_7oAd322CKOEuLhbBvGGjWimZxbGmlrSAbVm-Q/exec';
+const FILE_MODE = location.protocol === 'file:';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[rnd(0, a.length - 1)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i);[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const round = (x, d = 0) => Math.round(x * 10 ** d) / 10 ** d;
+const near = (x, y, rel = 1e-6, abs = 1e-9) => Math.abs(x - y) <= Math.max(Math.abs(y) * rel, abs);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const strip = s => String(s).replace(/<[^>]+>/g, '');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('nat2e3:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('nat2e3:' + k, JSON.stringify(v)); } catch (e) { } },
+};
+function parseNum(s) {                    // 支援 2.5e6、2.5×10^6、千分位逗號
+  s = String(s).trim().replace(/,/g, '').replace(/[−–]/g, '-').replace(/\s+/g, '');
+  const m = s.match(/^(-?[\d.]+)[×xX*]10\^?(-?\d+)$/);
+  if (m) return Number(m[1]) * 10 ** Number(m[2]);
+  return s === '' ? NaN : Number(s);
+}
+const fmt = x => {                        // 數字顯示：很大或很小用科學記號
+  if (x === 0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  if (e >= -3 && e <= 5) return String(round(x, 6));
+  return `${round(x / 10 ** e, 4)}×10<sup>${e}</sup>`;
+};
+
+/* ---------- 題型：選擇／兩階層（答案＋理由）／數值 ---------- */
+const MC = (stem, opts, a, exp, extra = {}) => ({ type: 'mc', stem, opts, a, exp, ...extra });
+const TT = (stem, opts, a, ropts, ra, exp, extra = {}) => ({ type: 'tt', stem, opts, a, ropts, ra, exp, ...extra });
+const NUM = (stem, ans, unit, exp, extra = {}) => ({ type: 'num', stem, ans, unit, exp, ...extra });
+
+/* 題庫：每筆 {t:錯誤類型, q, o:[選項], a:正解索引, r:[理由], ra, e:解釋, tf:true/false(是非題), svg} */
+const _last = {};
+function bank(id, arr) {
+  return () => {
+    let b, n = 0;
+    do { b = pick(arr); } while (arr.length > 1 && _last[id] === b.q && ++n < 30);
+    _last[id] = b.q;
+    const extra = { tag: b.t || id, svg: typeof b.svg === 'function' ? b.svg() : b.svg, w: b.w, rw: b.rw };   // w／rw：每個選項「為什麼不是它」（和 o／r 同順序，正確的那個留空字串）
+    if (b.tf !== undefined) return MC(b.q, ['正確', '錯誤'], b.tf ? 0 : 1, b.e, { ...extra, fixed: true });
+    return b.r ? TT(b.q, b.o, b.a, b.r, b.ra, b.e, extra) : MC(b.q, b.o, b.a, b.e, extra);
+  };
+}
+/* 題庫＋出題器混合：約 45% 用出題器（隨機生成），其餘抽題庫 */
+const mixGen = (id, bk, gens) => { const g0 = bank(id, bk); return () => Math.random() < .45 ? pick(gens)() : g0(); };
+/* 讓出題器自動補上 tag（錯誤類型） */
+const tagged = (tag, q) => { q.tag = q.tag || tag; return q; };
+
+/* ---------- 章節、任務、複習卡登錄 ---------- */
+const SECS = [
+  { id: '5-1', ch: 5, name: '5-1 溫度與溫度計' }, { id: '5-2', ch: 5, name: '5-2 熱量' }, { id: '5-3', ch: 5, name: '5-3 比熱' },
+  { id: '5-4', ch: 5, name: '5-4 熱對物質的影響' }, { id: '5-5', ch: 5, name: '5-5 熱的傳播方式' },
+  { id: '6-1', ch: 6, name: '6-1 元素與化合物' }, { id: '6-2', ch: 6, name: '6-2 生活中常見的元素' }, { id: '6-3', ch: 6, name: '6-3 原子結構' },
+  { id: '6-4', ch: 6, name: '6-4 週期表' }, { id: '6-5', ch: 6, name: '6-5 分子與化學式' },
+];
+const CHS = [{ ch: 5, name: '溫度與熱' }, { ch: 6, name: '物質的基本結構' }];
+const TASKS = [], TASK = {}, CARDS = {};
+function def(id, o) { const t = { id, ch: +o.sec[0], ...o }; TASKS.push(t); TASK[id] = t; }
+function card(id, o) { CARDS[id] = o; }
+const SIMS = {};           // 互動模擬：SIMS[名稱] = (host) => {...}
+
+/* ---------- 複習卡的版面小工具 ---------- */
+const kp = (t, h, c4) => `<div class="kp ${c4 ? 'c4' : ''}"><b class="t">${t}</b>${h}</div>`;
+const tbl = (head, rows) => `<div class="tbl-scroll"><table class="t"><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---- b_svg.js ---- */
+/* ===== SVG 圖形工具（題目附圖與複習卡用） ===== */
+const COL = { k: '#222', r: '#d32f2f', b: '#1565c0', o: '#e07b00', g: '#2e7d32', p: '#7b1fa2', gr: '#8a97a6' };
+const arrowDefs = () => ['k', 'r', 'b', 'o', 'g', 'p'].map(c => `<marker id="ah-${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${COL[c]}"/></marker>`).join('');
+const SVG = (w, h, inner, style = '') => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14" style="max-width:${w}px;${style}"><defs>${arrowDefs()}</defs>${inner}</svg>`;
+const line = (x1, y1, x2, y2, c = 'k', w = 2, extra = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[c] || c}" stroke-width="${w}" ${extra}/>`;
+const arrow = (x1, y1, x2, y2, c = 'k', w = 2.5, extra = '') => line(x1, y1, x2, y2, c, w, `marker-end="url(#ah-${c})" ${extra}`);
+const midArrow = (x1, y1, x2, y2, c = 'k', w = 2, frac = .5, extra = '') => {
+  const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, mx = x1 + (x2 - x1) * frac, my = y1 + (y2 - y1) * frac;
+  return line(x1, y1, x2, y2, c, w, extra) + `<polygon points="-7,-4.5 5,0 -7,4.5" transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${a.toFixed(1)})" fill="${COL[c] || c}"/>`;
+};
+const text = (x, y, s, c = 'k', size = 14, anchor = 'middle', extra = '') => `<text x="${x}" y="${y}" fill="${COL[c] || c}" font-size="${size < 13 && innerWidth < 640 ? 13.5 : size}" text-anchor="${anchor}" ${extra}>${s}</text>`;
+const d2r = d => d * Math.PI / 180;
+
+/* ---- 週期波（橫波）：公分格線，用來讀波長、振幅 ---- */
+
+/* ===== 第 5、6 章用的圖 ===== */
+/* 折線圖：lines=[{pts:[[x,y],...], label, c, dash}]，可加 regions（例題式「甲乙區」標字）與 xt/yt 刻度 */
+function graphSvg({ xmax, ymax, xt = 1, yt = 5, xl = '加熱時間（分鐘）', yl = '上升溫度（℃）', lines = [], labels = [], w = 420, h = 260, showY = true, showX = true }) {
+  const x0 = 54, y0 = h - 40, W = w - x0 - 24, H = y0 - 24, X = x => x0 + x / xmax * W, Y = y => y0 - y / ymax * H;
+  let s = '';
+  for (let x = 0; x <= xmax + 1e-9; x += xt) { s += line(X(x), Y(0), X(x), Y(ymax), '#e3e8ee', 1); if (showX) s += text(X(x), y0 + 18, round(x, 2), 'gr', 12); }
+  for (let y = 0; y <= ymax + 1e-9; y += yt) { s += line(X(0), Y(y), X(xmax), Y(y), '#e3e8ee', 1); if (showY) s += text(x0 - 6, Y(y) + 4, round(y, 2), 'gr', 12, 'end'); }
+  s += line(X(0), Y(0), X(xmax) + 6, Y(0), 'k', 1.6) + line(X(0), Y(0), X(0), Y(ymax) - 6, 'k', 1.6);
+  s += text(X(xmax), y0 + 34, xl, 'k', 13, 'end') + text(x0 - 40, 16, yl, 'k', 13, 'start');
+  lines.forEach(L => {
+    s += `<polyline points="${L.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${COL[L.c] || L.c}" stroke-width="3" ${L.dash ? 'stroke-dasharray="7 5"' : ''}/>`;
+    if (L.dots) L.pts.forEach(p => s += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${COL[L.c] || L.c}"/>`);
+    if (L.label) { const p = L.pts[L.pts.length - 1]; s += text(Math.min(X(p[0]) + 4, w - 4), Math.max(Y(p[1]) - 8, 14), L.label, L.c, 14, X(p[0]) + 4 > w - 60 ? 'end' : 'start', 'font-weight="700"'); }
+  });
+  labels.forEach(([x, y, t, c]) => s += text(X(x), Y(y), t, c || 'k', 15, 'middle', 'font-weight="700"'));
+  return SVG(w, h, s);
+}
+/* 水的加熱曲線（時間－溫度），marks=true 時標 a～e 段 */
+function heatCurveSvg({ marks = true, names = false, w = 440, h = 250 } = {}) {
+  const pts = [[0, -20], [1, 0], [3, 0], [5, 100], [9, 100], [10, 125]];
+  const x0 = 60, y0 = h - 40, X = t => x0 + t / 10.4 * (w - x0 - 20), Y = T => y0 - (T + 30) / 165 * (y0 - 20);
+  let s = line(X(0), Y(-30), X(10.4), Y(-30), 'k', 1.6) + line(X(0), Y(-30), X(0), Y(135), 'k', 1.6);
+  s += line(X(0), Y(0), X(10.4), Y(0), 'gr', 1, 'stroke-dasharray="4 4"') + line(X(0), Y(100), X(10.4), Y(100), 'gr', 1, 'stroke-dasharray="4 4"');
+  s += text(X(0) - 6, Y(0) + 4, '0', 'k', 13, 'end') + text(X(0) - 6, Y(100) + 4, '100', 'k', 13, 'end') + text(x0 - 46, 16, '溫度（℃）', 'k', 13, 'start') + text(X(10.4), y0 + 22, '加熱時間 →', 'k', 13, 'end');
+  s += `<polyline points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${COL.r}" stroke-width="3.2"/>`;
+  const seg = [['a', .5, -10, '固態'], ['b', 2, 0, '固液共存'], ['c', 4, 50, '液態'], ['d', 7, 100, '液氣共存'], ['e', 9.6, 112, '氣態']];
+  seg.forEach(([k, t, T, n]) => {
+    if (marks) s += text(X(t) + (k === 'c' ? -14 : 0), Y(T) - 10, k, 'b', 16, 'middle', 'font-weight="700"');
+    if (names) s += text(X(t) + (k === 'c' ? 26 : 0), Y(T) + (k === 'b' || k === 'd' ? 20 : 26), n, 'g', 12);
+  });
+  return SVG(w, h, s);
+}
+/* 粒子模型盒：mols=[{a:['O','H','H'], ...}]，同一個分子的原子擠在一起；原子以顏色區分 */
+const ATC = { H: ['#ffffff', 9], O: ['#e53935', 12], C: ['#424242', 12], N: ['#1e63c4', 12], Cl: ['#43a047', 13], Na: ['#8e44ad', 13], He: ['#f6c343', 10], K: ['#9c7bd8', 13], X: ['#f39c12', 12], Y: ['#16a085', 12], Z: ['#7f8c8d', 12] };
+function atomBall(cx, cy, el) { const [c, r] = ATC[el] || ['#999', 11]; return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="#333" stroke-width="1.4"/>`; }
+function molSvg(atoms, cx, cy) {         // 小分子：最多 3 個原子，中間那個放中央
+  const n = atoms.length, lay = n === 1 ? [[0, 0]] : n === 2 ? [[-9, 0], [9, 0]] : [[-15, 4], [0, -4], [15, 4]];
+  const ord = n === 3 ? [atoms[1], atoms[0], atoms[2]] : atoms;
+  return ord.map((el, i) => atomBall(cx + lay[i][0], cy + lay[i][1], el)).join('');
+}
+function particleBox(mols, { w = 160, h = 130, label = '' } = {}) {
+  const cols = Math.max(2, Math.min(3, Math.floor((w - 20) / 56))), rows = Math.ceil(mols.length / cols), cw = (w - 20) / cols, rh = (h - (label ? 30 : 16)) / Math.max(rows, 2);   // 3 原子分子約 54px 寬，欄寬不夠就改 2 欄
+  let s = `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="10" fill="#fbfdff" stroke="#9fb3c8" stroke-width="2"/>`;
+  mols.forEach((m, i) => { const r = Math.floor(i / cols), c = i % cols; s += molSvg(m, 10 + cw * (c + .5) + (cols > 2 ? (r % 2 ? 8 : -4) : 0), 10 + rh * (r + .5)); });
+  if (label) s += text(w / 2, h - 6, label, 'k', 14, 'middle', 'font-weight="700"');
+  return s;
+}
+const boxesSvg = (list, opt = {}) => {   // 並排幾個粒子盒：list=[{mols,label}]
+  const w = opt.w || 150, h = opt.h || 140, per = opt.perRow || list.length, nr = Math.ceil(list.length / per);
+  return SVG(Math.min(per, list.length) * (w + 10), nr * (h + 10), list.map((b, i) => `<g transform="translate(${(i % per) * (w + 10)},${Math.floor(i / per) * (h + 10)})">${particleBox(b.mols, { w, h, label: b.label })}</g>`).join(''));
+};
+/* 原子示意（未依實際比例）：p 質子、n 中子、e 電子 */
+function atomSvg(p, n, e, { w = 260, h = 230, sym = '' } = {}) {
+  const cx = w / 2, cy = h / 2 - 4, nuc = [];
+  const tot = p + n, rr = 9 + Math.sqrt(tot) * 4.2;
+  const kinds = []; for (let i = 0; i < tot; i++) kinds.push(Math.round((i + 1) * p / tot) > Math.round(i * p / tot) ? 'p' : 'n');   // 質子、中子平均交錯
+  for (let i = 0; i < tot; i++) { const a = i * 2.399, r = Math.sqrt((i + .5) / tot) * (rr - 6); nuc.push([cx + r * Math.cos(a), cy + r * Math.sin(a), kinds[i]]); }
+  let s = `<circle cx="${cx}" cy="${cy}" r="${h / 2 - 14}" fill="none" stroke="#b8c6d6" stroke-dasharray="5 5"/>`;
+  if (e > 2) s += `<circle cx="${cx}" cy="${cy}" r="${h / 2 - 50}" fill="none" stroke="#b8c6d6" stroke-dasharray="5 5"/>`;
+  nuc.forEach(([x, y, k]) => s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${k === 'p' ? '#e53935' : '#9aa5b1'}" stroke="#fff" stroke-width="1"/>` + (k === 'p' ? text(x, y + 3.5, '+', '#fff', 9) : ''));
+  for (let i = 0; i < e; i++) {
+    const inner = e > 2 && i < 2, R = inner ? h / 2 - 50 : h / 2 - 14, k = inner ? i : i - (e > 2 ? 2 : 0), m = inner ? 2 : e - (e > 2 ? 2 : 0), a = -Math.PI / 2 + k * 2 * Math.PI / m + (inner ? .6 : 0);
+    s += `<circle cx="${(cx + R * Math.cos(a)).toFixed(1)}" cy="${(cy + R * Math.sin(a)).toFixed(1)}" r="5.5" fill="#1e63c4"/>` + text(cx + R * Math.cos(a), cy + R * Math.sin(a) + 3.5, '−', '#fff', 10);
+  }
+  if (sym) s += text(w - 8, 20, sym, 'k', 16, 'end', 'font-weight="700"');
+  return SVG(w, h, s);
+}
+/* 週期表前 4 週期（只到鈣）＋族號，用在查位置的題目 */
+function miniPtSvg(hl = '') {
+  const E = [['H', 1, 1], ['He', 1, 18], ['Li', 2, 1], ['Be', 2, 2], ['B', 2, 13], ['C', 2, 14], ['N', 2, 15], ['O', 2, 16], ['F', 2, 17], ['Ne', 2, 18], ['Na', 3, 1], ['Mg', 3, 2], ['Al', 3, 13], ['Si', 3, 14], ['P', 3, 15], ['S', 3, 16], ['Cl', 3, 17], ['Ar', 3, 18], ['K', 4, 1], ['Ca', 4, 2]];
+  const cw = 25, x0 = 34, y0 = 26, GAP = 1.1, col = g => g <= 2 ? g - 1 : g - 10;    // 3～12 族省略，畫成縮短的空隙
+  let s = '';
+  [1, 2, 13, 14, 15, 16, 17, 18].forEach(g => s += text(x0 + (col(g) + (g > 2 ? GAP : 0)) * cw + cw / 2 - 1, y0 - 8, g, 'gr', 11));
+  for (let p = 1; p <= 4; p++) s += text(x0 - 10, y0 + (p - .5) * cw + 4, p, 'gr', 11, 'end');
+  s += text(x0 + 2.55 * cw, y0 + 2.5 * cw, '3～12 族省略', 'gr', 10, 'middle', 'transform="rotate(-90 ' + (x0 + 2.55 * cw) + ' ' + (y0 + 2.5 * cw) + ')"');
+  E.forEach(([e, p, g]) => { const x = x0 + (col(g) + (g > 2 ? GAP : 0)) * cw, y = y0 + (p - 1) * cw;
+    s += `<rect x="${x}" y="${y}" width="${cw - 2}" height="${cw - 2}" rx="3" fill="${e === hl ? '#ffe08a' : '#f3f6fa'}" stroke="#9fb3c8"/>` + text(x + cw / 2 - 1, y + cw / 2 + 4, e, 'k', 11, 'middle', 'font-weight="700"'); });
+  s += text(x0, y0 + 4 * cw + 18, '上方＝族（縱行）　左方＝週期（橫列）', 'gr', 11, 'start');
+  return SVG(x0 + (9 + GAP) * cw + 4, y0 + 4 * cw + 26, s);
+}
+
+/* ---- e_sims0.js ---- */
+/* ===== 互動模擬（共用工具） ===== */
+const Q = (host, k) => host.querySelector(`[data-k="${k}"]`);
+const simBox = (host, title, obs, inner) => { host.innerHTML = `<div class="sh"><span class="chip">🧪 互動模擬</span>${title}</div><p class="obs">👀 <b>觀察：</b>${obs}</p>${inner}`; };
+const rng = (host, label, k, min, max, step, val, unit = '') => `<label>${label}<input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><b data-k="${k}v">${val}${unit}</b></label>`;
+const loop = (host, fn) => { const t0 = performance.now(); const tick = t => { if (!host.isConnected) return; fn((t - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+function dragOn(svg, onMove) {
+  svg.setAttribute('data-drag', '1');   // 只有可拖曳的圖才鎖住觸控捲動
+  const pt = e => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (e.clientX - r.left) / r.width * vb.width, y: (e.clientY - r.top) / r.height * vb.height }; };
+  let on = false;
+  svg.addEventListener('pointerdown', e => { on = true; try { svg.setPointerCapture(e.pointerId); } catch (x) { } onMove(pt(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(pt(e)); });
+  svg.addEventListener('pointerup', () => { on = false; });
+  svg.addEventListener('pointercancel', () => { on = false; });
+}
+let AC = null;
+const audioCtx = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+const stopFns = new Set();                   // 換頁時要關掉的聲音
+const stopAllSounds = () => stopFns.forEach(fn => { try { fn(); } catch (e) { } });
+const bellStrike = (ac, vol) => {            // 敲一下鈴：幾個不成整數倍的泛音，各自慢慢衰減，聽起來像「叮～」
+  if (vol < .01) return; const t0 = ac.currentTime;
+  [[1, 1], [2.76, .55], [5.4, .3], [8.93, .15]].forEach(([m, a]) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 880 * m;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(a * vol * .22, t0 + .006); g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.5);
+    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 1.6);
+  });
+};
+const svgOpen = (w, h, k = 'svg') => `<svg viewBox="0 0 ${w} ${h}" data-k="${k}"><defs>${arrowDefs()}</defs><g data-k="g"></g></svg>`;
+const SIM_TXT_K = 1.35;   // 手機上圖會縮小，圖內文字統一放大，確保可讀
+const setG = (host, s) => { Q(host, 'g').innerHTML = s.replace(/font-size="([\d.]+)"/g, (m, n) => `font-size="${Math.round(n * SIM_TXT_K * 10) / 10}"`); };
+
+
+/* ---- c_q_5a.js ---- */
+/* ===== 5-1 溫度與溫度計、5-2 熱量：T1–T3、H1–H4 題庫與出題器（題目皆為自擬） ===== */
+
+/* T1 溫度的意義與溫度計 */
+def('T1', { sec: '5-1', can: '說出溫度的意義，並知道為什麼要用溫度計量溫度', lc: 'Bb-IV-1', gen: bank('T1', [
+  { t: '溫度的意義', q: '「溫度」是用來描述什麼的物理量？', o: ['物體的冷熱程度', '物體所含的熱量多少', '物體的質量大小', '熱傳播的快慢'], a: 0, e: '溫度描述物體有多冷、多熱；它和「熱量」不是同一件事。', w: ['', '熱量是因為溫差而轉移的能量，不是溫度本身。', '質量是物體所含物質的多少，和冷熱無關。', '熱傳播的快慢是傳導、對流、輻射討論的內容，不是溫度。'] },
+  { t: '感覺不可靠', q: '小華和小美同時摸同一個同學的額頭，一個說「好燙」，一個說「還好」。想確定這位同學有沒有發燒，最好的做法是？', o: ['用體溫計或耳溫槍測量', '再找第三個人來摸', '摸久一點再判斷', '比較兩人誰的手比較冷'], a: 0, e: '每個人對冷熱的感覺不同，只能粗略判斷；要準確知道溫度，就要用溫度計測量。', w: ['', '多找一個人摸還是靠感覺，感覺因人而異，一樣不準。', '摸得再久，靠的仍是皮膚的感覺，無法得到準確的數值。', '手冷不冷只會讓感覺更不一樣，沒辦法得到準確的溫度。'] },
+  { t: '感覺不可靠', tf: false, q: '用手摸就能準確知道物體的溫度，所以溫度計只是方便而已。', e: '手的感覺很直接，但無法精準表達，而且每個人感受不同，所以要用溫度計和溫標來量化溫度。' },
+  { t: '感覺不可靠', tf: true, q: '吃冰覺得冰涼、喝熱水覺得燙嘴，這些感覺很直接，但不能精準說出到底是幾度。', e: '人體能感受冷熱，但感受只能粗略比較；要說出數值，需要溫度計。' },
+  { t: '溫度計的種類', q: '在機場檢疫時，想很快知道一大群旅客的體表溫度，最適合用哪一種工具？', o: ['熱顯像儀', '酒精溫度計', '電子秤', '量筒'], a: 0, e: '熱顯像儀能快速顯示大範圍的溫度分布，適合機場檢疫；酒精溫度計常用來量液體溫度。', w: ['', '酒精溫度計要接觸物體、一次量一個，不適合快速篩檢一大群人。', '電子秤量的是質量，不是溫度。', '量筒量的是液體體積，不是溫度。'] },
+  { t: '溫度計的種類', q: '在實驗室量燒杯中水的溫度，常用下列哪一組工具？', o: ['酒精溫度計、電子溫度計', '耳溫槍、額溫槍', '熱顯像儀、量筒', '天平、直尺'], a: 0, e: '實驗室量液體溫度常用酒精溫度計或電子溫度計；耳溫槍、額溫槍是量體溫用的。', w: ['', '耳溫槍和額溫槍是量人體體溫用的，不是量燒杯裡的水。', '量筒量體積、不量溫度；熱顯像儀用在快速篩檢。', '天平量質量、直尺量長度，都不能量溫度。'] },
+  { t: '溫度的意義', q: '「今天氣溫 32℃」中的 32℃，表示的是？', o: ['空氣的冷熱程度', '空氣含有 32 卡的熱量', '空氣吸收了 32 卡的熱量', '空氣的密度'], a: 0, e: '溫度是冷熱程度的量化；「卡」才是熱量的單位。', w: ['', '「℃」是溫度單位，不是熱量；熱量的單位是卡。', '溫度不是吸收了多少熱量，℃ 和卡是不同的量。', '密度是質量除以體積，和這個數字無關。'] },
+  { t: '溫度計的種類', q: '生病時想量體溫，下列哪一個工具最常見、最合適？', o: ['耳溫槍', '熱顯像儀', '實驗室的酒精溫度計', '雙臂天平'], a: 0, e: '量體溫常用耳溫槍、額溫槍或體溫計。', w: ['', '熱顯像儀多用在機場等需要大量快速篩檢的地方。', '酒精溫度計常用在實驗室量液體溫度。', '天平是量質量的工具。'] },
+  { t: '溫度的意義', tf: true, q: '溫度計可以把物體的冷熱程度變成數字，方便大家比較和溝通。', e: '用溫度計和溫標，就能把冷熱「量化」，大家說的數字才有相同的意義。' },
+  { t: '感覺不可靠', q: '把左手放進熱水、右手放進冷水一會兒，再同時放進同一盆溫水。兩手的感覺會如何？', o: ['左手覺得涼、右手覺得溫暖，兩手感覺不同', '兩手都覺得一樣溫', '兩手都覺得很燙', '兩手都覺得很冰'], a: 0, e: '同一盆水，兩手卻有不同的感覺，說明靠感覺判斷溫度並不可靠。（此題情境為自擬）', w: ['', '兩手原本的冷熱不同，感覺也會不同，不會一樣。', '溫水不會讓剛泡過熱水的左手覺得燙。', '溫水不會讓剛泡過冷水的右手覺得冰。'] },
+]) });
+
+/* T2 熱脹冷縮與自製溫度計 */
+def('T2', { sec: '5-1', can: '用熱脹冷縮說明溫度計（含自製溫度計）的原理', lc: 'Bb-IV-1、Bb-IV-5', gen: bank('T2', [
+  { t: '自製溫度計', q: '把裝滿紅色水、插著細玻璃管的錐形瓶放進熱水中，玻璃管內的水面最後會？', o: ['上升', '下降', '不變', '先升後消失'], a: 0, r: ['水受熱體積膨脹', '水受熱體積收縮'], ra: 0, e: '瓶中的水受熱膨脹，多出來的體積只能往細管裡跑，所以水面上升。', w: ['', '放進熱水是受熱，水會膨脹，水面不會下降。', '溫度改變，水的體積就會改變，水面會移動。', '水只是體積變大，不會消失。'], rw: ['', '水受熱是膨脹，不是收縮。'] },
+  { t: '自製溫度計', q: '同一個自製溫度計，放進冰水後，玻璃管內的水面最後會？', o: ['上升', '下降', '不變', '先降後回到原位'], a: 1, r: ['水遇冷體積膨脹', '水遇冷體積收縮'], ra: 1, e: '水遇冷收縮，體積變小，細管中的水面就下降。', w: ['遇冷時水收縮，水面不會上升。', '', '溫度改變，水的體積就會改變。', '只要一直放在冰水中，水面會停在較低的位置，不會回到原位。'], rw: ['遇冷是收縮，不是膨脹（一般溫度範圍內）。', ''] },
+  { t: '自製溫度計', q: '自製溫度計在 25℃ 時，玻璃管中的液面比瓶中水面高 15 公分。換到 40℃ 的環境，這個高度差會？', o: ['變大', '變小', '不變', '忽大忽小'], a: 0, e: '溫度升高，水膨脹，管中液面上升，高度差變大。', w: ['', '溫度上升時水膨脹，液面上升，高度差不會變小。', '溫度變了，水的體積也會變，高度差會改變。', '溫度穩定上升時，液面也穩定上升，不會忽大忽小。'] },
+  { t: '自製溫度計', q: '自製溫度計放進 60℃ 熱水時液面在 A 記號，放進 10℃ 冷水時液面在 B 記號。放進一杯未知溫度的水，液面停在 A、B 之間，可以推論這杯水的溫度？', o: ['介於 10℃ 和 60℃ 之間', '高於 60℃', '低於 10℃', '完全無法推論'], a: 0, e: '液面高低代表溫度高低；停在兩個記號之間，溫度就介於兩個記號代表的溫度之間。', w: ['', '高於 60℃ 的話，液面會比 A 還高。', '低於 10℃ 的話，液面會比 B 還低。', '有兩個已知溫度的記號，就能推論出溫度的範圍。'] },
+  { t: '熱脹冷縮', q: '酒精溫度計能指示溫度，主要是利用酒精的哪一種性質？', o: ['熱脹冷縮', '容易燃燒', '容易溶於水', '有顏色'], a: 0, e: '酒精受熱膨脹、遇冷收縮，液柱高度就隨溫度改變。', w: ['', '酒精能燃燒和量溫度無關。', '會不會溶於水和液柱高低無關。', '溫度計裡的液體常染色只是為了看清楚，原理是熱脹冷縮。'] },
+  { t: '熱脹冷縮', tf: true, q: '大部分物質受熱時體積變大，遇冷時體積變小。', e: '這就是熱脹冷縮，也是許多溫度計的原理。' },
+  { t: '熱脹冷縮', tf: false, q: '自製溫度計的液面上升，是因為水受熱後變多了。', e: '水的質量沒有增加，只是受熱膨脹、體積變大，液面才上升。' },
+  { t: '自製溫度計', q: '把自製溫度計放進熱水的一瞬間，仔細看會發現液面先稍微下降，接著才上升。先下降的原因最可能是？', o: ['玻璃瓶先受熱膨脹，容量變大', '水先受熱收縮', '熱水把瓶中的水吸走', '空氣跑進瓶子'], a: 0, e: '玻璃瓶先碰到熱水、先膨脹，瓶子容量變大，液面就先降一點；等瓶中的水也受熱膨脹，液面才明顯上升。', w: ['', '水受熱是膨脹，不會收縮。', '熱水在瓶外，不會把瓶中的水吸走。', '瓶口塞緊了，空氣不會跑進去造成液面下降。'] },
+  { t: '自製溫度計', q: '想讓自製溫度計的液面變化更明顯（溫度改變一點點，液面就移動很多），玻璃管應該怎麼選？', o: ['用較細的玻璃管', '用較粗的玻璃管', '用較短的玻璃管', '用彩色的玻璃管'], a: 0, e: '水膨脹多出的體積相同時，管子愈細，液面就升得愈高。（此題為延伸思考，自擬）', w: ['', '管子愈粗，同樣多出的體積分散開來，液面升得愈少。', '管子長短不會改變液面升多少，只影響能測量的溫度範圍。', '顏色只影響好不好看清楚，不影響液面移動的多少。'] },
+  { t: '熱脹冷縮', q: '下列哪一個溫度計「不是」利用液體熱脹冷縮的原理？', o: ['耳溫槍', '酒精溫度計', '自製的錐形瓶溫度計', '傳統水銀溫度計（現已少用）'], a: 0, e: '酒精、水銀溫度計和自製溫度計都靠液體熱脹冷縮；耳溫槍是偵測身體發出的熱來量溫度。', w: ['', '酒精溫度計是靠酒精熱脹冷縮。', '自製溫度計是靠瓶中水熱脹冷縮。', '水銀溫度計是靠水銀熱脹冷縮。'] },
+]) });
+
+/* T3 溫標：攝氏與華氏 */
+def('T3', { sec: '5-1', can: '說出攝氏、華氏溫標的訂定方式與兩者的對照', lc: 'Bb-IV-1', gen: bank('T3', [
+  { t: '攝氏溫標', q: '攝氏溫標是怎麼訂出來的？', o: ['以水結冰和水沸騰為兩個固定點，中間分成 100 等分', '以水結冰為 32 度、沸騰為 212 度', '以人體體溫為 100 度', '以太陽表面溫度為 100 度'], a: 0, e: '攝氏以水的結冰和沸騰當參考，兩點之間平均分成 100 等分，每等分 1℃。', w: ['', '32 度與 212 度是華氏溫標的數值。', '人體體溫不是攝氏溫標的固定點。', '太陽表面溫度約 6000℃，不是固定點。'] },
+  { t: '溫標對照', q: '水結冰時，用攝氏和華氏溫標表示分別是？', o: ['0℃、32℉', '0℃、0℉', '32℃、0℉', '100℃、212℉'], a: 0, e: '水結冰：攝氏 0 度、華氏 32 度。', w: ['', '華氏的結冰點是 32℉，不是 0℉。', '顛倒了：攝氏是 0、華氏是 32。', '這是水沸騰時的數值。'] },
+  { t: '溫標對照', q: '水沸騰時，用攝氏和華氏溫標表示分別是？', o: ['100℃、212℉', '100℃、100℉', '212℃、100℉', '0℃、32℉'], a: 0, e: '水沸騰：攝氏 100 度、華氏 212 度。', w: ['', '華氏的沸點是 212℉，不是 100℉。', '顛倒了：攝氏是 100、華氏是 212。', '這是水結冰時的數值。'] },
+  { t: '溫標的歷史', q: '第一個被訂出來的溫標是哪一個？', o: ['華氏溫標', '攝氏溫標', '兩個同時訂出', '絕對溫標'], a: 0, e: '華倫海特在 1724 年訂出華氏溫標（℉）；攝氏在 1742 年才訂出攝氏溫標（℃）。', w: ['', '攝氏溫標（1742 年）比華氏溫標（1724 年）晚。', '兩個溫標相差將近 20 年。', '課本介紹的第一個溫標是華氏溫標。'] },
+  { t: '溫標對照', q: '同一杯水，用攝氏和華氏溫度計分別量，讀到的數字會？', o: ['不一樣，但代表同樣的冷熱程度', '一定一樣', '華氏的數字一定比較小', '無法比較'], a: 0, e: '兩種溫標的刻度訂法不同，數字不同，但說的是同一杯水的冷熱，兩者可以換算。', w: ['', '兩種溫標的固定點數值不同，數字通常不一樣。', '例如 0℃＝32℉，華氏的數字反而比較大。', '兩種溫標之間可以換算、可以對照。'] },
+  { t: '溫標對照', q: '下列關於溫度的配對，何者正確？', o: ['水沸騰：攝氏 100 度', '絕對零度：約華氏－273 度', '人體發燒：攝氏 100 度', '太陽表面：攝氏 60 度'], a: 0, e: '水沸騰是 100℃；絕對零度約－273℃（攝氏），人體發燒約 37.7℃，太陽表面約 6000℃。', w: ['', '－273 度是攝氏的數值，不是華氏。', '人體發燒約 37.7℃（約 100℉），不是 100℃。', '太陽表面約 6000℃，遠高於 60℃。'] },
+  { t: '溫標的單位', q: '「℉」是哪一種溫標的單位？', o: ['華氏', '攝氏', '熱量', '比熱'], a: 0, e: '℉ 是華氏，℃ 是攝氏。', w: ['', '攝氏的單位是 ℃。', '熱量的單位是卡（cal）。', '比熱的單位是卡／公克．℃。'] },
+  { t: '攝氏溫標', tf: true, q: '攝氏溫標中，水的結冰點到沸點之間共分為 100 個等分，每 1 等分是 1℃。', e: '這正是攝氏溫標的訂法。' },
+  { t: '溫標對照', tf: false, q: '人體發燒約 100℉，所以發燒時用攝氏溫度計量也會量到 100℃。', e: '同一個溫度在兩種溫標上的數字不同；約 100℉ 相當於約 37.7℃。' },
+  { t: '溫標對照', q: '溫標上的數字愈大，表示什麼？', o: ['溫度愈高（愈熱）', '溫度愈低', '熱量愈少', '物體愈重'], a: 0, e: '刻度上的數字大小就代表溫度高低，這樣才能把冷熱程度量化。', w: ['', '數字愈大是愈熱，不是愈冷。', '溫度和熱量不同，溫標的數字說的是冷熱程度。', '溫度和輕重無關。'] },
+]) });
+
+/* H1 熱源與加熱時間 */
+(() => {
+  const RATE = { 50: 7.2, 100: 3.6 };        // 課本探討活動 5-2 的數據：每分鐘上升溫度（℃）
+  const g1 = () => { const m = pick([50, 100]), t = pick([.5, 1, 1.5, 2, 2.5]); const ans = round(RATE[m] * t, 1);
+    return NUM(`用同一個穩定的熱源加熱 ${m} 公克的水，每加熱 1 分鐘水溫上升 ${RATE[m]}℃。加熱 ${t} 分鐘後，水溫共上升多少℃？`, ans, '℃', `穩定熱源下，上升溫度和加熱時間成正比：${RATE[m]} × ${t} ＝ ${ans}℃。`, { tag: '加熱時間與上升溫度' }); };
+  const g2 = () => { const k = pick([2, 3, 4]), t = pick([1, 1.5, 2]), d = pick([4, 5, 6]);
+    return NUM(`同一個熱源加熱同一杯水，${t} 分鐘水溫上升 ${d}℃。若加熱 ${round(t * k, 1)} 分鐘（熱源和水都不變、水沒有沸騰），水溫共上升多少℃？`, d * k, '℃', `加熱時間變成 ${k} 倍，吸收的熱量變成 ${k} 倍，上升溫度也變成 ${k} 倍：${d} × ${k} ＝ ${d * k}℃。`, { tag: '加熱時間與上升溫度' }); };
+  const gGraph = () => { const m = pick([50, 100]);
+    const svg = graphSvg({ xmax: 2.5, ymax: 20, xt: .5, yt: 5, lines: [{ pts: [[0, 0], [.5, 3.6], [1, 7.2], [1.5, 10.8], [2, 14.4], [2.5, 18]], c: 'r', label: '50g 水', dots: true }, { pts: [[0, 0], [.5, 1.7], [1, 3.5], [1.5, 5.5], [2, 7.2], [2.5, 9]], c: 'b', label: '100g 水', dots: true }] });
+    return MC('同一個熱源分別加熱 50 公克、100 公克兩杯水，得到右圖（上升溫度對加熱時間）。兩條線都是從原點出發的斜直線，這表示什麼？', ['加熱時間愈長，上升溫度愈多，兩者成正比', '加熱時間和上升溫度沒有關係', '加熱時間愈長，上升溫度愈少', '只有 50 公克的水成正比'], 0, '同一杯水在穩定熱源下，上升溫度和加熱時間成正比，圖形就是從原點出發的斜直線。', { svg, tag: '加熱時間與上升溫度', w: ['', '兩條線都隨時間上升，表示有關係。', '圖中線往右上走，時間愈長、上升溫度愈多。', '兩條線都是從原點出發的斜直線，都成正比。'] }); };
+  def('H1', { sec: '5-2', can: '說出熱源提供熱量，且穩定熱源的加熱時間和吸收熱量、上升溫度成正比', lc: 'Bb-IV-1、Bb-IV-2', gen: mixGen('H1', [
+    { t: '熱源', q: '在瓦斯爐上煮水，爐火扮演什麼角色？', o: ['熱源，提供熱量給水', '介質，負責傳聲音', '溫標，用來表示溫度', '溫度計，用來量溫度'], a: 0, e: '能提供熱量的物體叫熱源，例如爐火、陽光。', w: ['', '介質是傳遞波的物質，和煮水的爐火無關。', '溫標是表示溫度的標準，不是爐火。', '爐火不會量溫度，它是提供熱量的熱源。'] },
+    { t: '加熱時間與熱量', q: '用同一個穩定的熱源加熱，加熱時間和水吸收的熱量有什麼關係？', o: ['成正比：加熱愈久，吸收的熱量愈多', '成反比：加熱愈久，吸收的熱量愈少', '沒有關係', '只有剛開始加熱時有吸熱'], a: 0, e: '穩定熱源每分鐘給的熱量固定，所以加熱時間可以代表提供的熱量，兩者成正比。', w: ['', '加熱愈久，熱源給的熱量愈多，不會愈少。', '同一熱源下，時間愈長，給的熱量就愈多，兩者有關。', '只要持續加熱，熱源每分鐘都在提供熱量。'] },
+    { t: '加熱時間與上升溫度', q: '用同一個熱源加熱一杯水 1 分鐘，水溫上升 5℃。若改成加熱 3 分鐘（水沒有沸騰），水溫大約上升幾℃？', o: ['15℃', '5℃', '8℃', '3℃'], a: 0, e: '加熱時間變 3 倍，吸收熱量變 3 倍，上升溫度也變 3 倍：5×3＝15℃。', w: ['', '加熱時間變長了，上升溫度不會一樣。', '上升溫度和時間成正比，是乘 3，不是加 3。', '3 是加熱的分鐘數，不是上升的溫度。'] },
+    { t: '加熱時間與上升溫度', tf: true, q: '同一杯水用穩定熱源加熱，畫出「上升溫度－加熱時間」的關係圖，會是一條從原點出發的斜直線。', e: '從原點出發的斜直線代表兩個量成正比。' },
+    { t: '加熱時間與上升溫度', tf: false, q: '「加熱愈久，上升溫度愈多」是指每一分鐘上升的溫度愈來愈多。', e: '穩定熱源下，每分鐘上升的溫度大致固定；是「累積的上升溫度」隨時間愈來愈多。' },
+    { t: '熱源', q: '站在大太陽下覺得很熱、手上的冰棒很快熔化，主要原因是？', o: ['太陽光傳遞熱量給人和冰棒', '冰棒本身產生熱量', '人體把冷傳給冰棒', '空氣把冰棒的熱量吸走'], a: 0, e: '太陽是熱源，傳遞熱量給人體和冰棒，所以覺得熱、冰棒熔化。', w: ['', '冰棒不會自己產生熱量，是吸收外界的熱量才熔化。', '熱量由高溫傳向低溫，不是傳「冷」。', '冰棒熔化是吸收熱量，不是熱量被吸走。'] },
+    { t: '加熱時間與熱量', q: '探討活動中，為什麼要用「同一個」熱源、火力也保持穩定？', o: ['這樣加熱時間才能代表提供的熱量', '這樣水才不會沸騰', '這樣溫度計才不會壞', '這樣水的質量才會變大'], a: 0, e: '熱源穩定時，每分鐘提供的熱量相同，加熱時間就能拿來比較吸收的熱量多寡。', w: ['', '要不要沸騰和熱源是否相同無關，用同一熱源是為了讓時間能代表熱量。', '換熱源不是溫度計壞掉的原因，目的是讓比較公平。', '加熱不會讓水的質量變大。'] },
+  ], [g1, g2, gGraph]) });
+})();
+
+/* H2 熱量與水量、上升溫度的關係（H ∝ m×ΔT） */
+(() => {
+  const g1 = () => { const m1 = pick([50, 100, 150]), k = pick([2, 3]), t = pick([1, 2, 3]);
+    return NUM(`同一個熱源把 ${m1} 公克的水加熱 ${t} 分鐘，水溫上升 10℃。若改加熱 ${m1 * k} 公克的水，也要上升 10℃，約需加熱幾分鐘？`, t * k, '分鐘', `上升溫度相同時，加熱時間和水量成正比：水量變 ${k} 倍，時間也變 ${k} 倍，${t} × ${k} ＝ ${t * k} 分鐘。`, { tag: '水量與加熱時間' }); };
+  const g2 = () => { const m = pick([100, 200]), d = pick([6, 8, 12]), k = 2;
+    return NUM(`同一個熱源加熱相同的時間，${m} 公克的水上升 ${d}℃。若改成 ${m * k} 公克的水，加熱同樣的時間，約上升幾℃？`, d / k, '℃', `吸收的熱量相同時，水量愈多，上升溫度愈少：水量變 2 倍，上升溫度變一半，${d} ÷ 2 ＝ ${d / 2}℃。`, { tag: '水量與上升溫度' }); };
+  const gRegion = () => {
+    const svg = graphSvg({ xmax: 4, ymax: 15, xt: 1, yt: 5, xl: '加熱時間（分）', yl: '溫度變化（℃）', lines: [{ pts: [[0, 0], [3, 15]], c: 'r', label: '甲' }, { pts: [[0, 0], [4, 5]], c: 'b', label: '乙' }], labels: [[1.1, 12, 'I'], [3, 10.5, 'II'], [3.4, 1.8, 'III']] });
+    const ask = pick(['300', '400', '100']);
+    if (ask === '100') return MC('同一熱源加熱 100 公克、300 公克兩杯水，得到甲、乙兩條線。哪一條是 100 公克的水？', ['甲', '乙', '兩條都是', '無法判斷'], 0, '加熱相同時間，水量少的上升溫度多，線比較陡，所以甲是 100 公克。', { svg, fixed: true, tag: '水量與上升溫度', w: ['', '乙比較平，同時間上升較少，是水量多的 300 公克。', '兩條線斜率不同，代表不同水量。', '從斜率（陡或平）就能判斷水量多寡。'] });
+    return MC(`同一熱源加熱 100 公克（甲）、300 公克（乙）兩杯水。若改加熱 ${ask === '300' ? '200' : '400'} 公克的水，關係線會落在哪一區？`, ['I 區', 'II 區', 'III 區', '和甲線重合'], ask === '300' ? 1 : 2, ask === '300' ? '200 公克介於 100 與 300 公克之間，線的陡度也在甲、乙之間，所以在 II 區。' : '400 公克比 300 公克還多，同時間上升更少，線比乙更平，在 III 區。', { svg, fixed: true, tag: '水量與上升溫度', w: ask === '300' ? ['I 區的線比甲還陡，代表比 100 公克還少的水。', '', 'III 區的線比乙還平，代表比 300 公克還多的水。', '和甲重合代表 100 公克，不是 200 公克。'] : ['I 區的線比甲還陡，代表比 100 公克還少的水。', 'II 區代表介於 100 與 300 公克之間的水。', '', '和甲重合代表 100 公克，不是 400 公克。'] });
+  };
+  def('H2', { sec: '5-2', can: '說出水吸收的熱量和水的質量、溫度變化都成正比（H ∝ m × ΔT）', lc: 'Bb-IV-2', gen: mixGen('H2', [
+    { t: '水量與加熱時間', q: '同一熱源加熱 50 公克、100 公克兩杯水，要讓兩杯水上升相同的溫度，100 公克那杯要花的時間約是 50 公克的幾倍？', o: ['2 倍', '一半', '一樣', '4 倍'], a: 0, e: '上升溫度相同時，加熱時間和水量成正比：水量 2 倍，時間也 2 倍。', w: ['', '水量變多，需要的熱量更多，時間會變長，不是變一半。', '水量不同，需要的熱量不同，時間不會一樣。', '水量只變 2 倍，時間也只變 2 倍。'] },
+    { t: '水量與上升溫度', q: '同一熱源加熱 50 公克、100 公克兩杯水同樣久，哪一杯溫度上升得多？', o: ['50 公克', '100 公克', '一樣多', '無法判斷'], a: 0, e: '吸收的熱量相同，水量少的溫度上升較多。', w: ['', '水量多，同樣的熱量分給更多水，上升較少。', '水量不同，上升溫度就不同。', '用同一熱源、同樣時間，可以直接比較。'] },
+    { t: '熱量關係', q: '水吸收的熱量 H、質量 m、溫度變化 ΔT 三者的關係是？', o: ['H 正比於 m × ΔT', 'H 正比於 m ÷ ΔT', 'H 正比於 ΔT ÷ m', 'H 和 m 無關'], a: 0, e: '水量愈多、上升愈多，需要的熱量就愈多：H ∝ m × ΔT。', w: ['', '溫度上升愈多需要愈多熱量，ΔT 不會在分母。', '水量愈多需要愈多熱量，m 不會在分母。', '水量愈多需要愈多熱量，兩者有關。'] },
+    { t: '變因', q: '探討「水量不同時的溫度變化」時，改變的是哪一個變因？', o: ['水量（水的質量）', '熱源', '溫度計', '燒杯的顏色'], a: 0, e: '這個活動以水量為操作變因，比較上升溫度與加熱時間。', w: ['', '熱源要保持相同，才能用時間比較熱量。', '溫度計只是測量工具，不是要改變的變因。', '燒杯顏色和這個探討無關。'] },
+    { t: '熱量關係', tf: true, q: '把 1 公克的水加熱上升 2℃ 所需的熱量，和把 2 公克的水加熱上升 1℃ 所需的熱量相同。', e: 'H ∝ m × ΔT：1×2 與 2×1 相同，所以需要的熱量一樣。' },
+    { t: '熱量關係', tf: false, q: '要讓水溫上升相同的度數，水量多或少，所需的熱量都一樣。', e: '上升相同溫度時，水量愈多，需要的熱量愈多。' },
+    { t: '水量與上升溫度', q: '用相同的熱源分別加熱甲杯 200 公克、乙杯 100 公克的水 3 分鐘，哪一個敘述正確？', o: ['兩杯吸收的熱量相同，乙杯上升的溫度較多', '甲杯吸收的熱量較多', '兩杯上升的溫度相同', '乙杯吸收的熱量是甲杯的 2 倍'], a: 0, e: '同熱源同時間，吸收熱量相同；乙杯水量少，上升溫度較多。', w: ['', '同一熱源加熱同樣時間，吸收的熱量相同。', '水量不同，同樣的熱量讓溫度上升的量不同。', '吸收的熱量一樣，不是 2 倍。'] },
+  ], [g1, g2, gRegion]) });
+})();
+
+/* H3 熱量的單位：卡、千卡 */
+(() => {
+  const g1 = () => { const m = pick([20, 50, 100, 200, 250, 500]), d = pick([2, 4, 5, 10, 15, 20]);
+    return NUM(`把 ${m} 公克的水從 25℃ 加熱到 ${25 + d}℃，水需要吸收多少卡的熱量？`, m * d, '卡', `1 公克的水升高 1℃ 要 1 卡：${m} × ${d} ＝ ${m * d} 卡。`, { tag: '熱量計算' }); };
+  const g2 = () => { const m = pick([100, 200, 400, 500]), d = pick([5, 10, 20]);
+    return NUM(`${m} 公克的水吸收了 ${m * d} 卡的熱量（沒有散失、也沒有沸騰），水溫上升多少℃？`, d, '℃', `上升溫度＝熱量 ÷ 質量＝${m * d} ÷ ${m} ＝ ${d}℃。`, { tag: '熱量計算' }); };
+  const g3 = () => { const k = pick([1.5, 2, 3, 5, 12]);
+    return NUM(`${k} 千卡（大卡）等於多少卡？`, k * 1000, '卡', `1 千卡＝1000 卡，所以 ${k} 千卡＝${k * 1000} 卡。`, { tag: '卡與千卡' }); };
+  const g4 = () => { const d = pick([10, 20, 50]), H = pick([1000, 2000, 5000]);
+    return NUM(`要讓水溫上升 ${d}℃，${H} 卡的熱量最多能加熱多少公克的水？`, H / d, '公克', `質量＝熱量 ÷ 上升溫度＝${H} ÷ ${d} ＝ ${H / d} 公克。`, { tag: '熱量計算' }); };
+  def('H3', { sec: '5-2', can: '說出熱量單位「卡」的定義，並算出水吸收或放出的熱量', lc: 'Bb-IV-2', gen: mixGen('H3', [
+    { t: '卡的定義', q: '1 卡（cal）的定義是？', o: ['1 公克的水升高 1℃ 所需的熱量', '1 公斤的水升高 1℃ 所需的熱量', '1 公克的水升高 100℃ 所需的熱量', '1 公克任何物質上升 1℃ 所需的熱量'], a: 0, e: '熱量單位是用「水」定義的：1 公克的水升高 1℃，需要 1 卡。', w: ['', '1 公斤的水升高 1℃ 需要 1000 卡，也就是 1 千卡。', '上升 100℃ 需要 100 卡。', '不同物質上升 1℃ 所需熱量不同，卡是用水來定義的。'] },
+    { t: '卡與千卡', q: '「千卡」又叫做什麼？', o: ['大卡', '小卡', '焦耳', '攝氏'], a: 0, e: '1 千卡＝1000 卡，又叫大卡，常見於食物標示。', w: ['', '千卡是 1000 卡，叫大卡，不叫小卡。', '焦耳是另一種能量單位，課本這裡用的是卡與千卡。', '攝氏是溫標，不是熱量單位。'] },
+    { t: '熱量計算', q: '把 100 公克的水從 20℃ 加熱到 30℃，需要多少熱量？', o: ['1000 卡', '100 卡', '3000 卡', '10 卡'], a: 0, e: '100 公克 × 上升 10℃ ＝ 1000 卡。', w: ['', '100 卡只能讓 100 公克的水上升 1℃。', '要用「上升溫度」10℃ 計算，不是末溫 30℃。', '10 只是上升的溫度，還要乘上質量。'] },
+    { t: '卡的定義', tf: true, q: '1 公斤的水溫度上升 1℃，需要 1 千卡的熱量。', e: '1 公斤＝1000 公克，需要 1000 卡＝1 千卡。' },
+    { t: '卡的定義', tf: false, q: '「卡」和「℃」都是熱量的單位。', e: '卡是熱量的單位；℃ 是溫度的單位。' },
+    { t: '熱量計算', q: '一杯 200 公克、80℃ 的熱水放涼到 30℃，水放出了多少熱量？', o: ['10000 卡', '6000 卡', '16000 卡', '50 卡'], a: 0, e: '放出的熱量＝200 × (80－30) ＝ 200 × 50 ＝ 10000 卡。', w: ['', '6000 是用 30℃ 去乘，要用溫度變化 50℃。', '16000 是用 80℃ 去乘，要用溫度變化 50℃。', '50 只是溫度變化，還要乘上質量 200 公克。'] },
+  ], [g1, g2, g3, g4]) });
+})();
+
+/* H4 熱平衡與熱量的流動（含溫度和熱的不同） */
+def('H4', { sec: '5-2', can: '說出熱量由高溫流向低溫，最後達到熱平衡；並分辨溫度和熱量', lc: 'Bb-IV-1', gen: bank('H4', [
+  { t: '熱量流向', q: '把 80℃ 的熱水杯和 20℃ 的冷水杯接觸在一起（不和外界交換熱量），熱量會怎麼流？', o: ['由熱水流向冷水', '由冷水流向熱水', '兩邊互相流，流的量一樣', '不會流動'], a: 0, r: ['熱量由高溫處流向低溫處', '熱量由低溫處流向高溫處'], ra: 0, e: '熱量一定由溫度高的地方流向溫度低的地方，直到兩邊溫度相同。', w: ['', '冷水溫度較低，熱量不會從低溫流向高溫。', '只要有溫度差，熱量就單向由高溫流到低溫。', '兩杯水溫度不同，熱量就會流動。'], rw: ['', '熱量的流向是高溫→低溫，不是低溫→高溫。'] },
+  { t: '熱平衡末溫', q: '承上題，經過一段時間達到熱平衡時，兩杯水的溫度會是多少？', o: ['相同，而且介於 20℃～80℃', '都變成 80℃', '都變成 20℃', '熱水 20℃、冷水 80℃'], a: 0, e: '熱水放熱降溫、冷水吸熱升溫，最後溫度相同，介於兩者之間，這叫熱平衡。', w: ['', '冷水吸熱會升溫，但熱水同時放熱降溫，不會都到 80℃。', '熱水放熱降溫，但冷水也吸熱升溫，不會都到 20℃。', '熱量不會讓兩邊溫度對調，只會讓溫度變成一樣。'] },
+  { t: '熱平衡', q: '「熱平衡」是指什麼狀態？', o: ['互相接觸的物體溫度相同、不再改變', '物體不再含有熱量', '物體溫度變成 0℃', '熱量由低溫流向高溫'], a: 0, e: '接觸的物體溫度相同之後，就不再有熱量的淨流動，溫度也不再改變。', w: ['', '熱平衡不是沒有熱量，而是溫度相同、不再有熱量淨流動。', '熱平衡的溫度不一定是 0℃，要看原本兩物體的溫度。', '熱量只會由高溫流向低溫。'] },
+  { t: '熱量流向', q: '一杯熱咖啡和一杯冰咖啡放在同一張桌上很久，最後會怎樣？', o: ['兩杯咖啡和空氣溫度都相同', '熱咖啡保持熱、冰咖啡保持冰', '熱咖啡變冰、冰咖啡變熱', '只有熱咖啡會變溫'], a: 0, e: '熱咖啡的熱量流到空氣，空氣的熱量流到冰咖啡，最後三者溫度相同，達到熱平衡。', w: ['', '有溫度差，熱量就會流動，溫度不會一直保持。', '熱量只會讓溫度變成一樣，不會讓冷熱互換。', '冰咖啡也會從空氣吸熱而升溫。'] },
+  { t: '溫度和熱', q: '下列哪一個敘述，正確地分辨了「溫度」和「熱量」？', o: ['溫度是冷熱程度；熱量是因為溫差而轉移的能量', '溫度和熱量是同一件事', '熱量是冷熱程度；溫度是傳遞的能量', '溫度高的物體一定吸收了比較多熱量'], a: 0, e: '溫度說的是「有多熱」；熱量說的是「流過去多少能量」。', w: ['', '中文的「熱」常被當作溫度高，但溫度和熱量是不同的物理量。', '兩者的意思顛倒了。', '溫度高不代表吸收的熱量多，還要看質量等因素。'] },
+  { t: '熱量流向', tf: true, q: '把冰塊放進溫水中，是溫水的熱量流向冰塊，而不是冰塊把「冷」傳給溫水。', e: '熱量由高溫流向低溫；「冷」不是一種會流動的東西。' },
+  { t: '熱平衡', tf: false, q: '熱平衡時，兩個物體的熱量一定相同。', e: '熱平衡是「溫度」相同，不是熱量相同。' },
+  { t: '熱平衡', q: '熱水和冷水混合，假設沒有熱量散失到外界。下列何者正確？', o: ['熱水放出的熱量＝冷水吸收的熱量', '熱水放出的熱量＞冷水吸收的熱量', '冷水吸收的熱量＞熱水放出的熱量', '熱水沒有放出熱量'], a: 0, e: '沒有散失時，熱水放出多少熱量，冷水就吸收多少。', w: ['', '沒有散失到外界，熱水放的熱量全部被冷水吸收，兩者相等。', '冷水的熱量只來自熱水，不會比熱水放出的還多。', '熱水溫度下降，就是放出了熱量。'] },
+  { t: '熱量流向', q: '手握住一杯冰飲料覺得冰冷，熱量的流動方向是？', o: ['由手流向飲料', '由飲料流向手', '沒有熱量流動', '由空氣流向手'], a: 0, e: '手的溫度比飲料高，熱量由手流向飲料，手失去熱量所以覺得冰。', w: ['', '飲料溫度比手低，熱量不會從飲料流向手。', '手和飲料溫度不同，就有熱量流動。', '題目問的是手和飲料之間；手溫度高，熱量是從手流出去。'] },
+  { t: '溫度和熱', tf: false, q: '「熱量」是物體裡面存著的東西，溫度愈高的物體，熱量一定愈多。', e: '熱量是因溫度差而「流動」的能量，不是物體裡存著的量；也不能只看溫度判斷。' },
+]) });
+
+/* ---- c_q_5b.js ---- */
+/* ===== 5-3 比熱、5-4 熱對物質的影響：S1–S4、V1–V2、P1–P2（題目皆為自擬） ===== */
+const SH = { 銅: .093, 鐵: .113, 鋁: .217, 冰: .55, 酒精: .57, 甘油: .58, 水: 1 };   // 課本表 5-1（卡／公克．℃）
+
+/* S1 實驗 5-1：等質量的水和甘油 */
+(() => {
+  const svgWG = () => graphSvg({ xmax: 2.5, ymax: 35, xt: .5, yt: 5, lines: [{ pts: [[0, 0], [.5, 6.2], [1, 12.2], [1.5, 18.6], [2, 24.6], [2.5, 31]], c: 'p', label: '甲', dots: true }, { pts: [[0, 0], [.5, 3.6], [1, 7.2], [1.5, 10.8], [2, 14.4], [2.5, 18]], c: 'b', label: '乙', dots: true }] });
+  const gGraph = () => MC('用同一熱源分別加熱 50 公克的水和 50 公克的甘油，得到右圖。哪一條線是甘油？', ['甲', '乙', '兩條都可能', '無法判斷'], 0, '甘油的比熱比水小，同樣加熱時間溫度上升較多，線較陡，所以甲是甘油。', { svg: svgWG(), fixed: true, tag: '水和甘油的比較', w: ['', '乙上升較慢，是比熱較大的水。', '兩條線斜率不同，代表不同物質。', '可以從線的陡或平判斷：上升快的是比熱小的甘油。'] });
+  const gTime = () => { const d = pick([10, 20, 30]); const tw = round(d / 7.2, 2), tg = round(d / 12.4, 2);
+    return MC(`由實驗結果：同熱源下，50 公克的水每分鐘約上升 7.2℃，50 公克的甘油每分鐘約上升 12.4℃。兩者都要上升 ${d}℃，誰需要的加熱時間比較短？`, ['甘油', '水', '一樣長', '無法判斷'], 0, `甘油約 ${tg} 分鐘、水約 ${tw} 分鐘，甘油需要的時間（也就是熱量）比較少。`, { fixed: true, tag: '水和甘油的比較', w: ['', '水每分鐘上升較少，要上升同樣溫度花的時間較長。', '兩者每分鐘上升的溫度不同，時間不會一樣。', '已知每分鐘上升溫度，就能比較。'] }); };
+  def('S1', { sec: '5-3', can: '說明「加熱等質量的水和甘油」實驗的變因與結果', lc: 'Bb-IV-3', gen: mixGen('S1', [
+    { t: '實驗變因', q: '實驗「加熱等質量的水和甘油」中，操作變因是什麼？', o: ['物質種類（水或甘油）', '物質的質量', '熱源的火力', '初溫'], a: 0, e: '這個實驗刻意改變的是物質種類；質量、火力、初溫都要保持相同。', w: ['', '質量要相同（都是 50 公克），是控制變因。', '火力要相同，是控制變因。', '初溫要相同，是控制變因。'] },
+    { t: '實驗變因', q: '承上，這個實驗的應變變因是什麼？', o: ['上升的溫度', '物質種類', '燒杯大小', '酒精燈的種類'], a: 0, e: '改變物質種類之後，觀察、記錄的結果是上升的溫度。', w: ['', '物質種類是操作變因。', '燒杯要用相同規格，是控制變因。', '酒精燈要相同，是控制變因。'] },
+    { t: '實驗變因', q: '下列哪一組全部都是這個實驗的控制變因？', o: ['質量、初溫、火力大小', '物質種類、質量、初溫', '上升溫度、火力、質量', '物質種類、上升溫度'], a: 0, e: '要公平比較兩種物質，質量、火力和初溫都要相同。', w: ['', '物質種類是操作變因，不是控制變因。', '上升溫度是應變變因。', '物質種類是操作變因，上升溫度是應變變因。'] },
+    { t: '水和甘油的比較', q: '加熱相同的時間，等質量的水和甘油，誰的溫度上升較多？', o: ['甘油', '水', '一樣多', '看燒杯大小'], a: 0, r: ['甘油的比熱比水小', '甘油的比熱比水大'], ra: 0, e: '甘油的比熱（0.58）比水（1）小，吸收相同熱量時溫度變化較大。', w: ['', '水的比熱較大，溫度不容易上升。', '兩者比熱不同，上升溫度不同。', '燒杯規格相同，比較的是物質本身。'], rw: ['', '甘油的比熱是 0.58，比水的 1 小，不是比較大。'] },
+    { t: '水和甘油的比較', tf: true, q: '隨著加熱時間增加，等質量的水和甘油，兩者的溫度差距會愈來愈大。', e: '甘油每分鐘上升得比水多，時間愈久，差距就愈大。' },
+    { t: '水和甘油的比較', tf: false, q: '加熱等質量的水和甘油，只要加熱時間一樣，兩者上升的溫度就一樣。', e: '質量相同但種類不同的物質，加熱相同時間，溫度變化不同，這就是比熱造成的差異。' },
+    { t: '實驗操作', q: '量溫度時，溫度計應該怎麼放？', o: ['放在液體中，不要碰到杯底', '緊貼著杯底', '放在杯口上方的空氣中', '插在酒精燈火焰中'], a: 0, e: '溫度計碰到杯底會量到杯底（接近火焰）的溫度，不是液體的溫度。', w: ['', '杯底直接受熱，溫度比液體高，會量錯。', '杯口上方量到的是空氣溫度。', '不能把溫度計插進火焰，會損壞且量的不是液體。'] },
+    { t: '水和甘油的比較', q: '若改拿 50 公克的玻璃和 50 公克的鐵塊，用相同熱源加熱一樣久，溫度上升會一樣多嗎？', o: ['不一樣，因為是不同的物質', '一樣，因為質量相同', '一樣，因為加熱時間相同', '無法加熱固體'], a: 0, e: '不同物質的比熱不同，即使質量和加熱時間都相同，上升溫度也不同。', w: ['', '質量相同不夠，物質種類不同，上升溫度就不同。', '加熱時間相同、吸收熱量相同，但不同物質升溫不同。', '固體也能加熱，只是升溫情形依物質而異。'] },
+  ], [gGraph, gTime]) });
+})();
+
+/* S2 比熱的定義、單位與物質特性 */
+def('S2', { sec: '5-3', can: '說出比熱的定義、單位，並知道比熱是物質的特性', lc: 'Bb-IV-3', gen: bank('S2', [
+  { t: '比熱定義', q: '比熱的定義是？', o: ['讓 1 公克物質的溫度改變 1℃ 時，吸收或放出的熱量', '物質所含熱量的多少', '1 公克的物質所占的體積', '物質傳熱的快慢'], a: 0, e: '比熱表示物質溫度好不好改變：讓 1 公克改變 1℃，得吸收或放出幾卡。', w: ['', '比熱不是物質「含」多少熱量。', '1 公克所占的體積和密度有關，不是比熱。', '傳熱快慢是熱傳導的能力，和比熱沒有絕對關係。'] },
+  { t: '比熱單位', q: '比熱常用的單位是？', o: ['卡／公克．℃', '卡', '公克／立方公分', '℃／分鐘'], a: 0, e: '比熱＝熱量 ÷（質量 × 溫度變化），所以單位是卡／公克．℃。', w: ['', '卡是熱量的單位。', '公克／立方公分是密度的單位。', '℃／分鐘是升溫速率，不是比熱。'] },
+  { t: '水的比熱', q: '水的比熱是多少？', o: ['1 卡／公克．℃', '0.58 卡／公克．℃', '0.093 卡／公克．℃', '100 卡／公克．℃'], a: 0, e: '1 公克的水升高 1℃ 需 1 卡，所以水的比熱是 1 卡／公克．℃。', w: ['', '0.58 是甘油的比熱。', '0.093 是銅的比熱。', '水的比熱是 1，不是 100。'] },
+  { t: '物質特性', q: '下列關於比熱的敘述，何者正確？', o: ['同一種純物質在相同狀態下，比熱相同', '物體質量愈大，比熱愈大', '物體溫度愈高，比熱愈大', '所有物質的比熱都一樣'], a: 0, e: '比熱和密度一樣是物質的特性，不會因為拿多拿少而改變。', w: ['', '比熱是「每 1 公克」的性質，和取多少質量無關。', '比熱不是看當下溫度高低。', '不同物質比熱不同，例如水 1、銅 0.093。'] },
+  { t: '物質特性', q: '一大桶水和一小杯水，比熱的關係是？', o: ['相同', '大桶水比較大', '小杯水比較大', '無法比較'], a: 0, e: '都是水，比熱都是 1 卡／公克．℃；質量不同影響的是總共需要多少熱量。', w: ['', '比熱和質量多少無關。', '比熱和質量多少無關。', '同一種物質，比熱可以直接比較：相同。'] },
+  { t: '比熱比較', q: '依課本表格，下列物質中比熱最大的是？', o: ['水', '甘油', '鋁', '銅'], a: 0, e: '表中水的比熱 1.0 最大；甘油 0.58、鋁 0.217、銅 0.093。', w: ['', '甘油 0.58 比水小。', '鋁 0.217 比水小很多。', '銅 0.093 是表中最小的。'] },
+  { t: '比熱比較', q: '依課本表格，下列物質中比熱最小的是？', o: ['銅', '鐵', '冰', '酒精'], a: 0, e: '銅 0.093 最小；鐵 0.113、冰 0.55、酒精 0.57。', w: ['', '鐵 0.113 比銅大一點。', '冰 0.55 比銅大很多。', '酒精 0.57 比銅大很多。'] },
+  { t: '水的比熱', q: '冰和水是同一種物質，比熱卻不同（冰 0.55、水 1.0），原因是？', o: ['狀態不同', '質量不同', '顏色不同', '測量錯誤'], a: 0, e: '比熱是「相同狀態下」同一純物質才相同；冰是固態、水是液態。', w: ['', '比熱和質量無關。', '比熱和顏色無關。', '這是真實的數據，冰和水比熱本來就不同。'] },
+  { t: '比熱定義', tf: true, q: '甘油的比熱是 0.58 卡／公克．℃，表示 1 公克的甘油上升 1℃ 需要 0.58 卡的熱量。', e: '這就是比熱數值的意思。' },
+  { t: '比熱定義', tf: false, q: '比熱愈大，物質的溫度愈容易改變。', e: '相反：比熱愈大，溫度愈難升也愈難降。' },
+  { t: '比熱比較', q: '相同質量的鋁和銅，要上升相同的溫度，哪一個需要吸收較多熱量？', o: ['鋁', '銅', '一樣多', '無法判斷'], a: 0, r: ['鋁的比熱比銅大', '鋁的比熱比銅小'], ra: 0, e: '鋁 0.217 ＞ 銅 0.093；同質量、同溫度變化時，比熱大的需要較多熱量。', w: ['', '銅的比熱較小，需要的熱量較少。', '兩者比熱不同，需要的熱量不同。', '查表就能比較比熱大小。'], rw: ['', '鋁 0.217 比銅 0.093 大。'] },
+]) });
+
+/* S3 H＝m×S×ΔT 的計算與比較 */
+(() => {
+  const mats = ['水', '鋁', '冰', '甘油', '鐵', '銅'];
+  const gH = () => { const n = pick(mats), m = pick([10, 20, 50, 100, 200]), d = pick([2, 5, 10, 20]), H = round(m * SH[n] * d, 3);
+    return NUM(`${m} 公克的${n}（比熱 ${SH[n]} 卡／公克．℃）溫度上升 ${d}℃，需要吸收多少卡的熱量？`, H, '卡', `H ＝ m × S × ΔT ＝ ${m} × ${SH[n]} × ${d} ＝ ${H} 卡。`, { tag: '熱量計算（含比熱）' }); };
+  const gT = () => { const n = pick(['水', '甘油', '冰']), m = pick([10, 20, 50, 100]), d = pick([5, 10, 20]), H = round(m * SH[n] * d, 3);
+    return NUM(`${m} 公克的${n}（比熱 ${SH[n]} 卡／公克．℃）吸收了 ${H} 卡的熱量（沒有改變狀態），溫度上升多少℃？`, d, '℃', `ΔT ＝ H ÷（m × S）＝ ${H} ÷（${m} × ${SH[n]}）＝ ${d}℃。`, { tag: '熱量計算（含比熱）' }); };
+  const gS = () => { const m = pick([20, 50, 100]), d = pick([5, 10]), S = pick([.2, .4, .5, .8]);
+    return NUM(`某物質 ${m} 公克吸收 ${round(m * S * d, 3)} 卡的熱量後，溫度上升 ${d}℃（沒有改變狀態）。這種物質的比熱是多少卡／公克．℃？`, S, '卡／公克．℃', `S ＝ H ÷（m × ΔT）＝ ${round(m * S * d, 3)} ÷（${m} × ${d}）＝ ${S}。`, { tag: '熱量計算（含比熱）' }); };
+  const CMP = [
+    { fix: 'H 與 ΔT 相同', give: 'm甲 ＞ m乙', ask: 'S甲 和 S乙', ans: '＜', why: 'H 和 ΔT 固定時，m × S 固定；質量大的，比熱就小。' },
+    { fix: 'm 與 ΔT 相同', give: 'S甲 ＜ S乙', ask: 'H甲 和 H乙', ans: '＜', why: 'm 和 ΔT 固定時，H 和 S 成正比；比熱小的，需要的熱量也小。' },
+    { fix: 'H 與 S 相同', give: 'm甲 ＞ m乙', ask: 'ΔT甲 和 ΔT乙', ans: '＜', why: 'H 和 S 固定時，m × ΔT 固定；質量大的，溫度變化小。' },
+    { fix: 'm 與 S 相同', give: 'H甲 ＜ H乙', ask: 'ΔT甲 和 ΔT乙', ans: '＜', why: 'm 和 S 固定時，H 和 ΔT 成正比；吸熱少的，溫度變化小。' },
+    { fix: 'H 與 m 相同', give: 'S甲 ＞ S乙', ask: 'ΔT甲 和 ΔT乙', ans: '＜', why: 'H 和 m 固定時，S × ΔT 固定；比熱大的，溫度變化小。' },
+    { fix: 'm 與 ΔT 相同', give: 'S甲 ＞ S乙', ask: 'H甲 和 H乙', ans: '＞', why: 'm 和 ΔT 固定時，H 和 S 成正比；比熱大的，需要的熱量也大。' },
+  ];
+  const gCmp = () => { const c = pick(CMP), opts = ['＞', '＜', '＝'];
+    return MC(`依 H ＝ m × S × ΔT，比較甲、乙兩個物體：當 ${c.fix}，且 ${c.give} 時，${c.ask} 的大小關係為何？`, opts.map(o => `${c.ask.split(' 和 ')[0]} ${o} ${c.ask.split(' 和 ')[1]}`), opts.indexOf(c.ans), c.why, { fixed: true, tag: '熱量關係式比較' }); };
+  def('S3', { sec: '5-3', can: '用 H ＝ m × S × ΔT 計算熱量，並比較兩物體的熱量、質量、比熱與溫度變化', lc: 'Bb-IV-3', gen: mixGen('S3', [
+    { t: '熱量關係式', q: '用 H、m、S、ΔT 分別代表熱量、質量、比熱、溫度變化，關係式是？', o: ['H ＝ m × S × ΔT', '熱量 ＝ 質量 × 比熱 ÷ 溫差', 'H ＝ m ÷ S × ΔT', '熱量 ＝ 比熱 × 溫度變化'], a: 0, e: '需要的熱量和質量、比熱、溫度變化三者都成正比。', w: ['', '溫度變化愈大，需要的熱量愈多，ΔT 不在分母。', '比熱愈大，需要的熱量愈多，S 不在分母。', '少了質量：質量愈大，需要的熱量也愈多。'] },
+    { t: '熱量關係式比較', q: '相同質量的水和甘油，吸收相同的熱量，誰的溫度變化較大？', o: ['甘油', '水', '一樣大', '無法判斷'], a: 0, e: 'H、m 相同時，S × ΔT 固定；甘油比熱較小，溫度變化較大。', w: ['', '水的比熱較大，溫度變化較小。', '兩者比熱不同，溫度變化不同。', '知道比熱大小就能判斷。'] },
+    { t: '熱量計算（含比熱）', q: '100 公克的鋁（比熱 0.217 卡／公克．℃）上升 10℃，需要多少熱量？', o: ['217 卡', '1000 卡', '21.7 卡', '2170 卡'], a: 0, e: '100 × 0.217 × 10 ＝ 217 卡。', w: ['', '1000 卡是 100 公克的水上升 10℃ 的熱量，鋁的比熱較小。', '21.7 卡少乘了 10。', '2170 卡多乘了 10。'] },
+    { t: '熱量關係式比較', tf: true, q: '同一種物質，質量變成 2 倍、溫度變化不變，需要的熱量也變成 2 倍。', e: 'S、ΔT 不變時，H 和 m 成正比。' },
+    { t: '熱量關係式比較', tf: false, q: '吸收相同熱量時，質量愈大的同種物質，溫度上升愈多。', e: '相反：質量愈大，溫度上升愈少。' },
+  ], [gH, gT, gS, gCmp, gCmp]) });
+})();
+
+/* S4 比熱與生活 */
+def('S4', { sec: '5-3', can: '用「比熱大的物質溫度難升難降」解釋生活中的現象', lc: 'Bb-IV-3', gen: bank('S4', [
+  { t: '海水與沙灘', q: '大太陽下，沙灘燙腳、海水卻覺得涼，主要原因是？', o: ['水的比熱比沙大，溫度上升較慢', '水的比熱比沙小，溫度上升較慢', '海水沒有吸收陽光的熱', '沙子的質量比較大'], a: 0, r: ['比熱大的物質，溫度難升難降', '比熱大的物質，溫度易升易降'], ra: 0, e: '同樣照太陽，水比熱大、升溫慢，所以白天海水比沙涼。', w: ['', '水的比熱比沙大，不是比較小。', '海水也吸收陽光的熱，只是升溫慢。', '題目比的是物質特性，不是誰比較重。'], rw: ['', '比熱大的物質溫度「難」升難降。'] },
+  { t: '海水與沙灘', q: '到了晚上，海水摸起來反而比沙子溫暖，原因是？', o: ['水的比熱大，溫度下降較慢', '水在晚上會自己發熱', '沙子的比熱大，溫度下降較慢', '晚上沒有熱量流動'], a: 0, e: '比熱大的水降溫也慢，所以夜晚海水比較溫暖。', w: ['', '水不會自己發熱，是降溫比較慢。', '沙的比熱比水小，降溫較快。', '晚上沙和海水都在散熱，有熱量流動。'] },
+  { t: '調節氣溫', q: '為什麼臨海地區的日夜溫差，通常比沙漠地區小？', o: ['海水比熱大，溫度不易升降，能調節氣溫', '沙漠離太陽比較近', '海邊的空氣比較少', '沙子的比熱比水大'], a: 0, e: '海水溫度不易升降，白天吸熱、晚上放熱都很緩和，讓附近氣溫變化較小。', w: ['', '沙漠和海邊離太陽的距離幾乎一樣。', '溫差和空氣多少無關，關鍵是水的比熱大。', '沙的比熱比水小，不是比較大。'] },
+  { t: '冷卻與保溫', q: '用冰水冰鎮飲料、用熱水保溫菜餚，都是利用水的什麼特性？', o: ['比熱大，溫度不容易改變', '比熱小，溫度容易改變', '密度小', '容易蒸發'], a: 0, e: '水的比熱大，可以吸收或放出很多熱量而溫度變化不大，適合冷卻和保溫。', w: ['', '水的比熱大，不是小。', '這裡用的是比熱的特性，不是密度。', '冷卻和保溫靠的是比熱大，不是蒸發。'] },
+  { t: '糖炒栗子', q: '炒栗子時鍋裡放很多小黑砂，下列何者是主要原因之一？', o: ['黑砂比熱小，很快就變熱', '黑砂的比熱大，溫度上升慢', '黑砂會讓栗子變甜', '黑砂可以讓鍋子不會熱'], a: 0, e: '小黑砂比熱小、升溫快，顆粒又小，能填滿栗子之間的空隙幫忙傳熱。', w: ['', '要能快速變熱，需要比熱小的物質。', '黑砂的作用是傳熱，不是調味。', '黑砂是幫忙把熱傳給栗子，鍋子還是會熱。'] },
+  { t: '升溫快慢', q: '用相同熱源加熱相同質量的鐵和水，哪一個溫度上升得較快？', o: ['鐵', '水', '一樣快', '看容器形狀'], a: 0, e: '鐵的比熱（0.113）比水（1）小很多，同樣吸熱，鐵升溫快。', w: ['', '水的比熱大，升溫慢。', '兩者比熱不同，升溫快慢不同。', '比較的是物質本身的比熱。'] },
+  { t: '升溫快慢', tf: true, q: '比熱小的物質，加熱時溫度上升快，移開熱源後溫度下降也快。', e: '比熱小：易升易降；比熱大：難升難降。' },
+  { t: '升溫快慢', tf: false, q: '因為水的比熱大，所以水在加熱時吸收的熱量比較少。', e: '比熱大的水，要升高相同溫度反而要吸收較多熱量。' },
+  { t: '冷卻與保溫', q: '汽車引擎常用「水」來幫忙冷卻，下列哪一個理由最適當？', o: ['水的比熱大，吸收很多熱量溫度也不會升太高', '水的比熱小，很快就會變熱', '水不會吸收熱量', '水會讓引擎變重'], a: 0, e: '水能吸收大量熱量而溫度上升有限，適合當冷卻用的物質。（情境為自擬）', w: ['', '要冷卻需要能吸很多熱、溫度又不太升的物質，是比熱大。', '水會吸收熱量，所以才能帶走引擎的熱。', '用水冷卻是因為比熱大，不是為了重量。'] },
+]) });
+
+/* V1 熱對物質體積的影響（熱脹冷縮） */
+def('V1', { sec: '5-4', can: '說出大部分物質熱脹冷縮，並比較固、液、氣體脹縮的程度與生活應用', lc: 'Bb-IV-5', gen: bank('V1', [
+  { t: '脹縮程度', q: '溫度改變相同時，哪一種狀態的物質體積變化最明顯？', o: ['氣體', '液體', '固體', '三者一樣'], a: 0, e: '體積隨溫度改變的程度：氣體 ＞ 液體 ＞ 固體。', w: ['', '液體的變化比氣體小。', '固體的變化最不明顯。', '三者脹縮程度不同。'] },
+  { t: '脹縮程度', q: '依體積隨溫度改變的程度，由大到小排列，何者正確？', o: ['氣體＞液體＞固體', '固體＞液體＞氣體', '液體＞氣體＞固體', '液體＞固體＞氣體'], a: 0, e: '氣體最最明顯，其次是液體，固體變化最小。', w: ['', '順序顛倒了。', '氣體的變化比液體更明顯。', '氣體變化最明顯，不會排在最後。'] },
+  { t: '粒子觀點', q: '物質受熱膨脹時，從粒子的角度看是怎麼回事？', o: ['粒子大小不變，粒子間的距離變大', '粒子本身變大', '粒子數目變多', '粒子變重'], a: 0, e: '熱脹冷縮時，粒子本身大小不變，是粒子之間的距離改變。', w: ['', '粒子本身的大小不會改變。', '加熱不會讓粒子數目變多。', '加熱不會讓粒子變重，質量不變。'] },
+  { t: '生活應用', q: '鐵軌接頭處要留一點空隙，主要是為了？', o: ['避免夏天受熱膨脹時擠壓變形', '讓雨水流走', '減少鐵軌的重量', '讓火車開得比較快'], a: 0, e: '鐵軌在高溫時會膨脹，預留空隙讓它有地方伸長。', w: ['', '空隙是為了熱脹冷縮，不是排水。', '留空隙幾乎不影響重量。', '空隙和車速無關。'] },
+  { t: '生活應用', q: '把凹陷的乒乓球泡進熱水中，乒乓球會恢復圓形，這是利用？', o: ['熱脹冷縮', '比熱大', '熱的輻射', '水的浮力'], a: 0, e: '乒乓球殼受熱膨脹而恢復原狀，是熱脹冷縮的應用。', w: ['', '這個現象和比熱大小無關。', '輻射是熱的傳播方式，不是恢復原狀的原因。', '恢復圓形是受熱膨脹，不是浮力。'] },
+  { t: '生活應用', q: '下列何者「不是」利用熱脹冷縮的原理？', o: ['用河水冰鎮飲料', '酒精溫度計量水溫', '凹下去的乒乓球泡熱水後恢復', '水泥橋面設計伸縮縫'], a: 0, e: '用河水冰鎮飲料是靠熱量由飲料流到河水（以及水的比熱大），不是熱脹冷縮。', w: ['', '酒精溫度計靠酒精熱脹冷縮。', '乒乓球殼受熱膨脹。', '伸縮縫讓橋面有空間熱脹冷縮。'] },
+  { t: '粒子觀點', tf: true, q: '物體受熱膨脹時，質量不變，但體積變大。', e: '粒子數目和大小都沒變，所以質量不變；粒子間距變大，體積變大。' },
+  { t: '脹縮程度', tf: false, q: '所有物質在任何情況下都是熱脹冷縮。', e: '大部分物質熱脹冷縮，但有例外，例如水在 4℃ 以下溫度愈低體積反而愈大。' },
+  { t: '生活應用', q: '橋面上每隔一段距離就有一條「伸縮縫」，它的作用是？', o: ['讓橋面熱脹冷縮時有伸縮的空間', '讓車輛減速', '讓行人知道到了哪裡', '裝飾用'], a: 0, e: '橋面熱脹冷縮時，伸縮縫留出空間，避免橋面擠壓或拉裂。', w: ['', '伸縮縫的目的不是讓車減速。', '伸縮縫不是用來標示位置的。', '伸縮縫有實際用途，不是裝飾。'] },
+]) });
+
+/* V2 水的特例：4℃ 時體積最小、密度最大 */
+def('V2', { sec: '5-4', can: '說出水在 4℃ 時體積最小、密度最大，以及 4℃ 以下的反常膨脹', lc: 'Bb-IV-5', gen: bank('V2', [
+  { t: '水的 4℃', q: '1 公克的純水在幾℃ 時體積最小？', o: ['4℃', '0℃', '100℃', '16℃'], a: 0, e: '水在 4℃ 時體積最小、密度最大。', w: ['', '0℃ 時體積比 4℃ 時大。', '100℃ 時水的體積比 4℃ 大得多。', '16℃ 時體積比 4℃ 大。'] },
+  { t: '水的 4℃', q: '水在 4℃ 時，密度會怎樣？', o: ['最大', '最小', '等於 0', '和其他溫度一樣'], a: 0, r: ['質量不變時，體積最小，密度就最大', '質量不變時，體積最小，密度就最小'], ra: 0, e: '同樣 1 公克，4℃ 體積最小，密度＝質量 ÷ 體積就最大。', w: ['', '體積最小時密度最大，不是最小。', '水有質量也有體積，密度不會是 0。', '溫度不同，體積不同，密度也不同。'], rw: ['', '質量固定時，體積愈小，密度愈大。'] },
+  { t: '反常膨脹', q: '把 4℃ 的水繼續冷卻到 1℃，水的體積會？', o: ['變大', '變小', '不變', '先變小再變大'], a: 0, e: '水在 4℃ 以下，溫度愈低體積反而愈大，是熱脹冷縮的例外。', w: ['', '一般物質冷卻會變小，但水在 4℃ 以下是例外，體積變大。', '溫度改變，體積就改變。', '從 4℃ 往下降，體積一路變大。'] },
+  { t: '反常膨脹', q: '把水從 10℃ 慢慢冷卻到 4℃，水的體積會？', o: ['變小', '變大', '不變', '先變大再變小'], a: 0, e: '4℃ 以上，水還是熱脹冷縮：溫度降低，體積變小。', w: ['', '4℃ 以上的水仍是冷縮。', '溫度改變，體積就改變。', '從 10℃ 降到 4℃ 是一路變小。'] },
+  { t: '反常膨脹', tf: true, q: '水是熱脹冷縮的例外之一：在 4℃ 以下，溫度降低時體積反而膨脹。', e: '這是課本提到的少數例外。' },
+  { t: '水的 4℃', tf: false, q: '水在 0℃ 時密度最大。', e: '水在 4℃ 時密度最大，不是 0℃。' },
+  { t: '反常膨脹', q: '把 0℃ 的水慢慢加熱到 8℃，體積的變化是？', o: ['先變小，到 4℃ 最小，再變大', '一直變大', '一直變小', '先變大再變小'], a: 0, e: '0℃→4℃ 體積變小（反常），4℃→8℃ 體積變大（正常熱脹）。', w: ['', '0℃ 到 4℃ 之間體積是變小的。', '過了 4℃ 之後體積會變大。', '順序反了：是先變小再變大。'] },
+  { t: '冰的形狀', q: '同樣體積的水倒進兩個不同形狀的製冰盒，結冰後兩種冰塊無法互換放進對方的盒子，原因是？', o: ['冰是固態，有固定的形狀', '冰的質量變大了', '冰會熔化', '兩盒水的溫度不同'], a: 0, e: '固態有固定形狀，結成什麼形狀就是什麼形狀，所以放不進另一種形狀的盒子。', w: ['', '結冰時質量不變。', '放不進去是形狀問題，和熔化無關。', '和溫度無關，是固態有固定形狀。'] },
+]) });
+
+/* P1 狀態變化與吸熱、放熱 */
+(() => {
+  const CH = [['熔化', '固態→液態', 0], ['汽化', '液態→氣態', 0], ['昇華', '固態→氣態', 0], ['凝固', '液態→固態', 1], ['凝結', '氣態→液態', 1], ['凝華', '氣態→固態', 1]];
+  const gName = () => { const [n, d, r] = pick(CH); return MC(`物質由「${d.split('→')[0]}」直接變成「${d.split('→')[1]}」，這個變化叫做什麼？`, shuffle(CH.map(c => c[0]).filter(x => x !== n)).slice(0, 3).concat(n), 3, `${d} 叫做${n}，過程需要${r ? '放出' : '吸收'}熱量。`, { tag: '狀態變化名稱' }); };
+  const gHeat = () => { const [n, d, r] = pick(CH); return TT(`「${n}」（${d}）的過程中，物質要吸收熱量還是放出熱量？`, ['吸收熱量', '放出熱量'], r, ['變成粒子較自由、較分散的狀態', '變成粒子較緊密、較受束縛的狀態'], r, `${n}是${r ? '變成較緊密的狀態，要放出熱量' : '變成較自由的狀態，要吸收熱量'}。`, { tag: '吸熱或放熱', fixed: true }); };
+  def('P1', { sec: '5-4', can: '說出三態變化的名稱，並判斷每一種變化要吸熱還是放熱', lc: 'Bb-IV-5', gen: mixGen('P1', [
+    { t: '吸熱或放熱', q: '關於水的吸熱與放熱，下列何者正確？', o: ['液態水吸熱變成水蒸氣', '液態水吸熱變成冰', '水蒸氣吸熱變成液態水', '冰放熱變成液態水'], a: 0, e: '汽化（液→氣）要吸熱；結冰要放熱、水蒸氣變水要放熱、冰變水要吸熱。', w: ['', '水變冰是凝固，要放熱。', '水蒸氣變水是凝結，要放熱。', '冰變水是熔化，要吸熱。'] },
+    { t: '吸熱或放熱', q: '下列哪一組變化都需要「吸收熱量」？', o: ['熔化、汽化', '凝固、凝結', '熔化、凝固', '汽化、凝結'], a: 0, e: '熔化（固→液）、汽化（液→氣）都要吸熱；凝固、凝結要放熱。', w: ['', '凝固和凝結都是放熱。', '凝固是放熱。', '凝結是放熱。'] },
+    { t: '吸熱或放熱', q: '冬天早晨窗戶玻璃上出現水珠，是水蒸氣怎麼了？', o: ['遇冷凝結，放出熱量', '遇熱汽化，吸收熱量', '遇冷熔化，吸收熱量', '遇熱凝固，放出熱量'], a: 0, e: '空氣中的水蒸氣碰到冷玻璃，凝結成小水珠，過程放出熱量。', w: ['', '水珠是由氣體變液體，不是汽化。', '熔化是固→液，這裡是氣→液。', '凝固是液→固，水珠是液體。'] },
+    { t: '吸熱或放熱', tf: true, q: '吸收或放出熱量，可以改變物質的狀態。', e: '例如冰吸熱熔化成水、水放熱凝固成冰。' },
+    { t: '吸熱或放熱', tf: false, q: '水凝固成冰的過程需要吸收熱量。', e: '凝固要放出熱量；熔化才要吸收熱量。' },
+    { t: '狀態變化名稱', q: '樟腦丸放久了慢慢變小、消失，這是哪一種變化？', o: ['昇華', '熔化', '凝華', '凝結'], a: 0, e: '樟腦丸由固態直接變成氣態，叫昇華，需要吸熱。', w: ['', '熔化是變成液體，樟腦丸沒有變成液體。', '凝華是氣態直接變固態，方向相反。', '凝結是氣態變液態。'] },
+  ], [gName, gHeat, gHeat]) });
+})();
+
+/* P2 水的加熱曲線：熔點、沸點，與狀態改變時溫度不變 */
+(() => {
+  const SEG = { a: ['固態（冰）', '溫度上升，狀態不變'], b: ['固態與液態共存', '冰在熔化，溫度維持 0℃'], c: ['液態（水）', '溫度上升，狀態不變'], d: ['液態與氣態共存', '水在沸騰，溫度維持 100℃'], e: ['氣態（水蒸氣）', '溫度上升，狀態不變'] };
+  const gSeg = () => { const k = pick(['a', 'b', 'c', 'd', 'e']), opts = ['固態（冰）', '固態與液態共存', '液態（水）', '液態與氣態共存', '氣態（水蒸氣）'];
+    return MC(`右圖是常壓下加熱冰塊時，溫度隨加熱時間的變化。圖中 ${k} 段，水處於什麼狀態？`, opts, opts.indexOf(SEG[k][0]), `${k} 段：${SEG[k][0]}，${SEG[k][1]}。`, { svg: heatCurveSvg(), fixed: true, tag: '加熱曲線判讀' }); };
+  const gFlat = () => MC('右圖是常壓下加熱冰塊的溫度變化。哪兩段溫度保持不變，但仍持續吸收熱量？', ['b 段和 d 段', 'a 段和 c 段', 'c 段和 e 段', 'a 段和 e 段'], 0, 'b 段冰在熔化、d 段水在沸騰，吸收的熱量用來改變狀態，溫度維持不變。', { svg: heatCurveSvg(), fixed: true, tag: '加熱曲線判讀', w: ['', 'a、c 段溫度都在上升。', 'c、e 段溫度都在上升。', 'a、e 段溫度都在上升。'] });
+  def('P2', { sec: '5-4', can: '看懂水的加熱曲線，說出熔點、沸點，以及改變狀態時溫度不變', lc: 'Bb-IV-5', gen: mixGen('P2', [
+    { t: '熔點與凝固點', q: '常壓下，冰開始熔化的溫度叫做熔點，是多少℃？', o: ['0℃', '4℃', '100℃', '32℃'], a: 0, e: '常壓下冰的熔點是 0℃；同一物質的熔點和凝固點相同。', w: ['', '4℃ 是水密度最大的溫度。', '100℃ 是水的沸點。', '32 是華氏溫標的數字（32℉），不是 32℃。'] },
+    { t: '沸點與凝結點', q: '常壓下，水開始大量汽化（沸騰）的溫度叫做什麼？', o: ['沸點', '熔點', '凝固點', '冰點'], a: 0, e: '常壓下水的沸點是 100℃；水蒸氣凝結成水的溫度（凝結點）也是 100℃。', w: ['', '熔點是固態開始變液態的溫度。', '凝固點是液態變固態的溫度。', '冰點就是凝固點，0℃。'] },
+    { t: '溫度不變', q: '冰在熔化的過程中持續吸收熱量，溫度會怎樣？', o: ['維持不變', '一直上升', '一直下降', '先升後降'], a: 0, e: '熔化時吸收的熱量用來改變狀態，所以溫度維持在熔點不變。', w: ['', '冰還沒完全熔化前，溫度不會上升。', '吸熱不會讓溫度下降。', '熔化過程溫度維持固定。'] },
+    { t: '溫度不變', q: '水一直吸熱，溫度一定會一直升高嗎？', o: ['不一定，若正在熔化或沸騰，溫度維持不變', '一定會上升', '一定會下降', '一定不變'], a: 0, e: '吸收的熱量可能用來讓冰熔化或讓水沸騰，這時溫度不變。', w: ['', '改變狀態的過程中，吸熱但溫度不變。', '吸熱不會讓溫度下降。', '沒有改變狀態時，吸熱溫度會上升。'] },
+    { t: '熔點與凝固點', q: '同一種物質的熔點和凝固點有什麼關係？', o: ['相同', '熔點比較高', '凝固點比較高', '沒有關係'], a: 0, e: '同物質的熔點等於凝固點，沸點等於凝結點；例如水都是 0℃ 和 100℃。', w: ['', '兩者相同，不是熔點比較高。', '兩者相同，不是凝固點比較高。', '兩者是同一個溫度。'] },
+    { t: '水的三態', q: '有關水的三態變化，下列何者正確？', o: ['水結成冰時一直放熱，但溫度保持不變', '水全部變成水蒸氣以後，再加熱溫度也不會上升', '水凝固成冰的溫度叫做凝結點', '水開始大量汽化時的溫度叫做熔點'], a: 0, e: '凝固時放熱、溫度維持 0℃。', w: ['', '完全變成水蒸氣後，再加熱溫度會繼續上升。', '水凝固成冰的溫度叫凝固點；凝結點是水蒸氣變水。', '大量汽化的溫度叫沸點。'] },
+    { t: '溫度不變', tf: true, q: '水沸騰時繼續加熱，只要水還沒燒乾，溫度就會一直維持在沸點。', e: '沸騰時吸收的熱量用來汽化，溫度不變（常壓下 100℃）。' },
+    { t: '溫度不變', tf: false, q: '冰水混合物在常壓下吸熱時，溫度會從 0℃ 慢慢上升。', e: '冰還沒完全熔化前，冰水混合物的溫度維持 0℃。' },
+  ], [gSeg, gSeg, gFlat]) });
+})();
+
+/* ---- c_q_5c.js ---- */
+/* ===== 5-5 熱的傳播方式：C1–C4（題目皆為自擬） ===== */
+const OPT_HT = ['傳導', '對流', '輻射'];
+
+/* C1 傳導 */
+def('C1', { sec: '5-5', can: '說出傳導的意義，並分辨熱的良導體與不良導體', lc: 'Bb-IV-4', gen: bank('C1', [
+  { t: '傳導的意義', q: '「傳導」是怎樣傳熱的方式？', o: ['透過接觸，把熱在物體間傳遞', '靠液體或氣體流動傳送熱', '不需要介質，直接把熱傳到四周', '靠聲音傳送熱'], a: 0, e: '傳導要靠接觸，熱從高溫處經由物質一路傳到低溫處。', w: ['', '靠流體流動傳熱的是對流。', '不需要介質的是輻射。', '聲音不能用來傳熱。'] },
+  { t: '錢幣與白布', q: '用點燃的線香碰白布，很快就燒破；但白布緊緊包住錢幣時，線香卻燒不破白布。主要原因是？', o: ['錢幣傳導能力好，很快把熱傳走', '錢幣會吸走線香的火', '白布包住錢幣後變厚', '錢幣的比熱很大'], a: 0, e: '金屬錢幣是熱的良導體，迅速把熱傳開，白布的溫度升不到能燒破的程度。', w: ['', '錢幣不會吸走火，是把熱傳走。', '白布還是同一層，厚度沒變。', '金屬的比熱通常很小，這裡的關鍵是傳導能力好。'] },
+  { t: '良導體與不良導體', q: '下列哪一個是熱的良導體？', o: ['銅', '木頭', '塑膠', '不流動的空氣'], a: 0, e: '絕大部分金屬都是熱的良導體；木頭、塑膠、不流動的空氣不易導熱。', w: ['', '木頭不易導熱，是熱的不良導體。', '塑膠不易導熱，常做成鍋子把手。', '不流動的空氣是熱的不良導體，可以隔熱。'] },
+  { t: '良導體與不良導體', q: '常見金屬中，熱的傳導能力最好的是？', o: ['銀', '鐵', '鋁', '鉛'], a: 0, e: '金屬中以銀的傳導性最好，銅次之。', w: ['', '鐵的傳導能力比銀差。', '鋁的傳導能力比銀差。', '鉛的傳導能力比銀差。'] },
+  { t: '生活應用', q: '鍋身用金屬、鍋柄用塑膠，這樣設計的原因是？', o: ['金屬導熱好、讓食物快熟；塑膠不易導熱、手不會燙', '金屬比較便宜', '塑膠導熱比金屬好', '兩種材質都不導熱'], a: 0, e: '鍋身要把熱傳給食物，選良導體；握把要隔熱，選不良導體。', w: ['', '設計重點是傳熱能力，不是價錢。', '塑膠不易導熱，正好相反。', '金屬很容易導熱。'] },
+  { t: '生活應用', q: '吃火鍋時，金屬湯匙放在鍋裡一段時間，拿起來會燙手。怎麼做比較不會被燙到？', o: ['改用木湯匙，或用布包住金屬湯匙', '把金屬湯匙放得更久', '換成更薄的金屬湯匙', '把湯加熱到更燙'], a: 0, e: '木頭和布是熱的不良導體，能阻擋熱傳導到手上。', w: ['', '放得更久，湯匙柄會更熱。', '換成更薄的金屬湯匙，仍然很容易導熱。', '湯更燙只會讓湯匙更燙。'] },
+  { t: '生活應用', q: '雙層玻璃杯能保溫，主要是因為兩層玻璃之間的什麼？', o: ['空氣不易導熱', '玻璃會反射聲音', '空氣比熱很大', '玻璃會吸收輻射'], a: 0, e: '兩層之間不流動的空氣是熱的不良導體，可以減少熱的傳導。', w: ['', '保溫和反射聲音無關。', '關鍵是空氣不易導熱，不是比熱。', '雙層杯主要是阻擋傳導，不是吸收輻射。'] },
+  { t: '良導體與不良導體', tf: true, q: '大多數金屬導熱都很好，是熱的良導體。', e: '金屬傳熱快，常拿來做鍋具；其中銀最好、銅次之。' },
+  { t: '傳導的意義', tf: false, q: '傳導不需要任何物質，在真空中也能進行。', e: '傳導要靠物質接觸傳熱；不需要介質的是輻射。' },
+  { t: '良導體與不良導體', q: '冬天摸教室裡的鐵椅覺得比木椅冰，但兩張椅子放在同一間教室很久。下列何者正確？', o: ['兩張椅子溫度相同，鐵導熱快，手的熱被很快帶走', '鐵椅的溫度真的比較低', '木椅會自己發熱', '鐵椅的比熱比較大'], a: 0, e: '放很久已達熱平衡，溫度相同；鐵是良導體，把手的熱迅速傳走，所以感覺比較冰。', w: ['', '在同一間教室放很久，兩者已達熱平衡，溫度一樣。', '木椅不會自己發熱。', '鐵的比熱（0.113）很小，這裡的關鍵是導熱快。'] },
+]) });
+
+/* C2 對流 */
+def('C2', { sec: '5-5', can: '說出對流的意義，並用「受熱上升、冷的下降」解釋加熱位置與生活應用', lc: 'Bb-IV-4', gen: bank('C2', [
+  { t: '對流的意義', q: '「對流」是怎樣傳熱的方式？', o: ['在液體或氣體中，藉著物質的流動傳送熱', '透過固體接觸傳熱', '不需要介質，直接把熱傳到四周', '只在真空中發生的傳熱'], a: 0, e: '對流發生在液體和氣體中，熱的部分上升、冷的部分下降，形成流動把熱帶開。', w: ['', '透過接觸、在固體中傳熱主要是傳導。', '不需要介質的是輻射。', '真空中沒有物質，不能對流。'] },
+  { t: '對流的原因', q: '加熱試管底部的水，底部的水會往上流，原因是？', o: ['受熱後膨脹後密度變小，所以浮上來', '受熱後密度變大而上浮', '水被火焰推上去', '水受熱後質量變小'], a: 0, r: ['熱水密度較小上浮，冷水密度較大下沉', '熱水密度較大上浮，冷水密度較小下沉'], ra: 0, e: '受熱的水膨脹、密度變小而上升；上方較冷、密度較大的水下沉補位。', w: ['', '受熱後密度變小，不是變大。', '火焰不會把水推上去。', '受熱時質量不變，是密度變小。'], rw: ['', '密度較小的會上浮，熱水密度較小。'] },
+  { t: '加熱位置', q: '兩支裝水的試管，一支加熱底部、一支加熱上方。哪一支的「整管水」都會變熱、幾乎同時沸騰？', o: ['加熱底部的', '加熱上方的', '兩支一樣', '兩支都不會'], a: 0, e: '加熱底部時，熱水上升、冷水下降，對流讓整管水都變熱。', w: ['', '加熱上方時，熱水停在上面不容易往下，底部水溫變化不大。', '加熱位置不同，對流情形不同。', '加熱底部能形成對流，整管水都會變熱。'] },
+  { t: '加熱位置', q: '加熱試管「上方」的水，會出現什麼情形？', o: ['上方的水很快沸騰，底部的水卻不太熱', '整管水同時沸騰', '底部的水先沸騰', '水完全不會變熱'], a: 0, e: '熱水上升，不容易把熱帶到底部，所以只有加熱處以上的水在對流、很快沸騰。', w: ['', '上方加熱時，底部幾乎沒有對流，不會同時沸騰。', '熱水往上走，不會讓底部先沸騰。', '上方的水會很快變熱甚至沸騰。'] },
+  { t: '生活應用', q: '冷氣機通常裝在高處，電暖器放在接近地面的地方，是利用什麼原理？', o: ['對流：冷空氣往下、熱空氣往上', '傳導：金屬導熱快', '輻射：深色吸熱快', '比熱：空氣比熱大'], a: 0, e: '冷氣在高處吹出的冷空氣會下降，電暖器在低處加熱的空氣會上升，形成對流讓室溫均勻。', w: ['', '這裡靠的是空氣流動，不是金屬傳導。', '安裝高低和顏色無關。', '這個設計和空氣的比熱無關。'] },
+  { t: '生活應用', q: '燒開水時加熱水壺的「底部」，好處是？', o: ['形成對流，整壺水都能變熱沸騰', '只讓上面的水沸騰', '讓水壺不容易變熱', '讓水不會沸騰'], a: 0, e: '底部加熱，熱水上升、冷水下降，對流讓整壺水都燒開。', w: ['', '底部加熱是讓整壺水都沸騰，不是只有上面。', '加熱底部，水壺一樣會變熱。', '加熱底部，水最後會沸騰。'] },
+  { t: '對流的意義', tf: true, q: '對流只能在液體或氣體中發生。', e: '對流要靠物質流動，固體不能流動，所以固體主要靠傳導。' },
+  { t: '對流的意義', tf: false, q: '熱空氣的密度比冷空氣大，所以熱空氣會往下沉。', e: '熱空氣膨脹、密度較小，會上升；冷空氣密度較大才會下沉。' },
+  { t: '生活應用', q: '火災現場常常會刮起風，主要是因為？', o: ['熱空氣上升，四周冷空氣流進來補充，形成強烈對流', '火焰會發出聲波', '燃燒讓空氣變重', '熱的輻射推動空氣'], a: 0, e: '失火處空氣變熱上升，周圍冷空氣流入，強烈的對流就形成風。', w: ['', '起風不是聲波造成的。', '熱空氣是變輕（密度變小）上升，不是變重。', '輻射不需要介質，不會推動空氣形成風。'] },
+  { t: '生活應用', q: '想讓冷氣的冷空氣更快讓整個房間降溫，循環扇應該怎麼吹？', o: ['向上吹，幫助冷熱空氣循環', '貼著地面平吹', '關掉循環扇', '對著冷氣機吹'], a: 0, e: '冷空氣會沉在下方，循環扇往上吹可以促進冷熱空氣的循環對流，讓房間整體降溫。', w: ['', '平貼地面吹只是攪動下層的冷空氣。', '關掉循環扇就少了幫助對流的力量。', '對著冷氣機吹不會幫助整個房間的空氣循環。'] },
+]) });
+
+/* C3 輻射 */
+def('C3', { sec: '5-5', can: '說出輻射不需要介質，並說明溫度與表面顏色、粗細對輻射的影響', lc: 'Bb-IV-4', gen: bank('C3', [
+  { t: '輻射的意義', q: '太陽的熱能穿過幾乎真空的太空傳到地球，是靠哪一種傳熱方式？', o: ['輻射', '傳導', '對流', '三種都有'], a: 0, e: '太空中幾乎沒有物質，傳導和對流都無法進行；輻射不需要介質。', w: ['', '傳導要靠物質接觸，太空中幾乎沒有物質。', '對流要靠液體或氣體流動，太空中幾乎沒有物質。', '只有輻射不需要介質。'] },
+  { t: '表面性質', q: '用黑布和白布各包住一支溫度計，放在酒精燈兩側相同距離處，哪一支溫度上升較快？', o: ['包黑布的', '包白布的', '一樣快', '都不會上升'], a: 0, r: ['深色物體容易吸收輻射熱', '淺色物體容易吸收輻射熱'], ra: 0, e: '顏色較深的物體比較容易吸收輻射，所以包黑布的溫度升得快。', w: ['', '白布不易吸收輻射，溫度升得慢。', '顏色不同，吸收輻射的能力不同。', '酒精燈會放出輻射熱，溫度會上升。'], rw: ['', '淺色物體較不易吸收輻射。'] },
+  { t: '表面性質', q: '承上，若把酒精燈換成一大盆冰塊放在中間，哪一支溫度計降溫比較快？', o: ['包黑布的', '包白布的', '一樣快', '都不會下降'], a: 0, e: '深色物體容易吸收輻射，也容易發出（放出）輻射，所以降溫也快。', w: ['', '淺色物體不易放出輻射，降溫較慢。', '顏色不同，放出輻射的能力不同。', '冰塊溫度低，溫度計會放熱而下降。'] },
+  { t: '表面性質', q: '下列哪一種物體表面，最容易吸收和發出輻射？', o: ['顏色深、表面粗糙', '顏色淺、表面光滑', '顏色淺、表面粗糙', '顏色深、表面光滑如鏡'], a: 0, e: '一般來說，深色、粗糙的表面容易吸收和發出輻射；淺色、光滑的表面不容易。', w: ['', '淺色又光滑，最不容易吸收和發出輻射。', '淺色會讓吸收輻射的能力變差。', '光滑會讓吸收輻射的能力變差。'] },
+  { t: '溫度的影響', q: '物體的溫度升高時，它發出輻射的能力會？', o: ['增加', '減少', '不變', '消失'], a: 0, e: '輻射能力和溫度密切相關：溫度愈高，發出的輻射熱愈多。', w: ['', '溫度升高，輻射能力增加，不是減少。', '輻射能力會隨溫度改變。', '只要有溫度，物體就會發出輻射。'] },
+  { t: '生活應用', q: '太陽能熱水器上吸熱的板子，常做成深色，目的是？', o: ['增加吸收太陽的輻射', '減少吸收太陽的輻射', '讓水對流比較快', '讓集熱板比較輕'], a: 0, e: '深色容易吸收輻射，可以收集更多太陽的熱。', w: ['', '集熱板要吸熱，所以用深色，不是減少吸收。', '顏色主要影響輻射吸收，不是對流。', '顏色和重量無關。'] },
+  { t: '生活應用', q: '油罐車和儲油槽的表面常漆成淺色（如白色、銀色），目的是？', o: ['減少吸收輻射熱，避免溫度過高', '讓油比較好倒出來', '增加吸收輻射熱', '讓車子比較好看就好'], a: 0, e: '淺色不易吸收輻射，可以避免油料因吸熱而溫度太高。', w: ['', '漆成淺色和倒油無關。', '淺色是減少吸收輻射，不是增加。', '淺色有實際的安全用途。'] },
+  { t: '輻射的意義', tf: true, q: '物體表面會不斷向外發出輻射熱，同時也吸收周圍的輻射熱。', e: '輻射一直在進行：物體同時發出和吸收輻射。' },
+  { t: '輻射的意義', tf: false, q: '輻射一定要靠空氣才能把熱傳出去。', e: '輻射不需要介質，真空中也能傳熱。' },
+  { t: '生活應用', q: '夏天在大太陽下，穿哪一種顏色的衣服比較涼快？', o: ['白色或淺色', '黑色或深色', '兩者一樣', '紅色'], a: 0, e: '淺色衣服不易吸收輻射熱，比較涼快。', w: ['', '深色容易吸收太陽的輻射熱，會覺得更熱。', '顏色會影響吸收輻射的多少。', '一般來說，顏色愈淺愈不易吸熱。'] },
+]) });
+
+/* C4 判斷熱的傳播方式與保溫 */
+(() => {
+  const L = [
+    ['夏天坐在曬過太陽的鐵椅上，屁股覺得熱', 0], ['用熱燙的灰燼包住地瓜窯烤', 0], ['手握熱飲覺得手變暖', 0], ['冰塊放在手心，手覺得冰', 0], ['鍋子放在爐火上，鍋柄末端也慢慢變熱', 0],
+    ['火災現場容易起風', 1], ['冷氣裝在牆的高處讓房間變涼', 1], ['煮水餃時，水餃在滾水中翻滾', 1], ['燒開水時，整壺水都變熱', 1], ['對著熱湯吹氣，湯涼得比較快', 1],
+    ['太陽的熱傳到地球', 2], ['站在營火旁，面向火的那一面覺得熱', 2], ['冬天夜裡穿淺色衣服，體溫比較不容易散失', 2], ['在樹蔭下或撐洋傘覺得比較涼', 2], ['烤箱裡的紅色電熱管讓食物變熱（不碰到食物）', 2],
+  ];
+  const gen = () => { const [s, k] = pick(L); return MC(`「${s}」，主要是哪一種熱的傳播方式？`, OPT_HT, k, ['傳導：熱經由接觸的物質傳過來。', '對流：熱經由液體或氣體的流動帶過來。', '輻射：熱不需要介質，直接傳過來。'][k], { fixed: true, tag: '判斷傳播方式', w: OPT_HT.map((o, i) => i === k ? '' : ['這裡不是靠「接觸」把熱傳過來。', '這裡不是靠液體或氣體流動把熱帶過來。', '這裡需要物質幫忙傳熱，不是輻射。'][i]) }); };
+  def('C4', { sec: '5-5', can: '判斷生活現象的主要傳熱方式，並說明保暖、保溫的方法', lc: 'Bb-IV-4', gen: mixGen('C4', [
+    { t: '保暖', q: '棉被為什麼要蓬鬆才比較保暖？', o: ['裡面的空氣愈多，空氣不易導熱', '棉被變得比較重', '棉花的比熱變大', '蓬鬆的棉被會發熱'], a: 0, e: '蓬鬆的棉被裡有很多不流動的空氣，空氣是熱的不良導體，體溫不容易散失。', w: ['', '保暖靠的是空氣隔熱，不是重量。', '棉花的比熱不會因為蓬鬆而改變。', '棉被不會自己發熱，是幫忙留住體溫。'] },
+    { t: '保暖', q: '從衣櫃拿出被壓扁的羽絨衣，怎麼做保暖效果比較好？', o: ['先甩一甩、拍一拍，讓羽毛蓬鬆', '再壓得更扁一點', '泡在熱水裡', '放進冰箱'], a: 0, e: '羽毛蓬鬆後能留住更多空氣，阻擋熱傳導，保暖效果較好。', w: ['', '壓得更扁，空氣更少，更不保暖。', '泡水會讓羽絨衣濕掉，不保暖。', '放進冰箱和恢復保暖能力無關。'] },
+    { t: '保溫瓶', q: '保溫瓶雙層之間抽成真空，主要是為了阻止哪一種傳熱方式？', o: ['傳導（和對流）', '只有輻射', '只有聲音', '比熱'], a: 0, e: '真空中沒有物質，熱無法經由傳導或對流穿過夾層。（保溫瓶原理為課本補充內容）', w: ['', '輻射在真空中仍能傳遞，要靠鍍銀反射來阻擋。', '保溫瓶擋的是熱，不是聲音。', '比熱不是傳熱方式。'] },
+    { t: '保溫瓶', q: '保溫瓶內壁鍍上一層亮亮的銀膜，主要是為了減少哪一種傳熱方式？', o: ['輻射', '傳導', '對流', '蒸發'], a: 0, e: '光亮的銀膜能把輻射熱反射回去，減少輻射造成的熱散失。（保溫瓶原理為課本補充內容）', w: ['', '阻擋傳導靠的是真空夾層和不易導熱的瓶蓋。', '阻擋對流靠的是瓶口縮小、蓋緊瓶蓋。', '蒸發不是三種熱的傳播方式之一。'] },
+    { t: '判斷傳播方式', tf: true, q: '固體主要靠傳導傳熱，液體和氣體可以靠對流傳熱，輻射則不需要介質。', e: '這是三種傳熱方式最基本的分別。' },
+  ], [gen, gen, gen]) });
+})();
+
+/* ---- c_q_6a.js ---- */
+/* ===== 6-1 元素與化合物、6-2 生活中常見的元素：E1–E4、G1–G3（題目皆為自擬） ===== */
+const ELS = [   // [中文, 符號, 常溫狀態, 金屬?]
+  ['氫', 'H', '氣', 0], ['氦', 'He', '氣', 0], ['碳', 'C', '固', 0], ['氮', 'N', '氣', 0], ['氧', 'O', '氣', 0], ['鈉', 'Na', '固', 1], ['鎂', 'Mg', '固', 1],
+  ['鋁', 'Al', '固', 1], ['矽', 'Si', '固', 0], ['磷', 'P', '固', 0], ['硫', 'S', '固', 0], ['氯', 'Cl', '氣', 0], ['鉀', 'K', '固', 1], ['鈣', 'Ca', '固', 1],
+  ['鐵', 'Fe', '固', 1], ['銅', 'Cu', '固', 1], ['鋅', 'Zn', '固', 1], ['銀', 'Ag', '固', 1], ['錫', 'Sn', '固', 1], ['碘', 'I', '固', 0], ['金', 'Au', '固', 1],
+  ['汞', 'Hg', '液', 1], ['溴', 'Br', '液', 0], ['氬', 'Ar', '氣', 0],
+];
+const SUB_E = ['氧氣', '氫氣', '氮氣', '汞', '鐵', '銅', '硫', '鎂', '碳', '鈉', '氦氣', '鋁'];
+const SUB_C = ['水', '氧化汞', '氯化鈉', '二氧化碳', '碳酸鈣', '氧化鎂', '硝酸鉀', '葡萄糖', '氫氧化鈉', '氧化銅'];
+const SUB_M = ['空氣', '食鹽水', '糖水', '汽水', '海水'];
+
+/* E1 元素與化合物的意義 */
+def('E1', { sec: '6-1', can: '說出元素與化合物的意義，以及化合物的性質和組成元素不同', lc: 'Aa-IV-3', gen: bank('E1', [
+  { t: '元素定義', q: '「元素」的意思是？', o: ['用化學方法也不能再拆解的純物質', '由兩種以上物質任意混合而成', '由兩種以上元素按固定比例組成的純物質', '一定是金屬的物質'], a: 0, e: '不能再用通電、加熱、照光等化學方法拆解的純物質，叫做元素。', w: ['', '任意比例混合而成的是混合物。', '由兩種以上元素按固定比例組成的是化合物。', '元素有金屬也有非金屬，例如氧、碳都是元素。'] },
+  { t: '化合物定義', q: '「化合物」的意思是？', o: ['由至少兩種元素按固定比例結合成的純物質', '無法再分解的純物質', '兩種以上純物質任意混合的物質', '只含一種原子的物質'], a: 0, e: '化合物是純物質，由不同元素依一定比例組成，例如水、氧化汞。', w: ['', '無法再分解的是元素。', '任意比例混合的是混合物。', '只含一種原子的是元素。'] },
+  { t: '分解實驗', q: '拉瓦節做實驗發現，水能被分解成哪兩種物質？', o: ['氫氣和氧氣', '氧氣和汞', '氮氣和氧氣', '碳和氧氣'], a: 0, r: ['所以水是化合物', '所以水是元素'], ra: 0, e: '水能分解出氫氣和氧氣，代表水不是元素，而是化合物。', w: ['', '氧氣和汞是氧化汞分解出來的。', '水不含氮。', '水不含碳。'], rw: ['', '能被分解成更簡單的物質，就不是元素。'] },
+  { t: '分解實驗', q: '卜利士力用凸透鏡聚集陽光加熱氧化汞，得到什麼？', o: ['氧氣和汞', '氫氣和氧氣', '水和汞', '二氧化碳'], a: 0, e: '氧化汞加熱分解成氧氣和汞，所以氧化汞是化合物。', w: ['', '氫氣和氧氣是水分解得到的。', '氧化汞不含氫，分解不會得到水。', '氧化汞不含碳。'] },
+  { t: '分解方法', q: '下列哪些方法可以把某些純物質分解成更簡單的物質？', o: ['通電、加熱、照光', '過濾、蒸發', '攪拌、搖晃', '秤重、量體積'], a: 0, e: '通電、加熱、照光是課本提到的化學分解方法，例如通電分解水。', w: ['', '過濾、蒸發是分離混合物的方法，不能分解化合物。', '攪拌、搖晃不會讓物質分解。', '秤重、量體積只是測量。'] },
+  { t: '性質不同', q: '氯化鈉（食鹽）由鈉和氯組成。下列敘述何者正確？', o: ['食鹽的性質和鈉、氯都不同', '食鹽和鈉一樣是銀白色金屬', '食鹽和氯一樣是有毒氣體', '食鹽同時有鈉和氯的性質'], a: 0, e: '鈉是銀白色金屬、氯是黃綠色有毒氣體，食鹽卻是可食用的白色顆粒：化合物的性質和組成元素不同。', w: ['', '食鹽是白色顆粒，不是金屬。', '食鹽可以吃，不是有毒氣體。', '化合物會有新的性質，不保有原來元素的性質。'] },
+  { t: '元素定義', tf: true, q: '氫氣、氧氣、汞都是元素。', e: '它們都不能再用化學方法分解。' },
+  { t: '化合物定義', tf: false, q: '化合物仍保有組成元素原來的性質。', e: '化合物的性質和組成元素不同；保有原來性質的是混合物。' },
+  { t: '化合物定義', q: '下列哪一個是化合物？', o: ['氧化汞', '氧氣', '汞', '空氣'], a: 0, e: '氧化汞由汞和氧組成，可以分解，是化合物。', w: ['', '氧氣是元素。', '汞是元素。', '空氣是多種氣體混合的混合物。'] },
+  { t: '元素定義', q: '下列哪一個是元素？', o: ['鎂', '水', '氯化鈉', '二氧化碳'], a: 0, e: '鎂不能再用化學方法分解，是元素。', w: ['', '水由氫和氧組成，是化合物。', '氯化鈉由鈉和氯組成，是化合物。', '二氧化碳由碳和氧組成，是化合物。'] },
+]) });
+
+/* E2 物質的分類：混合物、純物質（元素、化合物） */
+(() => {
+  const gPick = () => { const kind = pick(['元素', '化合物', '混合物']), A = { 元素: SUB_E, 化合物: SUB_C, 混合物: SUB_M };
+    const right = pick(A[kind]), others = ['元素', '化合物', '混合物'].filter(k => k !== kind);
+    const wrong = shuffle([...shuffle(A[others[0]]).slice(0, 2), ...shuffle(A[others[1]]).slice(0, 2)]).slice(0, 3);
+    return MC(`下列哪一個屬於「${kind}」？`, [right, ...wrong], 0, `${right}是${kind}。${kind === '元素' ? '元素用化學方法也不能再拆解。' : kind === '化合物' ? '化合物由兩種以上元素依一定比例組成。' : '混合物由兩種以上純物質任意混合，保有原來的性質。'}`, { tag: '物質分類' }); };
+  const gOne = () => { const all = [...SUB_E.map(s => [s, 0]), ...SUB_C.map(s => [s, 1]), ...SUB_M.map(s => [s, 2])], [s, k] = pick(all);
+    return MC(`「${s}」屬於哪一類物質？`, ['元素', '化合物', '混合物'], k, ['用化學方法也不能再拆解的純物質，是元素。', '由兩種以上元素按固定比例組成的純物質，是化合物。', '由兩種以上純物質任意比例混合，是混合物。'][k], { fixed: true, tag: '物質分類' }); };
+  /* 粒子模型判斷：元素／化合物／混合物 */
+  const gBox = () => {
+    const kinds = [
+      ['元素', () => { const e = pick(['O', 'N', 'Cl', 'H']); return Array(6).fill([e, e]); }],
+      ['元素', () => Array(6).fill(['He'])],
+      ['化合物', () => Array(6).fill(pick([['H', 'O', 'H'], ['O', 'C', 'O'], ['H', 'Cl'], ['N', 'O']]))],
+      ['混合物', () => shuffle([['O', 'O'], ['O', 'O'], ['N', 'N'], ['N', 'N'], ['N', 'N'], ['O', 'C', 'O']])],
+      ['混合物', () => shuffle([['H', 'O', 'H'], ['H', 'O', 'H'], ['H', 'O', 'H'], ['O', 'O'], ['O', 'O'], ['H', 'O', 'H']])],
+    ];
+    const [ans, mk] = pick(kinds), mols = mk();
+    return MC('右圖是某物質的粒子模型（不同顏色代表不同的原子）。這個物質屬於？', ['元素', '化合物', '混合物'], ['元素', '化合物', '混合物'].indexOf(ans), ans === '元素' ? '只有一種原子，是元素。' : ans === '化合物' ? '只有一種分子，而且這種分子由不同原子以固定比例組成，是化合物。' : '裡面有不只一種分子，是混合物。', { svg: boxesSvg([{ mols, label: '' }], { w: 190, h: 140 }), fixed: true, tag: '粒子模型分類' });
+  };
+  def('E2', { sec: '6-1', can: '把物質分成混合物與純物質，再把純物質分成元素與化合物', lc: 'Aa-IV-3', gen: mixGen('E2', [
+    { t: '物質分類', q: '鈉、氯氣、氯化鈉、氫氣、氧氣、二氧化碳六種物質中，哪幾種是元素？', o: ['鈉、氯氣、氫氣、氧氣', '鈉、氯化鈉、氫氣、二氧化碳', '氯化鈉、二氧化碳', '只有氧氣'], a: 0, e: '鈉、氯氣、氫氣、氧氣都不能再分解，是元素；氯化鈉、二氧化碳是化合物。', w: ['', '氯化鈉、二氧化碳是化合物。', '這兩個是化合物，不是元素。', '鈉、氯氣、氫氣也都是元素。'] },
+    { t: '物質分類', q: '碳酸鈣、氧氣、二氧化碳、氯化鈉、氧化汞，若要把這五種歸成同一類，應該是哪一類？', o: ['純物質', '元素', '化合物', '混合物'], a: 0, e: '氧氣是元素、其餘是化合物，元素和化合物都屬於純物質。', w: ['', '只有氧氣是元素。', '氧氣是元素，不是化合物。', '五種都有固定成分，都不是混合物。'] },
+    { t: '物質分類', q: '承上，若要把「氧氣」和其他四種分成不同類，應該用哪一種分法？', o: ['元素、化合物', '純物質、混合物', '氣態、固態', '元素、混合物'], a: 0, e: '氧氣是元素，其他四種是化合物。', w: ['', '五種都是純物質，這樣分不開。', '二氧化碳也是氣體，用狀態分不開。', '其他四種是化合物，不是混合物。'] },
+    { t: '混合物', q: '混合物和純物質最大的差別是？', o: ['混合物由兩種以上純物質任意混合，各成分保有原來的性質', '混合物一定是液體', '混合物無法分離', '混合物只含一種原子'], a: 0, e: '混合物的成分比例不固定，例如食鹽水濃淡可以不同，密度、沸點也跟著變。', w: ['', '空氣是混合物，是氣體。', '混合物可以用物理方法分離。', '只含一種原子的是元素。'] },
+    { t: '純物質', tf: true, q: '純物質有固定的成分和性質，例如熔點、沸點固定。', e: '例如純水在一大氣壓下沸點固定是 100℃。' },
+    { t: '混合物', tf: false, q: '空氣只含有氧氣一種成分，所以是純物質。', e: '空氣含氮、氧、二氧化碳等多種氣體，是混合物。' },
+  ], [gPick, gOne, gOne, gBox, gBox]) });
+})();
+
+/* E3 元素符號 */
+(() => {
+  const gSym = () => { const [n, s] = pick(ELS), wrong = shuffle(ELS.filter(e => e[1] !== s && (e[1][0] === s[0] || Math.random() < .3)).map(e => e[1])).slice(0, 3);
+    while (wrong.length < 3) { const x = pick(ELS)[1]; if (x !== s && !wrong.includes(x)) wrong.push(x); }
+    return MC(`「${n}」的元素符號是？`, [s, ...wrong], 0, `${n}的元素符號是 ${s}。`, { tag: '元素符號與名稱' }); };
+  const gName = () => { const [n, s] = pick(ELS), wrong = shuffle(ELS.filter(e => e[1] !== s)).slice(0, 3).map(e => e[0]);
+    return MC(`元素符號「${s}」代表哪一種元素？`, [n, ...wrong], 0, `${s} 是${n}。`, { tag: '元素符號與名稱' }); };
+  def('E3', { sec: '6-1', can: '說出元素符號的寫法規則，並認得常見元素的符號', lc: 'Aa-IV-5', gen: mixGen('E3', [
+    { t: '符號規則', q: '現在使用的元素符號，主要是根據什麼訂出來的？', o: ['元素拉丁文、希臘文或英文名稱的字母', '元素的中文部首', '元素的顏色', '元素被發現的年份'], a: 0, e: '取元素拉丁文、希臘文或英文名稱的第一個字母（大寫），必要時再加一個小寫字母。', w: ['', '中文部首是中文名稱的命名方式，不是元素符號。', '元素符號和顏色無關。', '元素符號和發現年份無關。'] },
+    { t: '符號規則', q: '鈣（Calcium）和鉻（Chromium）的第一個字母都是 C，它們的元素符號怎麼區分？', o: ['大寫字母後面再加一個小寫字母：Ca、Cr', '都寫成 C', '一個大寫、一個小寫：C、c', '加上數字：C1、C2'], a: 0, e: '第一個字母相同時，在大寫字母後面加一個小寫字母來區別。', w: ['', '都寫 C 就分不出來了，而且 C 是碳。', '元素符號的第一個字母一定要大寫。', '元素符號不用數字區分。'] },
+    { t: '符號規則', q: '下列哪一個元素符號的寫法是正確的？', o: ['Na', 'NA', 'na', 'nA'], a: 0, e: '第一個字母大寫，第二個字母小寫。', w: ['', '第二個字母要小寫。', '第一個字母要大寫。', '第一個大寫、第二個小寫，這裡寫反了。'] },
+    { t: '符號規則', tf: false, q: '元素符號的兩個字母都要用大寫，例如鈣寫成 CA。', e: '只有第一個字母大寫，第二個字母小寫：Ca。' },
+    { t: '元素符號與名稱', q: '碳、氧的元素符號分別是？', o: ['C、O', 'Ca、O', 'C、Ox', 'Co、O'], a: 0, e: '碳是 C、氧是 O，都只用一個大寫字母。', w: ['', 'Ca 是鈣，不是碳。', '氧只寫 O。', 'Co 是鈷，不是碳。'] },
+    { t: '元素符號與名稱', q: '有些元素符號和英文名稱的開頭不同，例如鐵是 Fe、銅是 Cu，原因是？', o: ['這些符號取自拉丁文名稱', '寫錯了', '取自中文發音', '取自法文'], a: 0, e: '鐵的拉丁文是 Ferrum、銅是 Cuprum，所以符號是 Fe、Cu。', w: ['', '這是正式的元素符號，沒有寫錯。', '元素符號不是取自中文發音。', '課本說明是取自拉丁文、希臘文或英文。'] },
+  ], [gSym, gSym, gName, gName]) });
+})();
+
+/* E4 元素的中文命名：部首 */
+(() => {
+  const RAD = { 固1: '金', 固0: '石', 液: '水（氵）', 氣: '气' };
+  const rad = e => e[2] === '固' ? (e[3] ? '金' : '石') : e[2] === '液' ? '水（氵）' : '气';
+  const gR = () => { const e = pick(ELS.filter(x => x[0] !== '汞' && x[0] !== '溴' && x[0] !== '金')); const r = rad(e);
+    const opts = ['金', '石', '水（氵）', '气'];
+    return MC(`「${e[0]}」在常溫常壓下是${e[2]}態${e[2] === '固' ? (e[3] ? '的金屬' : '的非金屬') : ''}，它的中文字用的是哪一個部首？`, opts, opts.indexOf(r), `${e[2] === '固' ? (e[3] ? '固態金屬用「金」字旁' : '固態非金屬用「石」字旁') : e[2] === '液' ? '液態用「水」或「氵」' : '氣態用「气」字頭'}，所以是${r}。`, { fixed: true, tag: '部首與狀態' }); };
+  const gS = () => { const e = pick(ELS.filter(x => x[0] !== '汞' && x[0] !== '溴')); const opts = ['固態', '液態', '氣態'];
+    return MC(`只看「${e[0]}」這個字的部首，可以推測它在常溫常壓下是什麼狀態？`, opts, opts.indexOf(e[2] + '態'), `「${e[0]}」的部首是「${rad(e).slice(0, 1)}」，表示${e[2]}態。`, { fixed: true, tag: '部首與狀態' }); };
+  def('E4', { sec: '6-1', can: '說出元素中文名稱的部首規則（金、石、水、气）', lc: 'Aa-IV-5', gen: mixGen('E4', [
+    { t: '部首規則', q: '元素的中文名稱，部首和什麼有關？', o: ['常溫常壓時的狀態（與是否為金屬）', '元素的顏色', '元素被發現的國家', '元素的原子序'], a: 0, e: '固態用「金」或「石」、液態用「水」或「氵」、氣態用「气」。', w: ['', '部首不是依顏色決定。', '部首和發現的國家無關。', '部首和原子序無關。'] },
+    { t: '部首規則', q: '下列關於元素中文命名規則的敘述，何者「錯誤」？', o: ['凡是金屬元素都有「金」字旁', '凡是氣態元素都有「气」字頭', '液態元素用「水」或「氵」', '固態非金屬元素用「石」字旁'], a: 0, e: '汞是金屬，但常溫下是液體，所以用「水」部，不是「金」字旁。', w: ['', '氣態元素都用「气」字頭，這句正確。', '液態元素（汞、溴）用水部，這句正確。', '固態非金屬（碳、硫、磷）用石字旁，這句正確。'] },
+    { t: '部首規則', q: '汞是金屬，為什麼中文名稱不是「金」字旁？', o: ['汞在常溫下是液態，所以用「水」部', '汞不是金屬', '汞是氣體', '寫錯了'], a: 0, e: '中文命名依常溫常壓時的狀態，汞是液態金屬，所以用水部。', w: ['', '汞是金屬，只是常溫下是液體。', '汞在常溫下是液體，不是氣體。', '這是正確的命名，汞是唯一液態的金屬。'] },
+    { t: '部首規則', tf: true, q: '「氦」「氖」「氧」都有「气」字頭，表示它們在常溫常壓下是氣體。', e: '气字頭代表氣態元素。' },
+    { t: '部首規則', tf: false, q: '「溴」是液態的金屬元素。', e: '溴是液態的非金屬元素；液態的金屬是汞。' },
+  ], [gR, gR, gS]) });
+})();
+
+/* G1 金屬與非金屬的通性（實驗 6-1） */
+def('G1', { sec: '6-2', can: '說出金屬與非金屬元素的通性，並用實驗結果分類', lc: 'Aa-IV-3、Aa-IV-4', gen: bank('G1', [
+  { t: '金屬通性', q: '下列哪一組全部是金屬元素的通性？', o: ['有金屬光澤、有延展性、是電與熱的良導體', '無光澤、易碎、不導電', '常溫下都是氣體', '顏色都不固定、多半易碎'], a: 0, e: '金屬多為固態、有金屬光澤、有延展性、導電導熱好。', w: ['', '這些是非金屬的通性。', '常溫下多數金屬是固態。', '這是非金屬的特性。'] },
+  { t: '非金屬通性', q: '下列哪一個是非金屬元素的通性？', o: ['固體敲擊後容易碎裂', '富有延展性，可打成薄片', '都有金屬光澤', '都是電的良導體'], a: 0, e: '非金屬的固體大多易碎、沒有金屬光澤、大多不導電。', w: ['', '延展性是金屬的特性。', '金屬光澤是金屬的特性。', '非金屬大多是電的不良導體。'] },
+  { t: '石墨例外', q: '石墨的成分是碳，卻可以導電。關於石墨，下列何者正確？', o: ['石墨是可以導電的非金屬', '石墨是金屬', '石墨有延展性', '石墨敲了不會碎'], a: 0, e: '石墨是非金屬中的例外：能導電，但沒有金屬光澤、易碎。', w: ['', '石墨是碳，屬於非金屬。', '石墨易碎，沒有延展性。', '石墨易碎，敲擊後容易碎裂。'] },
+  { t: '實驗分類', q: '實驗中測試鋁棒、鐵棒、銅棒、石墨棒、硫塊。依光澤、導電、敲擊後是否易碎，可以分為？', o: ['金屬：鋁、鐵、銅；非金屬：石墨、硫', '金屬：鋁、鐵、銅、石墨；非金屬：硫', '金屬：鋁；非金屬：鐵、銅、石墨、硫', '五種都是金屬'], a: 0, e: '石墨雖然能導電，但沒有金屬光澤、易碎，所以仍是非金屬。', w: ['', '石墨能導電，但其他性質是非金屬，不能只看導電。', '鐵、銅都有金屬光澤、能導電、不易碎，是金屬。', '石墨和硫都易碎、沒有金屬光澤。'] },
+  { t: '實驗分類', q: '承上實驗，石墨和硫有什麼共同的性質？', o: ['沒有金屬光澤，敲擊時容易碎裂', '都能導電', '都是銀白色', '都有延展性'], a: 0, e: '石墨和硫都沒有金屬光澤、都易碎；但只有石墨能導電。', w: ['', '硫不導電。', '石墨是黑色、硫是黃色。', '兩者都易碎，沒有延展性。'] },
+  { t: '金屬通性', q: '大部分金屬是什麼顏色？下列哪一個是例外？', o: ['銀白或銀灰色；金是黃色、銅是紅棕色', '黑色；鐵是銀白色', '黃色；銀是白色', '沒有固定顏色'], a: 0, e: '金屬多為銀白或銀灰色，少數例外如金（黃色）、銅（紅棕色）。', w: ['', '金屬大多不是黑色。', '金屬大多是銀白色，不是黃色。', '沒有固定顏色是非金屬的特性。'] },
+  { t: '非金屬通性', q: '關於非金屬元素在常溫常壓時的狀態，下列何者正確？', o: ['多為固態或氣態，也有液態（如溴）', '一定是氣態', '一定是固態', '一定是液態'], a: 0, e: '非金屬的狀態不固定：碳、硫是固態，氧、氯是氣態，溴是液態。', w: ['', '碳、硫是固態，不全是氣態。', '氧、氯是氣態，不全是固態。', '只有少數（如溴）是液態。'] },
+  { t: '金屬通性', tf: true, q: '金屬富有延展性，可以拉成細線或打成薄片。', e: '例如銅可以拉成電線、金可以打成金箔。' },
+  { t: '石墨例外', tf: false, q: '只要能導電的元素，一定是金屬。', e: '石墨能導電，卻是非金屬。' },
+  { t: '實驗操作', q: '實驗中用砂紙磨擦待測物表面，目的是觀察什麼？', o: ['表面的光澤和顏色', '能不能導電', '敲了會不會碎', '會不會溶於水'], a: 0, e: '砂紙磨掉表面的髒汙或氧化層，才看得到真正的光澤和顏色。', w: ['', '導電是接電池和燈泡測試。', '易碎與否是用鐵鎚敲擊測試。', '這個實驗沒有測試溶解。'] },
+]) });
+
+/* G2 常見的金屬 */
+(() => {
+  const F = [['銀', '金屬中導電性最好，常用於精密電子元件和餐具'], ['銅', '導電性僅次於銀、延展性好，常用來做電線'], ['金', '性質非常安定，不容易和其他物質反應，常做成飾品'], ['鐵', '容易生鏽，常和其他金屬製成合金，例如不鏽鋼'], ['鋁', '地殼中含量最多的金屬，密度小，表面會形成緻密的氧化鋁保護內層'], ['汞', '常溫下唯一的液態金屬，俗稱水銀，有毒性'], ['鈦', '密度小、硬度高、抗腐蝕，常用於人工關節和球桿']];
+  const gen = () => { const [n, d] = pick(F), wrong = shuffle(F.filter(f => f[0] !== n)).slice(0, 3).map(f => f[0]);
+    return MC(`哪一種金屬的特色是：「${d}」？`, [n, ...wrong], 0, `這是${n}的特色。`, { tag: '常見金屬的特性' }); };
+  def('G2', { sec: '6-2', can: '說出銀、銅、金、鐵、鋁、汞、鈦等常見金屬的特性與用途', lc: 'Mc-IV-4', gen: mixGen('G2', [
+    { t: '常見金屬的特性', q: '家裡的電線大多用銅來做，而不是導電性更好的銀，最可能的原因是？', o: ['銅的導電性也很好，而且價格比銀便宜', '銅的導電性比銀更好', '銀不能導電', '銅是液體比較好加工'], a: 0, e: '銅導電性僅次於銀、延展性好、價格較低，適合大量做電線。', w: ['', '銀的導電性最好，銅排第二。', '銀是導電最好的金屬。', '銅在常溫下是固體。'] },
+    { t: '合金', q: '「不鏽鋼」是什麼？', o: ['以鐵為主、加入其他金屬製成的合金', '純鐵', '純鋁', '一種非金屬'], a: 0, e: '鐵容易生鏽，常和別的金屬混合做成合金，不鏽鋼可以做餐具。', w: ['', '純鐵容易生鏽，不鏽鋼是合金。', '不鏽鋼以鐵為主，不是鋁。', '不鏽鋼由金屬組成。'] },
+    { t: '合金', q: '廟裡常見的青銅香爐，青銅主要是哪兩種金屬的合金？', o: ['銅和錫', '銅和鋅', '鐵和鋁', '金和銀'], a: 0, e: '青銅主要是銅和錫；黃銅主要是銅和鋅（可做樂器、水龍頭）。', w: ['', '銅和鋅是黃銅。', '青銅不是鐵和鋁。', '青銅不是金和銀。'] },
+    { t: '常見金屬的特性', q: '鋁罐、鋁門窗不容易被腐蝕，主要原因是？', o: ['鋁和氧反應，表面生成一層緻密的氧化鋁保護內層', '鋁不會和氧反應', '鋁是貴金屬', '鋁的表面塗了金'], a: 0, e: '鋁容易和氧反應，但生成的氧化鋁很緻密，反而保護了裡面的鋁。', w: ['', '鋁其實很容易和氧反應。', '鋁不是貴金屬，價格也不高。', '鋁罐表面沒有塗金。'] },
+    { t: '常見金屬的特性', tf: true, q: '汞是常溫下唯一呈液態的金屬，有毒，含汞的物品（如日光燈管）要回收。', e: '汞俗稱水銀，有毒性，不能隨意丟棄。' },
+    { t: '常見金屬的特性', tf: false, q: '地殼中含量最多的金屬元素是鐵。', e: '地殼中含量最多的金屬是鋁，鐵排第二。' },
+  ], [gen, gen, gen]) });
+})();
+
+/* G3 常見的非金屬：碳、矽、硫 */
+def('G3', { sec: '6-2', can: '說出碳、矽、硫等常見非金屬有什麼特性、用在哪裡（含碳的不同形態）', lc: 'Cb-IV-2', gen: bank('G3', [
+  { t: '碳的形態', q: '下列哪一組物質都是由碳元素組成的？', o: ['石墨、鑽石、煤炭', '石墨、矽晶圓、硫磺', '鑽石、水銀、石英', '煤炭、鋁、鐵'], a: 0, e: '石墨、鑽石、煤炭、石墨烯都是由碳組成，但原子排列不同，性質也不同。', w: ['', '矽晶圓是矽、硫磺是硫。', '水銀是汞，石英主要成分是二氧化矽。', '鋁和鐵是金屬元素。'] },
+  { t: '碳的形態', q: '石墨和鑽石都是碳，性質卻差很多（石墨軟又能導電、鑽石非常硬）。原因是？', o: ['碳原子的排列方式不同', '石墨含有金屬', '鑽石不是碳', '兩者的碳原子種類不同'], a: 0, e: '同一種元素，原子排列方式不同，就會有不同的特性。', w: ['', '石墨只含碳，沒有金屬。', '鑽石確實是碳組成的。', '兩者都是同一種碳原子，差別在排列。'] },
+  { t: '碳的形態', q: '下列哪一種碳的形態，常用來做鉛筆芯和電極？', o: ['石墨', '鑽石', '煤炭', '活性碳'], a: 0, e: '石墨易碎、能導電，常做鉛筆芯和電極材料。', w: ['', '鑽石非常堅硬，用來切割和做飾品。', '煤炭主要當燃料。', '活性碳用來脫色、脫臭。'] },
+  { t: '碳的形態', q: '鑽石常被用來切割物質，是利用鑽石的什麼特性？', o: ['硬度很高', '能導電', '容易燃燒', '顏色是黑色'], a: 0, e: '鑽石硬度很高，可以切割其他物質，也能做成飾品。', w: ['', '鑽石不導電。', '切割用的是硬度，不是能燃燒。', '鑽石是無色透明的。'] },
+  { t: '矽', q: '矽在半導體工業中非常重要，可以做成什麼？', o: ['矽晶圓，用來製造積體電路（IC）', '電線', '鉛筆芯', '溫度計'], a: 0, e: '矽的導電性介於金屬和非金屬之間，提煉後做成矽晶圓，用來製造 IC。', w: ['', '電線多用銅。', '鉛筆芯用的是石墨。', '溫度計和矽晶圓無關。'] },
+  { t: '矽', q: '關於矽，下列敘述何者正確？', o: ['地殼中含量第二多（只輸給氧），在自然界中以化合物形式存在', '常溫下是液體', '是金屬', '導電性比銅好'], a: 0, e: '矽在地殼中含量僅次於氧，通常以化合物存在；它的導電程度在金屬與非金屬中間。', w: ['', '矽在常溫下是固體。', '矽屬於非金屬元素。', '矽的導電性比銅差很多。'] },
+  { t: '硫', q: '常見於火山噴氣口和溫泉區、易碎的黃色固體，又稱「硫磺」的元素是？', o: ['硫', '碳', '矽', '磷'], a: 0, e: '硫又稱硫磺，可以製作硫酸和煙火用的黑火藥。', w: ['', '碳常見的是石墨、鑽石、煤炭。', '矽是灰色固體，用在半導體。', '磷不是硫磺。'] },
+  { t: '硫', q: '銀飾泡溫泉後變黑，主要是因為？', o: ['銀和溫泉中的硫反應，變成黑色的硫化銀', '銀被溫泉的熱熔化', '銀和氧反應變成金', '溫泉水把銀溶解'], a: 0, e: '銀和硫反應生成黑色的硫化銀；不含硫的溫泉就不會讓銀變黑。（生活延伸）', w: ['', '溫泉的溫度遠低於銀的熔點。', '銀不會變成金。', '銀沒有被溶解，是表面變成硫化銀。'] },
+  { t: '碳的形態', tf: true, q: '碳是形成化合物種類最多的元素。', e: '課本把碳標為「化合物的種類 NO.1」。' },
+  { t: '碳的形態', tf: false, q: '石墨烯是由矽原子組成的薄膜。', e: '石墨烯是單原子厚度的碳薄膜。' },
+]) });
+
+/* ---- c_q_6b.js ---- */
+/* ===== 6-3 原子結構、6-4 週期表：A1–A5、Q1–Q2（題目皆為自擬） ===== */
+const ATOMS = [  // [中文, 符號, 原子序, 質量數]
+  ['氫', 'H', 1, 1], ['氦', 'He', 2, 4], ['鋰', 'Li', 3, 7], ['碳', 'C', 6, 12], ['氮', 'N', 7, 14], ['氧', 'O', 8, 16], ['氟', 'F', 9, 19], ['氖', 'Ne', 10, 20],
+  ['鈉', 'Na', 11, 23], ['鎂', 'Mg', 12, 24], ['鋁', 'Al', 13, 27], ['矽', 'Si', 14, 28], ['磷', 'P', 15, 31], ['硫', 'S', 16, 32], ['氯', 'Cl', 17, 35], ['鉀', 'K', 19, 39], ['鈣', 'Ca', 20, 40], ['鐵', 'Fe', 26, 56],
+];
+const nuclide = (sym, Z, A) => `<span class="nuc"><span class="nA">${A}</span><span class="nZ">${Z}</span></span>${sym}`;
+
+/* A1 原子說 */
+def('A1', { sec: '6-3', can: '說出德謨克利特與道耳頓對原子的看法，以及道耳頓原子說的重點', lc: 'Aa-IV-1、Mb-IV-2', gen: bank('A1', [
+  { t: '德謨克利特', q: '西元前約 400 年，德謨克利特認為物質不斷分割下去，最後會是什麼？', o: ['一種無法再切分的極小粒子：原子', '可以無限分割下去', '四種元素：土、水、火、空氣', '電子'], a: 0, e: '他把這種無法再切分的極小粒子稱為原子，但只是推論，沒有經過科學證明。', w: ['', '德謨克利特認為最後會分到不能再分割的粒子。', '課本不談四元素說，也不是德謨克利特的主張。', '電子是很久以後（1897 年）才由湯姆森發現的。'] },
+  { t: '道耳頓原子說', q: '下列哪一項是道耳頓原子說的內容？', o: ['相同元素的原子有相同的質量與性質', '原子內有帶負電的電子', '原子中心有原子核', '原子核內有不帶電的中子'], a: 0, e: '道耳頓（1803 年）認為：物質是由無法分割的原子構成；相同元素的原子質量、性質相同，不同元素則不同。', w: ['', '電子是湯姆森發現的，道耳頓時還不知道。', '原子核是拉塞福發現的。', '中子是查兌克發現的。'] },
+  { t: '道耳頓原子說', q: '依道耳頓原子說，化合物是怎麼組成的？', o: ['由不同元素的原子依簡單整數比組成', '由同一種原子任意堆疊而成', '由兩種以上純物質任意混合而成', '由電子和原子核組成'], a: 0, e: '例如水中氧與氫的原子數比是 1：2，二氧化碳中氧與碳是 2：1。', w: ['', '同一種原子組成的是元素。', '任意混合而成的是混合物。', '電子和原子核是後來才知道的原子內部結構。'] },
+  { t: '道耳頓原子說', q: '依道耳頓原子說，化學反應的時候原子會怎樣？', o: ['原子重新排列，種類和數目都不變', '原子會消失', '會創造出新的原子', '原子會變成另一種原子'], a: 0, e: '化學反應只是原子重新排列成新物質，原子不會消失、不會被創造、也不會改變。', w: ['', '反應中原子不會消失。', '反應中不會創造新原子。', '反應中原子的種類不會改變。'] },
+  { t: '原子說的限制', q: '後來的研究發現，道耳頓原子說哪一點並不正確？', o: ['原子不可分割', '物質由原子組成', '化合物由不同原子組成', '不同元素的原子性質不同'], a: 0, e: '湯姆森發現電子，證明原子裡還有更小的粒子，推翻了「原子不可分割」。', w: ['', '物質由原子組成，至今仍被接受。', '化合物是不同元素的原子組成，仍然正確。', '不同元素的原子性質不同，仍然正確。'] },
+  { t: '德謨克利特', tf: true, q: '德謨克利特提出原子的想法，但當時只是推論，沒有經過科學證明。', e: '道耳頓在 1803 年才根據實驗結果提出原子說。' },
+  { t: '道耳頓原子說', tf: false, q: '道耳頓的原子說完全正確，至今都不需要修改。', e: '原子其實可以再分（有電子、質子、中子），所以原子說後來被修正。' },
+  { t: '道耳頓原子說', q: '二氧化碳中，氧原子和碳原子的數目比是？', o: ['2：1', '1：2', '1：1', '3：1'], a: 0, e: '二氧化碳 CO₂：1 個碳配 2 個氧，所以 O：C ＝ 2：1。', w: ['', '1：2 是 O：C 顛倒過來，是 C：O。', '二氧化碳有 2 個氧，不是 1 個。', '二氧化碳只有 2 個氧。'] },
+]) });
+
+/* A2 原子結構的發展 */
+(() => {
+  const SC = [['道耳頓', '1803', '提出原子說，主張原子不能再分'], ['湯姆森', '1897', '發現帶負電的電子，推翻原子不可分割'], ['拉塞福', '1911', '用帶正電的粒子撞擊金箔，發現原子核'], ['查兌克', '1932', '發現原子核中不帶電的中子']];
+  const gWho = () => { const [n, y, d] = pick(SC), wrong = SC.filter(s => s[0] !== n).map(s => s[0]);
+    return MC(`哪一位科學家「${d}」？`, [n, ...wrong], 0, `${n}：${d}（${y} 年）。`, { tag: '科學家與發現' }); };
+  const gOrder = () => MC('原子結構的發現，依年代先後排列，何者正確？', ['道耳頓原子說 → 湯姆森發現電子 → 拉塞福發現原子核 → 查兌克發現中子', '湯姆森發現電子 → 道耳頓原子說 → 查兌克發現中子 → 拉塞福發現原子核', '拉塞福發現原子核 → 湯姆森發現電子 → 道耳頓原子說 → 查兌克發現中子', '道耳頓原子說 → 拉塞福發現原子核 → 湯姆森發現電子 → 查兌克發現中子'], 0, '1803 道耳頓 → 1897 湯姆森 → 1911 拉塞福 → 1932 查兌克。', { tag: '科學家與發現' });
+  def('A2', { sec: '6-3', can: '依序說出湯姆森、拉塞福、查兌克的發現與原子模型的改變', lc: 'Aa-IV-1、Mb-IV-2', gen: mixGen('A2', [
+    { t: '湯姆森', q: '湯姆森發現原子中有帶負電、質量非常小的粒子，這種粒子叫做？', o: ['電子', '質子', '中子', '原子核'], a: 0, e: '電子的發現推翻了「原子不可分割」。他想像電子像葡萄乾布丁裡的葡萄乾一樣散布在原子中。', w: ['', '質子帶正電，在原子核中。', '中子不帶電，是查兌克發現的。', '原子核是拉塞福發現的。'] },
+    { t: '拉塞福', q: '拉塞福用帶正電的粒子射向很薄的金箔，大部分粒子直接穿過，少數卻被彈回。這說明了什麼？', o: ['原子裡大多是空的，質量集中在中心的原子核', '原子是實心的球', '電子平均散布在原子中', '原子不帶電'], a: 0, r: ['大多數穿過＝大部分是空的；少數彈回＝中心有質量大的小東西', '大多數穿過＝原子是實心的；少數彈回＝電子擋住'], ra: 0, e: '大部分粒子穿過，表示原子裡大多是空的；少數彈回，表示中心有一個體積小、質量大、帶正電的原子核。', w: ['', '若原子是實心的，大部分粒子會被擋住，不會直接穿過。', '這是湯姆森的模型；拉塞福的實驗推翻了它。', '原子核帶正電，電子帶負電，整體才是電中性。'], rw: ['', '能直接穿過代表裡面大多是空的，不是實心。'] },
+    { t: '查兌克', q: '查兌克在原子核中發現了一種質量和質子相近、不帶電的粒子，叫做？', o: ['中子', '電子', '原子核', '分子'], a: 0, e: '1932 年查兌克發現中子。原子核由質子和中子組成。', w: ['', '電子帶負電，在原子核外。', '原子核是由質子和中子組成的整體。', '分子是由原子組成的。'] },
+    { t: '原子模型', q: '依拉塞福的模型，電子在哪裡？', o: ['在原子核外，繞著原子核運轉', '在原子核裡面', '和質子黏在一起', '平均散布在帶正電的球裡'], a: 0, e: '帶負電的電子被帶正電的原子核吸引，在原子核外繞行，電子活動的範圍就是原子的大小。', w: ['', '原子核裡是質子和中子。', '電子不在原子核裡。', '這是湯姆森（葡萄乾布丁）的想法。'] },
+    { t: '原子模型', tf: true, q: '原子模型一再被修改，說明科學知識會隨著新的實驗證據而修正。', e: '從道耳頓到查兌克，每一次新發現都讓模型更接近實際。' },
+    { t: '原子模型', tf: false, q: '湯姆森發現了原子核。', e: '湯姆森發現電子；原子核是拉塞福發現的。' },
+  ], [gWho, gWho, gOrder]) });
+})();
+
+/* A3 原子內的粒子 */
+def('A3', { sec: '6-3', can: '說出電子、質子、中子的帶電與位置，以及原子核的大小與質量', lc: 'Aa-IV-1', gen: bank('A3', [
+  { t: '三種粒子', q: '下列關於原子內粒子帶電情形的配對，何者正確？', o: ['電子帶負電、中子不帶電、質子帶正電', '電子帶正電、中子不帶電、質子帶負電', '電子不帶電、中子帶負電、質子帶正電', '三種都帶正電'], a: 0, e: '電子（－）、質子（＋）、中子（不帶電）。', w: ['', '電子和質子的電性寫反了。', '電子其實帶負電；不帶電的是中子。', '只有質子帶正電。'] },
+  { t: '三種粒子', q: '原子核是由哪些粒子組成的？', o: ['質子和中子', '電子和質子', '只有電子', '電子和中子'], a: 0, e: '原子核裡面有帶正電的質子，以及不帶電的中子；電子在原子核外。', w: ['', '電子在原子核外，不在原子核裡。', '電子不在原子核裡。', '電子不在原子核裡，而且少了質子。'] },
+  { t: '電中性', q: '原子為什麼不帶電（電中性）？', o: ['質子數等於電子數，正負電量互相抵消', '原子裡沒有帶電粒子', '中子把電抵消掉', '電子數比質子數多'], a: 0, e: '一個質子和一個電子帶的電量相等、電性相反，數目又相等，所以原子整體不帶電。', w: ['', '原子裡有帶正電的質子和帶負電的電子。', '中子不帶電，不能抵消電。', '原子中電子數等於質子數。'] },
+  { t: '質量', q: '原子的質量幾乎都集中在哪裡？', o: ['原子核', '電子', '原子核和電子之間的空間', '平均分布在整個原子'], a: 0, e: '質子和中子都比電子重很多，所以原子的質量幾乎集中在原子核。', w: ['', '電子的質量非常小，約只有質子的 1/1836。', '原子核外大部分是空的。', '質量集中在中心的原子核。'] },
+  { t: '質量', q: '一個質子的質量大約是一個電子的幾倍？', o: ['1836 倍', '1 倍', '2 倍', '100 倍'], a: 0, e: '質子質量約為電子的 1836 倍，所以電子的質量常可以忽略不計；質子和中子質量相近。', w: ['', '質子和中子質量相近，但電子非常輕。', '質子遠比電子重。', '質子約為電子的 1836 倍。'] },
+  { t: '大小', q: '如果把原子想成一座棒球場，原子核大約相當於？', o: ['球場中央的一顆小鋼珠', '整座球場', '半座球場', '一面看台'], a: 0, e: '原子核非常小，原子大部分都是空的。', w: ['', '原子核比原子小非常多。', '原子核比原子小非常多。', '原子核比原子小非常多。'] },
+  { t: '三種粒子', tf: true, q: '一個質子和一個中子的質量大約相等。', e: '質子和中子質量相近，都遠大於電子。' },
+  { t: '三種粒子', tf: false, q: '電子位在原子核內，和質子緊緊黏在一起。', e: '電子在原子核外，繞著原子核運轉。' },
+  { t: '大小', q: '電子運轉的範圍和原子的大小有什麼關係？', o: ['電子運轉的範圍就視為原子的大小', '原子的大小就是原子核的大小', '電子在原子外面，和原子大小無關', '原子大小由中子決定'], a: 0, e: '電子在原子核外運轉的範圍，被視為原子的大小。', w: ['', '原子核比原子小很多。', '電子是原子的一部分。', '中子在原子核內，不決定原子大小。'] },
+]) });
+
+/* A4 原子序與質量數 */
+(() => {
+  const gCalc = () => { const [n, s, Z, A] = pick(ATOMS), N = A - Z, k = pick(['p', 'n', 'e', 'A', 'Z']);
+    const giv = { p: `質量數 ${A}、中子數 ${N}`, n: `原子序 ${Z}、質量數 ${A}`, e: `質量數 ${A}、中子數 ${N}`, A: `質子數 ${Z}、中子數 ${N}`, Z: `電子數 ${Z}` }[k];
+    const ask = { p: '質子數', n: '中子數', e: '電子數', A: '質量數', Z: '原子序' }[k], ans = { p: Z, n: N, e: Z, A, Z }[k];
+    const why = { p: `質子數＝質量數－中子數＝${A}－${N}＝${Z}`, n: `中子數＝質量數－原子序（質子數）＝${A}－${Z}＝${N}`, e: `先算質子數＝${A}－${N}＝${Z}；原子電中性，電子數＝質子數＝${Z}`, A: `質量數＝質子數＋中子數＝${Z}＋${N}＝${A}`, Z: `原子電中性，質子數＝電子數＝${Z}，原子序＝質子數＝${Z}` }[k];
+    return NUM(`${n}原子（${s}）的${giv}。它的${ask}是多少？`, ans, '', why + '。', { tag: '原子序與質量數計算' }); };
+  const gSym = () => { const [n, s, Z, A] = pick(ATOMS.filter(a => a[2] > 1)), k = pick(['n', 'p', 'e']);
+    const ans = { n: A - Z, p: Z, e: Z }[k], ask = { n: '中子數', p: '質子數', e: '電子數' }[k];
+    return NUM(`某原子標示為 ${nuclide(s, Z, A)}（左上是質量數，左下是原子序）。這個原子的${ask}是多少？`, ans, '', { n: `中子數＝質量數－原子序＝${A}－${Z}＝${A - Z}。`, p: `質子數＝原子序＝${Z}。`, e: `電子數＝質子數＝原子序＝${Z}。` }[k], { tag: '原子符號判讀' }); };
+  def('A4', { sec: '6-3', can: '說出原子序、質量數的意義，並算出原子的質子、中子與電子數目', lc: 'Aa-IV-1', gen: mixGen('A4', [
+    { t: '原子序', q: '「原子序」等於原子中的什麼？', o: ['質子數', '中子數', '質子數加中子數', '質量數減掉質子數'], a: 0, e: '原子序＝質子數；原子電中性，所以也等於電子數。', w: ['', '中子數＝質量數－原子序。', '質子數＋中子數是質量數。', '質量數－質子數是中子數。'] },
+    { t: '質量數', q: '「質量數」等於什麼？', o: ['質子數＋中子數', '質子數＋電子數', '只有質子數', '中子數＋電子數'], a: 0, e: '電子很輕可以忽略，原子的質量差不多就是核內質子和中子的總和，這個總數叫質量數。', w: ['', '電子太輕，不算在質量數裡。', '只有質子數是原子序。', '電子不算在質量數裡，而且少了質子。'] },
+    { t: '判斷元素種類', q: '判斷一個原子是哪一種元素，要看它的什麼？', o: ['質子數', '中子數', '質量數', '原子的大小'], a: 0, e: '同一種元素的原子質子數都相同；質子數不同就是不同的元素。', w: ['', '同一種元素可以有不同的中子數（同位素）。', '質量數會因中子數不同而不同。', '原子大小不能用來判斷元素種類。'] },
+    { t: '原子序與質量數計算', q: '鈾原子的質量數 238、中子數 146，它的原子序是？', o: ['92', '146', '238', '384'], a: 0, e: '原子序＝質量數－中子數＝238－146＝92。', w: ['', '146 是中子數。', '238 是質量數。', '384 是把兩數相加，方向錯了。'] },
+    { t: '原子序與質量數計算', q: '只知道某原子的「原子序 14、質子數 14」，能不能算出它的中子數？', o: ['不能，還需要知道質量數', '能，中子數是 14', '能，中子數是 28', '能，中子數是 0'], a: 0, e: '中子數＝質量數－質子數；不知道質量數就算不出中子數。', w: ['', '中子數不一定等於質子數，要看質量數。', '28 是猜的質量數，題目沒給。', '只有氫原子（¹H）的中子數是 0。'] },
+    { t: '原子序', tf: true, q: '原子中，原子序＝質子數＝電子數。', e: '原子序就是質子數；原子電中性，電子數也等於質子數。' },
+    { t: '質量數', tf: false, q: '質量數就是質子數加上電子數。', e: '質量數＝質子數＋中子數；電子太輕不計。' },
+  ], [gCalc, gCalc, gSym, gSym]) });
+})();
+
+/* A5 同位素（課本延伸補充） */
+def('A5', { sec: '6-3', can: '說出同位素的意義：質子數相同、中子數不同（課本延伸補充）', lc: 'Aa-IV-1', gen: bank('A5', [
+  { t: '同位素定義', q: '「同位素」是指？', o: ['原子序相同、質量數不同的原子', '質量數相同、原子序不同的原子', '質子數不同、中子數相同的原子', '電子數不同的同一種原子'], a: 0, e: '同位素的質子數（原子序）相同，中子數不同，所以質量數不同。', w: ['', '原子序不同就是不同的元素了。', '質子數不同就是不同的元素了。', '原子中電子數＝質子數，同位素的電子數相同。'] },
+  { t: '氫的同位素', q: '氫、氘、氚三種原子互為同位素。它們的中子數分別是？', o: ['0、1、2', '1、1、1', '1、2、3', '0、0、0'], a: 0, e: '三者都只有 1 個質子，中子數分別是 0、1、2，質量數分別是 1、2、3。', w: ['', '質子數才都是 1，中子數不同。', '1、2、3 是質量數，不是中子數。', '如果中子數都是 0，就不是同位素了。'] },
+  { t: '同位素性質', q: '同位素之間，下列哪一項不同？', o: ['中子數', '質子數', '電子數', '化學性質'], a: 0, e: '同位素質子數、電子數、化學性質都相同，只有中子數（以及質量數）不同。', w: ['', '同位素的質子數相同。', '同位素的電子數相同。', '同位素的化學性質相同。'] },
+  { t: '同位素定義', q: '下列哪一組原子互為同位素？', o: [`${nuclide('C', 6, 12)} 和 ${nuclide('C', 6, 14)}`, `${nuclide('C', 6, 14)} 和 ${nuclide('N', 7, 14)}`, `${nuclide('O', 8, 16)} 和 ${nuclide('S', 16, 32)}`, `${nuclide('H', 1, 1)} 和 ${nuclide('He', 2, 4)}`], a: 0, e: '同位素要原子序相同（同一種元素）、質量數不同。¹²C 和 ¹⁴C 都是碳。', w: ['', '原子序 6 和 7 不同，是不同元素。', '原子序 8 和 16 不同，是不同元素。', '原子序 1 和 2 不同，是不同元素。'] },
+  { t: '同位素性質', tf: true, q: '同位素具有相同的化學性質。', e: '化學性質和質子數、電子數有關，同位素這兩者都相同。' },
+  { t: '同位素定義', tf: false, q: '同位素是不同的元素。', e: '同位素是同一種元素（質子數相同），只是中子數不同。' },
+]) });
+
+/* Q1 週期表的排列 */
+(() => {
+  const POS = { H: [1, 1], He: [1, 18], Li: [2, 1], Be: [2, 2], B: [2, 13], C: [2, 14], N: [2, 15], O: [2, 16], F: [2, 17], Ne: [2, 18], Na: [3, 1], Mg: [3, 2], Al: [3, 13], Si: [3, 14], P: [3, 15], S: [3, 16], Cl: [3, 17], Ar: [3, 18], K: [4, 1], Ca: [4, 2] };
+  const NM = { H: '氫', He: '氦', Li: '鋰', Be: '鈹', B: '硼', C: '碳', N: '氮', O: '氧', F: '氟', Ne: '氖', Na: '鈉', Mg: '鎂', Al: '鋁', Si: '矽', P: '磷', S: '硫', Cl: '氯', Ar: '氬', K: '鉀', Ca: '鈣' };
+  const gPos = () => { const s = pick(Object.keys(POS)), [p, g] = POS[s], k = pick(['period', 'group']);
+    return NUM(`${NM[s]}（${s}）位在週期表的第${k === 'period' ? '幾週期（第幾橫列）' : '幾族（第幾縱行，1～18 族）'}？請看圖中的週期表（只畫出前 20 個元素）。`, k === 'period' ? p : g, '', `${NM[s]}在第 ${p} 週期（第 ${p} 橫列）、第 ${g} 族（第 ${g} 縱行）。`, { tag: '查週期表', svg: miniPtSvg(s) }); };
+  def('Q1', { sec: '6-4', can: '說出週期表依原子序排列，並分辨「週期」與「族」', lc: 'Aa-IV-4', gen: mixGen('Q1', [
+    { t: '排列依據', q: '目前的週期表，元素是依照什麼排列的？', o: ['原子序由小到大', '原子量（質量）由小到大', '發現年代先後', '中文筆畫多寡'], a: 0, e: '莫斯利改用原子序決定排列順序，修正成現在的週期表。', w: ['', '依質量排列是門得列夫最早的做法，後來被修正。', '週期表不是依發現年代排的。', '週期表和中文筆畫無關。'] },
+    { t: '科學史', q: '最早把已知元素依質量排列、並把性質相近的元素放在同一直行的科學家是？', o: ['門得列夫', '莫斯利', '道耳頓', '拉塞福'], a: 0, e: '1869 年門得列夫做出最早的週期表，還為未知的元素留了空格。', w: ['', '莫斯利是後來改用原子序排列的人。', '道耳頓提出原子說。', '拉塞福發現原子核。'] },
+    { t: '週期與族', q: '週期表中，「週期」和「族」分別指什麼？', o: ['橫列叫週期，縱行叫族', '縱行叫週期，橫列叫族', '兩者都是橫列', '兩者都是縱行'], a: 0, e: '每一橫列是一個週期（共 7 個週期），每一縱行是一族（共 1～18 族）。', w: ['', '方向顛倒了。', '族是縱行。', '週期是橫列。'] },
+    { t: '週期與族', q: '週期表共有幾個週期、幾族？', o: ['7 個週期、18 族', '18 個週期、7 族', '8 個週期、8 族', '10 個週期、20 族'], a: 0, e: '週期表有 7 個週期（橫列），1～18 族（縱行）。', w: ['', '數字顛倒了。', '週期表有 18 族。', '週期表是 7 個週期、18 族。'] },
+    { t: '金屬位置', q: '週期表中，金屬元素主要位在哪裡？', o: ['左側和中間', '最右側', '只有最上面一列', '只有最下面一列'], a: 0, e: '週期表左側和中間是金屬元素，非金屬多在右側。', w: ['', '最右側多是非金屬，例如鈍氣。', '金屬分布在許多週期中。', '金屬分布在許多週期中。'] },
+    { t: '同族相似', tf: true, q: '同一族的元素通常有相似的化學性質。', e: '這是週期表最重要的規律之一。' },
+    { t: '同族相似', tf: false, q: '同一個週期（同一橫列）的元素，化學性質都很相似。', e: '同一週期由左到右性質呈規律變化；性質相似的是同一族。' },
+    { t: '學習重點', q: '學週期表，最重要的是什麼？', o: ['知道元素有規律性與週期性，同族性質相似', '把整張週期表背起來', '背出每個元素的原子量', '記住每個元素的發現者'], a: 0, e: '課綱提到不需要背週期表，重點是知道元素性質有規律性與週期性。', w: ['', '不需要背整張週期表。', '不需要背原子量。', '不需要背發現者。'] },
+  ], [gPos, gPos]) });
+})();
+
+/* Q2 同族元素的性質 */
+(() => {
+  const GR = { 1: ['鹼金屬', ['鋰', '鈉', '鉀']], 2: ['鹼土金屬', ['鈹', '鎂', '鈣', '鋇']], 17: ['鹵素', ['氟', '氯', '溴', '碘']], 18: ['鈍氣', ['氦', '氖', '氬']] };
+  const gName = () => { const g = pick([1, 2, 17, 18]), [n, list] = GR[g], el = pick(list);
+    return MC(`「${el}」屬於週期表第 ${g} 族，這一族又稱為？`, ['鹼金屬', '鹼土金屬', '鹵素', '鈍氣'], ['鹼金屬', '鹼土金屬', '鹵素', '鈍氣'].indexOf(n), `第 ${g} 族又稱${n}，例如${list.join('、')}。`, { fixed: true, tag: '族的名稱' }); };
+  const gSame = () => { const g = pick([1, 2, 17, 18]), [n, list] = GR[g], [a, b] = shuffle(list);
+    const others = shuffle(Object.keys(GR).filter(k => +k !== g).map(k => pick(GR[k][1]))).slice(0, 3);
+    return MC(`下列哪一個元素和「${a}」的化學性質最相似？`, [b, ...others], 0, `${a}和${b}都在第 ${g} 族（${n}），同一族的元素化學性質相似。`, { tag: '同族性質相似' }); };
+  def('Q2', { sec: '6-4', can: '說出鹼金屬、鹼土金屬、鹵素、鈍氣等族的性質', lc: 'Aa-IV-4', gen: mixGen('Q2', [
+    { t: '鹼金屬', q: '鈉和鉀都質地柔軟、能用小刀切開，和水劇烈反應甚至起火。它們屬於哪一族？', o: ['第 1 族（鹼金屬）', '第 2 族（鹼土金屬）', '第 17 族（鹵素）', '第 18 族（鈍氣）'], a: 0, e: '第 1 族金屬又稱鹼金屬：活潑、柔軟、熔點低，和水反應生成氫氣與鹼性物質並放出大量熱。', w: ['', '鹼土金屬（如鎂、鈣）不會這麼劇烈地和水反應。', '鹵素是非金屬。', '鈍氣是很不活潑的氣體。'] },
+    { t: '鹼金屬', q: '鈉、鉀等鹼金屬通常要怎麼保存？', o: ['浸在礦物油中', '泡在水裡', '放在空氣中曬乾', '和鹵素放在一起'], a: 0, e: '鹼金屬很活潑，會和水、空氣反應，所以浸在礦物油中隔絕。', w: ['', '鹼金屬遇水會劇烈反應甚至起火。', '放在空氣中會和空氣中的成分反應。', '鹼金屬和鹵素也會反應。'] },
+    { t: '鹼金屬', q: '實驗室有一罐元素標籤脫落：它泡在礦物油中、質軟可以用小刀切開、加水會起火燃燒。它最可能是？', o: ['鈉', '鎂', '碘', '碳'], a: 0, e: '泡油保存、質軟、遇水起火，是鹼金屬的特徵，所以是鈉。', w: ['', '鎂是鹼土金屬，不會遇水起火，也不用泡油。', '碘是非金屬，不會遇水起火。', '碳是非金屬，不會遇水起火。'] },
+    { t: '鹼土金屬', q: '把碳酸鈉水溶液分別滴入氯化鎂、氯化鈣、氯化鋇、氯化鈉、氯化鉀溶液中，哪幾杯會出現白色沉澱？', o: ['氯化鎂、氯化鈣、氯化鋇', '氯化鈉、氯化鉀', '五杯都會', '五杯都不會'], a: 0, e: '鎂、鈣、鋇性質相似（第 2 族，鹼土金屬），它們的氯化物溶液遇碳酸鈉會產生白色沉澱。', w: ['', '鈉、鉀是鹼金屬，這兩杯不沉澱。', '鈉、鉀這兩杯不會沉澱。', '鎂、鈣、鋇這三杯會沉澱。'] },
+    { t: '鈍氣', q: '第 18 族的元素（如氦、氖、氬）又叫鈍氣，它們的特色是？', o: ['化學性質很穩定，很難和其他物質反應', '非常活潑，遇水會爆炸', '都是銀白色金屬', '都是液體'], a: 0, e: '鈍氣常溫下非常穩定，也稱惰性氣體；氖氣通電會發出紅光。', w: ['', '非常活潑、遇水起火的是鹼金屬。', '鈍氣是氣體，不是金屬。', '鈍氣在常溫下是氣體。'] },
+    { t: '鹵素', q: '第 17 族（鹵素，如氟、氯、溴、碘）的特色是？', o: ['最活潑的非金屬，具有毒性', '最不活潑的氣體', '質軟的金屬', '都是無色的固體'], a: 0, e: '鹵素是非金屬中最活潑的，狀態和顏色多變（氯是黃綠色氣體、溴是暗紅色液體），且有毒。', w: ['', '最不活潑的是鈍氣。', '鹵素是非金屬。', '鹵素有氣體、液體、固體，顏色也不同。'] },
+    { t: '鈍氣', tf: true, q: '霓虹燈中的氖氣通電時會發出紅色的光。', e: '鈍氣通電會發出各種顏色的光，氖是紅色。' },
+    { t: '鹼金屬', tf: false, q: '氫在週期表第 1 族的最上面，所以氫也是鹼金屬。', e: '氫雖然在第 1 族，但它是非金屬氣體，不是鹼金屬；鹼金屬是鋰、鈉、鉀等。' },
+  ], [gName, gName, gSame, gSame]) });
+})();
+
+/* ---- c_q_6c.js ---- */
+/* ===== 6-5 分子與化學式：M1–M3（題目皆為自擬） ===== */
+const sub = s => { const m = s.match(/^(\d*)(.*)$/); return m[1] + m[2].replace(/(\d+)/g, '<sub>$1</sub>'); };   // 化學式下標（最前面的係數不下標）
+const FORM = [  // [中文, 化學式, {原子:數目}]
+  ['氦氣', 'He', { He: 1 }], ['氮氣', 'N2', { N: 2 }], ['氧氣', 'O2', { O: 2 }], ['臭氧', 'O3', { O: 3 }], ['水', 'H2O', { H: 2, O: 1 }], ['二氧化碳', 'CO2', { C: 1, O: 2 }],
+  ['氧化鎂', 'MgO', { Mg: 1, O: 1 }], ['氧化銅', 'CuO', { Cu: 1, O: 1 }], ['二氧化錳', 'MnO2', { Mn: 1, O: 2 }], ['氯化鈉', 'NaCl', { Na: 1, Cl: 1 }], ['氯化鈣', 'CaCl2', { Ca: 1, Cl: 2 }],
+  ['葡萄糖', 'C6H12O6', { C: 6, H: 12, O: 6 }], ['氫氧化鈉', 'NaOH', { Na: 1, O: 1, H: 1 }], ['硫酸', 'H2SO4', { H: 2, S: 1, O: 4 }], ['碳酸鈣', 'CaCO3', { Ca: 1, C: 1, O: 3 }], ['硝酸鉀', 'KNO3', { K: 1, N: 1, O: 3 }],
+];
+const MOLF = FORM.filter(x => ['He', 'N2', 'O2', 'O3', 'H2O', 'CO2', 'C6H12O6', 'H2SO4'].includes(x[1]));   // 以分子存在的（數「分子」才合理）
+const ELN = { H: '氫', He: '氦', N: '氮', O: '氧', C: '碳', Mg: '鎂', Cu: '銅', Mn: '錳', Na: '鈉', Cl: '氯', Ca: '鈣', S: '硫', K: '鉀' };
+
+/* M1 原子與分子 */
+(() => {
+  const gBox = () => {   // 從粒子圖判斷：元素／化合物／混合物
+    const opts = [
+      { mols: Array(6).fill(['O', 'O']), a: 0, why: '每個分子都由 2 個相同的原子組成，只有一種原子，是元素（氧氣 O₂）。' },
+      { mols: Array(6).fill(['He']), a: 0, why: '只有一種原子，而且單獨一個原子就很穩定，是元素（例如氦）。' },
+      { mols: Array(6).fill(['H', 'O', 'H']), a: 1, why: '只有一種分子，而且這種分子由氫、氧兩種原子以 2：1 組成，是化合物（水）。' },
+      { mols: Array(6).fill(['O', 'C', 'O']), a: 1, why: '只有一種分子，由碳、氧兩種原子以 1：2 組成，是化合物（二氧化碳）。' },
+      { mols: shuffle([['N', 'N'], ['N', 'N'], ['N', 'N'], ['O', 'O'], ['O', 'O'], ['O', 'C', 'O']]), a: 2, why: '裡面有好幾種不同的分子混在一起，是混合物（像空氣）。' },
+      { mols: shuffle([['H', 'O', 'H'], ['H', 'O', 'H'], ['O', 'O'], ['O', 'O'], ['He'], ['H', 'O', 'H']]), a: 2, why: '裡面有不只一種分子，是混合物。' },
+    ];
+    const c = pick(opts);
+    return MC('右圖中每個圓代表一個原子，顏色不同代表不同的原子。這個物質屬於？', ['元素', '化合物', '混合物'], c.a, c.why, { svg: boxesSvg([{ mols: c.mols }], { w: 190, h: 140 }), fixed: true, tag: '粒子圖判讀' }); };
+  const gWhich = () => { const ask = pick(['元素', '化合物', '混合物']), A = { 元素: [['O', 'O']], 化合物: [['H', 'O', 'H']], 混合物: null };
+    const boxes = shuffle([{ mols: Array(6).fill(['N', 'N']), k: '元素' }, { mols: Array(6).fill(['H', 'O', 'H']), k: '化合物' }, { mols: shuffle([['N', 'N'], ['N', 'N'], ['O', 'O'], ['O', 'O'], ['O', 'C', 'O'], ['N', 'N']]), k: '混合物' }, { mols: Array(6).fill(['He']), k: '元素' }]);
+    const target = boxes.findIndex(b => b.k === ask && (ask !== '元素' || true));
+    const labels = ['甲', '乙', '丙', '丁']; boxes.forEach((b, i) => b.label = labels[i]);
+    const ansList = boxes.map((b, i) => b.k === ask ? i : -1).filter(i => i >= 0);
+    if (ansList.length > 1) {   // 元素有兩個 → 改問「哪兩個是元素」
+      const pair = ansList.map(i => labels[i]).join('、'), other = [[0, 1], [1, 2], [2, 3], [0, 3], [0, 2], [1, 3]].map(p => p.map(i => labels[i]).join('、')).filter(x => x !== pair).slice(0, 3);
+      return MC('下列四個粒子圖中，哪兩個是「元素」？', [pair, ...other], 0, '元素只含一種原子：可以是兩個同種原子結合的分子，也可以是單獨一個原子就很穩定的物質。', { svg: boxesSvg(boxes, { w: 170, h: 150, perRow: 2 }), tag: '粒子圖判讀' }); }
+    return MC(`下列四個粒子圖中，哪一個是「${ask}」？`, labels, target, ask === '化合物' ? '只含一種分子、而且分子由不同原子組成的是化合物。' : '含有不只一種分子的是混合物。', { svg: boxesSvg(boxes, { w: 170, h: 150, perRow: 2 }), fixed: true, tag: '粒子圖判讀' }); };
+  def('M1', { sec: '6-5', can: '說出原子與分子的關係，並用粒子模型分辨元素、化合物、混合物', lc: 'Cb-IV-1', gen: mixGen('M1', [
+    { t: '分子的意義', q: '亞佛加厥認為「分子」是什麼？', o: ['能保有純物質特性的最小粒子，大多由 2 個以上原子組成', '原子核裡不帶電的粒子', '帶負電的粒子', '兩種以上純物質的混合'], a: 0, e: '分子是保有純物質特性的最小粒子；原子是構成物質的基本粒子。', w: ['', '原子核裡不帶電的是中子。', '帶負電的是電子。', '兩種以上純物質混合是混合物。'] },
+    { t: '存在形式', q: '下列哪一種物質是單獨一個原子就很穩定？', o: ['氦（He）', '氧氣（O₂）', '水（H₂O）', '二氧化碳（CO₂）'], a: 0, e: '鈍氣（如氦、氖）以單一原子穩定存在。', w: ['', '氧氣由 2 個氧原子組成一個分子。', '水分子由 3 個原子組成。', '二氧化碳分子由 3 個原子組成。'] },
+    { t: '存在形式', q: '氧氣（O₂）和臭氧（O₃）都只含氧原子。它們屬於哪一類物質？', o: ['都是元素', '都是化合物', '氧氣是元素、臭氧是化合物', '都是混合物'], a: 0, e: '只由一種原子組成的就是元素，不論一個分子裡有幾個原子。', w: ['', '化合物要由兩種以上的元素組成。', '臭氧也只有氧原子，是元素。', '它們各自只有一種分子，不是混合物。'] },
+    { t: '存在形式', q: '金屬鉀（K）是怎麼組成的？', o: ['由很多鉀原子堆疊而成', '由鉀分子 K₂ 組成', '由鉀和氧組成', '由鉀和其他金屬混合'], a: 0, e: '金屬元素由同一種原子大量堆疊而成，化學式直接寫元素符號。', w: ['', '金屬不是以 K₂ 這樣的分子存在。', '那是鉀的化合物，不是金屬鉀。', '純的金屬鉀只有鉀原子。'] },
+    { t: '原子與分子', tf: true, q: '一個水分子是由 2 個氫原子和 1 個氧原子組成的。', e: '水的化學式 H₂O 就表示這件事。' },
+    { t: '原子與分子', tf: false, q: '分子比原子還小，原子是由分子組成的。', e: '分子由原子組成，原子比分子小。' },
+    { t: '原子與分子', q: '下列關於「質子、電子、原子、分子」的敘述，何者正確？', o: ['分子由原子組成；原子由質子、中子、電子組成', '原子由分子組成', '質子在原子核外', '電子在原子核內'], a: 0, e: '由小到大：質子、中子、電子 → 組成原子 → 組成分子。', w: ['', '是分子由原子組成。', '質子在原子核內。', '電子在原子核外。'] },
+  ], [gBox, gBox, gWhich]) });
+})();
+
+/* M2 看懂化學式：原子種類、數目、分子數目 */
+(() => {
+  const gCount = () => { const [n, f, m] = pick(MOLF.filter(x => x[1] !== 'He')), k = pick([1, 1, 2, 3]), el = pick(Object.keys(m));
+    const shown = (k > 1 ? k : '') + sub(f);
+    return NUM(`「${shown}」中，共有幾個${ELN[el]}原子（${el}）？`, m[el] * k, '個', `${k > 1 ? `前面的 ${k} 表示有 ${k} 個分子；` : ''}一個${n}分子含 ${m[el]} 個${ELN[el]}原子，共 ${k > 1 ? m[el] + ' × ' + k + ' ＝ ' : ''}${m[el] * k} 個。`, { tag: '數原子' }); };
+  const gTotal = () => { const [n, f, m] = pick(MOLF.filter(x => x[1].length > 2)), k = pick([1, 2]); const tot = Object.values(m).reduce((a, b) => a + b, 0) * k;
+    return NUM(`「${(k > 1 ? k : '') + sub(f)}」中，原子的總數是多少個？`, tot, '個', `一個${n}分子有 ${Object.entries(m).map(([e, c]) => c + ' 個' + ELN[e]).join('、')}，共 ${tot / k} 個原子${k > 1 ? `；${k} 個分子共 ${tot} 個` : ''}。`, { tag: '數原子' }); };
+  const gKinds = () => { const [n, f, m] = pick(FORM.filter(x => Object.keys(x[2]).length >= 2)), c = Object.keys(m).length;
+    return NUM(`化學式 ${sub(f)} 代表${n}，它由幾種元素組成？`, c, '種', `${sub(f)} 含 ${Object.keys(m).map(e => ELN[e]).join('、')}，共 ${c} 種元素。`, { tag: '數元素種類' }); };
+  def('M2', { sec: '6-5', can: '看懂化學式中元素符號、右下角數字與前面數字的意思', lc: 'Aa-IV-5、Cb-IV-1', gen: mixGen('M2', [
+    { t: '化學式意義', q: `「2${sub('H2O')}」中，最前面的「2」表示什麼？`, o: ['有 2 個水分子', '每個水分子有 2 個氫原子', '每個水分子有 2 個氧原子', '水的質量是 2 公克'], a: 0, e: '寫在化學式前面的數字表示分子數目；右下角的小數字才是一個分子中某原子的數目。', w: ['', '每個水分子有 2 個氫原子，是看 H 右下角的 2。', '每個水分子只有 1 個氧原子。', '化學式前面的數字不是質量。'] },
+    { t: '化學式意義', q: `${sub('H2O')} 中，H 右下角的「2」表示什麼？`, o: ['一個水分子中有 2 個氫原子', '有 2 個水分子', '有 2 種元素', '氫的原子序是 2'], a: 0, e: '右下角的數字表示一個分子中該原子的數目；數目是 1 時省略不寫（所以 O 沒寫 1）。', w: ['', '分子數目寫在化學式前面。', '水確實有 2 種元素，但這不是 H 右下角 2 的意思。', '氫的原子序是 1。'] },
+    { t: '原子與分子符號', q: '關於原子和分子的寫法，下列何者正確？', o: [`${sub('H2O')} 表示一個水分子`, 'O 表示一個氧分子', `${sub('H2')} 表示一個氫原子`, `${sub('K6')} 表示一個鉀原子`], a: 0, e: 'H₂O 是水分子；O 是一個氧原子、O₂ 才是氧分子；H₂ 是氫分子；鉀原子寫 K。', w: ['', 'O 只是一個氧原子；氧分子是 O₂。', 'H₂ 是氫分子（2 個氫原子），一個氫原子寫 H。', '金屬鉀直接寫 K，沒有 K₆ 這種寫法。'] },
+    { t: '化學式意義', q: `「3${sub('O2')}」表示什麼？`, o: ['3 個氧分子，共 6 個氧原子', '3 個氧原子', '6 個氧分子', '1 個臭氧分子'], a: 0, e: '3 表示分子數目，每個 O₂ 有 2 個氧原子，3 × 2 ＝ 6 個。', w: ['', '3 是分子數，每個分子又有 2 個原子。', '是 3 個分子，共 6 個原子。', '臭氧是 O₃，和 3O₂ 不同。'] },
+    { t: '化學式意義', tf: true, q: '化學式中，原子數目是 1 時省略不寫。', e: '例如 H₂O 中的 O、CO₂ 中的 C 都只有 1 個。' },
+    { t: '化學式意義', tf: false, q: '2O 和 O₂ 的意思一樣，都表示 2 個氧原子組成的氧分子。', e: '2O 是兩個分開的氧原子；O₂ 是一個由 2 個氧原子組成的氧分子。' },
+  ], [gCount, gCount, gTotal, gKinds]) });
+})();
+
+/* M3 化學式的書寫原則與常見化學式 */
+(() => {
+  const gWrite = () => { const [n, f] = pick(FORM), wrong = shuffle(FORM.filter(x => x[1] !== f && x[1] !== 'C6H12O6' && !(f === 'C6H12O6' && x[1] === 'CO2'))).slice(0, 2).map(x => x[1]);   // 避免和課本表格相同的排列
+    const rev = f.match(/[A-Z][a-z]?\d*/g); let bad = rev && rev.length > 1 ? rev.slice().reverse().join('') : f.toLowerCase();
+    if (bad === f) bad = f + '2';
+    const opts = [f, bad, ...wrong].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+    return MC(`「${n}」的化學式是？`, opts.map(sub), 0, `答案：${n}要寫成 ${sub(f)}。`, { tag: '常見化學式' }); };
+  const gName = () => { const [n, f] = pick(FORM), wrong = shuffle(FORM.filter(x => x[1] !== f)).slice(0, 3).map(x => x[0]);
+    return MC(`化學式 ${sub(f)} 代表的物質是？`, [n, ...wrong], 0, `${sub(f)} 是${n}。`, { tag: '常見化學式' }); };
+  def('M3', { sec: '6-5', can: '用化學式的書寫原則寫出常見物質的化學式', lc: 'Aa-IV-5', gen: mixGen('M3', [
+    { t: '書寫原則', q: '氯化鈉的化學式寫成 NaCl，而不是 ClNa，依據的原則是？', o: ['由金屬與非金屬組成時，先寫金屬的符號', '非金屬一定寫在前面', '照中文唸法的順序寫', '筆畫少的寫在前面'], a: 0, e: '金屬寫前、非金屬寫後，剛好和中文唸法（氯化鈉）順序相反。', w: ['', '非金屬寫在後面。', '化學式的順序和中文唸法剛好相反。', '化學式和筆畫無關。'] },
+    { t: '書寫原則', q: '二氧化碳寫成 CO₂、氧化鎂寫成 MgO，依據的原則是？', o: ['含氧的化合物，氧的符號通常寫在後面', '氧一定寫在前面', '原子多的寫前面', '照字母順序'], a: 0, e: '含氧化合物裡，氧的符號放在最後。', w: ['', '氧通常寫在後面。', 'CO₂ 中氧原子比較多卻寫在後面。', '不是照字母順序。'] },
+    { t: '書寫原則', q: '葡萄糖含碳、氫、氧三種元素，化學式的書寫順序是？', o: ['C → H → O（C₆H₁₂O₆）', 'O → H → C', 'H → C → O', '隨便排都可以'], a: 0, e: '含碳、氫、氧的化合物，依碳、氫、氧的順序書寫。', w: ['', '順序反了。', '碳要寫在最前面。', '化學式有固定的書寫原則。'] },
+    { t: '書寫原則', q: '氫氧化鈉寫成 NaOH，其中的「OH」稱為什麼？', o: ['有特定性質、像一個整體的原子團，通常寫在後面', '一個新的元素', '一個金屬', '氫氧分子'], a: 0, e: 'OH、SO₄ 這類原子團通常寫在化學式的後面。', w: ['', 'OH 由氧和氫兩種元素組成，不是新元素。', 'OH 不是金屬。', 'OH 是原子團，不是獨立存在的分子。'] },
+    { t: '書寫原則', q: '由金屬元素構成的純物質（如鈉、銅），化學式怎麼寫？', o: ['直接寫元素符號：Na、Cu', '寫成 Na₂、Cu₂', '在符號前加 M', '不能寫化學式'], a: 0, e: '金屬由大量原子堆疊而成，直接用元素符號表示。', w: ['', '金屬不寫成雙原子分子的形式。', '沒有這種寫法。', '金屬也有化學式，就是元素符號。'] },
+    { t: '常見化學式', tf: true, q: '氯化鈣的化學式是 CaCl₂，表示鈣和氯的原子數比是 1：2。', e: '金屬鈣在前，非金屬氯在後，Ca：Cl ＝ 1：2。' },
+    { t: '常見化學式', tf: false, q: '氧氣的化學式是 O，臭氧的化學式是 O₂。', e: '氧氣是 O₂，臭氧是 O₃。' },
+  ], [gWrite, gWrite, gName, gName]) });
+})();
+
+/* ---- d_r_5.js ---- */
+/* ===== 第 5 章 複習卡 T1–C4（全部用自己的話撰寫；圖為自繪 SVG） ===== */
+card('T1', { body: () => `
+  ${kp('溫度是什麼？', '<p><b>溫度</b>：描述物體<b>有多冷、多熱</b>的物理量。</p><p>手摸、嘴巴喝都感覺得到冷熱，但每個人的感覺不一樣，也說不出「幾度」。所以要用<b>溫度計</b>和<b>溫標</b>，把冷熱變成大家都看得懂的數字。</p>')}
+  ${tbl(['場合', '常用的溫度計'], [['實驗室量液體', '酒精溫度計、電子溫度計'], ['生病量體溫', '耳溫槍、額溫槍、體溫計'], ['機場、檢疫（很多人要快速量）', '熱顯像儀']])}
+  ${kp('一句話記住', '<p><b>感覺只能粗略比，要準確就用溫度計。</b></p>')}`,
+  traps: ['溫度（幾℃）和熱量（幾卡）是兩種不同的量。', '同學摸額頭說「好燙」不算數，要量才知道有沒有發燒。'],
+  quick: [['要確定一個人有沒有發燒，該怎麼做？', '用體溫計、耳溫槍或額溫槍量，不要只靠手摸。']] });
+
+card('T2', { body: () => `
+  ${kp('原理：熱脹冷縮', '<p>大部分物質<b>受熱膨脹、遇冷收縮</b>。把染色的水裝滿錐形瓶，插一根細玻璃管：水溫升高，水膨脹，多出來的體積只能往細管跑，液面就上升。</p>')}
+  {{sim:simThermo}}
+  ${tbl(['放進…', '水的變化', '細管液面'], [['熱水', '受熱膨脹', '上升'], ['冰水', '遇冷收縮', '下降']])}
+  ${kp('看液面推溫度', '<p>先在 60℃ 熱水、10℃ 冷水中各做一個記號。放進一杯不知道溫度的水，液面停在兩個記號之間 → 溫度介於 10℃～60℃；比高記號還高 → 高於 60℃。</p>')}
+  ${kp('細節：剛放進熱水的那一下', '<p>液面會<b>先小降一點再上升</b>：玻璃瓶先受熱膨脹、容量變大；等瓶裡的水也受熱膨脹，液面才明顯上升。放進冰水則相反（先小升再下降）。</p>')}`,
+  traps: ['液面上升不是因為水「變多」，是同樣的水體積變大。', '自製溫度計只能粗略知道溫度變化，要精確就要有溫標。'],
+  quick: [['自製溫度計從 25℃ 移到 40℃，液面高度差會？', '變大，因為水受熱膨脹，液面上升。']] });
+
+card('T3', { body: () => `
+  ${kp('兩種常用溫標', '<ul><li><b>華氏溫標（℉）</b>：1724 年華倫海特訂出，是第一個溫標。</li><li><b>攝氏溫標（℃）</b>：1742 年攝氏以「水結冰」和「水沸騰」當兩個固定點，中間平均分成 <b>100 等分</b>，每等分 1℃。</li></ul>')}
+  {{sim:simScale}}
+  ${tbl(['', '攝氏 ℃', '華氏 ℉'], [['水結冰', '0', '32'], ['水沸騰', '100', '212'], ['人體發燒（約）', '37.7', '100']])}
+  ${kp('要會到哪裡？', '<p>知道兩種溫標的數字不同、可以互相換算、會看對照表就好。<b>不考換算計算。</b>另外常見：絕對零度約 －273℃、太陽表面約 6000℃。</p>')}`,
+  traps: ['32 和 212 是華氏；0 和 100 是攝氏，不要配錯。', '發燒「100 度」是華氏，換成攝氏約 37.7 度。'],
+  quick: [['水沸騰時，攝氏和華氏各是幾度？', '100℃、212℉。']] });
+
+card('H1', { body: () => `
+  ${kp('熱源給熱量', '<p>能提供熱量的物體叫<b>熱源</b>（爐火、陽光）。水溫上升，是因為熱源把熱量傳進水裡。</p>')}
+  ${kp('穩定熱源的好處', '<p>火力穩定時，每分鐘給的熱量都一樣，所以<b>「加熱時間」就可以代表「給了多少熱量」</b>：加熱 2 倍時間 ＝ 給 2 倍熱量。</p>')}
+  {{sim:simHeat:mass}}
+  ${kp('看圖', '<p>同一杯水，「上升溫度－加熱時間」畫出來是一條<b>從原點出發的斜直線</b> → 上升溫度和加熱時間<b>成正比</b>。</p>')}`,
+  traps: ['「加熱愈久升愈多」說的是累積上升溫度；每分鐘升多少，在穩定熱源下差不多固定。', '要比較熱量，一定要用同一個熱源、同樣火力。'],
+  quick: [['同一杯水 1 分鐘上升 5℃，3 分鐘大約上升幾℃？', '15℃（時間 3 倍，上升溫度也 3 倍）。']] });
+
+card('H2', { body: () => `
+  ${kp('兩個規律（同一個熱源）', '<ul><li><b>加熱時間一樣</b>（熱量一樣）→ 水量愈多，上升溫度愈<b>少</b>。</li><li><b>上升溫度一樣</b> → 水量愈多，需要的加熱時間（熱量）愈<b>多</b>，而且成正比：100g 水要花 50g 水的 <b>2 倍</b>時間。</li></ul>')}
+  ${kp('合起來', '<p style="font-size:1.15em;text-align:center"><b>H ∝ m × ΔT</b></p><p>水吸收的熱量，和水的質量、溫度變化都成正比。</p>')}
+  ${tbl(['課本數據（同熱源）', '每 0.5 分鐘約上升'], [['50 公克的水', '3.6℃'], ['100 公克的水', '約 1.7℃（大約一半）']])}
+  ${kp('看圖判斷水量', '<p>上升溫度－時間圖中，線<b>愈陡</b> → 水量愈<b>少</b>；線愈平 → 水量愈多。水量介於兩者之間，線就落在兩線之間。</p>')}`,
+  traps: ['線比較陡的是水「比較少」的那杯，不要看反。', '這個活動的操作變因是「水量」，熱源要相同。'],
+  quick: [['同熱源，要讓 300g 水和 100g 水上升一樣多，300g 要幾倍時間？', '3 倍。']] });
+
+card('H3', { body: () => `
+  ${kp('熱量的單位', '<p><b>1 卡（cal）</b>：讓 1 公克的水升高 1℃ 要給的熱量。</p><p><b>1 千卡（kcal）＝ 1000 卡</b>，千卡又叫<b>大卡</b>（食物包裝上常看到）。</p>')}
+  ${kp('水的熱量怎麼算', '<p style="font-size:1.15em;text-align:center"><b>熱量（卡）＝ 質量（公克）× 溫度變化（℃）</b></p><p>例：200 公克的水從 20℃ 加熱到 35℃，上升 15℃ → 200 × 15 ＝ 3000 卡。</p><p>放熱也一樣算：200 公克的水從 80℃ 降到 30℃，放出 200 × 50 ＝ 10000 卡。</p>')}`,
+  traps: ['要乘的是「溫度變化」，不是末溫或初溫。', '℃ 是溫度單位，卡才是熱量單位。'],
+  quick: [['500 公克的水上升 4℃ 要多少卡？', '500 × 4 ＝ 2000 卡（＝2 千卡）。']] });
+
+card('H4', { body: () => `
+  ${kp('熱量往哪裡流？', '<p>兩個溫度不同的物體接觸，<b>熱量一定由高溫流向低溫</b>。高溫的放熱降溫、低溫的吸熱升溫，直到兩者溫度相同、不再改變 → <b>熱平衡</b>。</p>')}
+  {{sim:simEquil}}
+  ${kp('沒有散失到外界時', '<p><b>熱水放出的熱量 ＝ 冷水吸收的熱量</b>，最後溫度介於兩者之間。</p>')}
+  ${kp('溫度 vs. 熱量', tbl(['', '溫度', '熱量'], [['意思', '冷熱程度', '因溫度不同而傳遞（流動）的能量'], ['單位', '℃、℉', '卡、千卡'], ['例子', '這杯水 60℃', '這杯水放出了 2000 卡']]))}
+  <p>例：熱咖啡和冰咖啡放在桌上很久，熱咖啡的熱量流到空氣，空氣的熱量流到冰咖啡，最後三者溫度一樣。</p>`,
+  traps: ['熱平衡是「溫度」相同，不是熱量相同。', '冰塊不會把「冷」傳出去，是周圍的熱量流進冰塊。'],
+  quick: [['手握冰飲料覺得冰，熱量往哪邊流？', '由手（高溫）流向飲料（低溫）。']] });
+
+card('S1', { body: () => `
+  ${kp('實驗：加熱 50 公克水和 50 公克甘油', tbl(['變因', '內容'], [['操作變因（故意改變）', '物質種類（水、甘油）'], ['控制變因（保持相同）', '質量、初溫、火力大小'], ['應變變因（觀察結果）', '上升的溫度']]))}
+  {{sim:simHeat:sub}}
+  ${kp('結果', '<ul><li><b>加熱時間相同</b>：甘油上升的溫度比水多，而且時間愈久差距愈大。</li><li><b>上升溫度相同</b>：甘油需要的加熱時間（熱量）比水少，大約只要水的 0.57 倍。</li></ul><p>→ 同質量的<b>不同物質</b>，吸收相同熱量，溫度變化<b>不同</b>。</p>')}
+  ${kp('操作提醒', '<p>溫度計不可以碰到杯底；用酒精溫度計時別超過 78℃。</p>')}`,
+  traps: ['質量不是操作變因，兩杯都要 50 公克。', '上升比較快的是甘油（比熱小），不是水。'],
+  quick: [['50g 玻璃和 50g 鐵用同熱源加熱一樣久，升溫會一樣嗎？', '不一樣，不同物質的比熱不同。']] });
+
+card('S2', { body: () => `
+  ${kp('比熱（S）', '<p>用來表示物質<b>溫度好不好改變</b>。</p><p><b>定義</b>：讓 1 公克的物質溫度改變 1℃（升或降），需要吸收或放出多少卡。</p><p><b>單位</b>：卡／公克．℃</p>')}
+  ${tbl(['物質', '比熱（卡／公克．℃）'], [['銅', '0.093'], ['鐵', '0.113'], ['鋁', '0.217'], ['冰', '0.55'], ['酒精', '0.57'], ['甘油', '0.58'], ['水', '1.0（最大）']])}
+  ${kp('比熱是物質的特性', '<p>和密度一樣，<b>同一種純物質在同樣狀態下比熱相同</b>，跟拿多少無關。一大桶水、一小杯水比熱都是 1。冰和水是同一種物質，但狀態不同，所以比熱不同。</p>')}`,
+  traps: ['比熱大 → 溫度「難」改變，不是容易。', '比熱和質量多少無關；質量影響的是「總共」要多少熱量。'],
+  quick: [['甘油比熱 0.58 的意思？', '1 公克甘油上升 1℃ 需要 0.58 卡。']] });
+
+card('S3', { body: () => `
+  ${kp('熱量公式', '<p style="font-size:1.25em;text-align:center"><b>H ＝ m × S × ΔT</b></p><p>熱量 ＝ 質量 × 比熱 × 溫度變化。水的比熱是 1，所以水就是 H ＝ m × ΔT。</p>')}
+  ${kp('算算看', '<p>100 公克的鋁上升 10℃：H ＝ 100 × 0.217 × 10 ＝ <b>217 卡</b>。</p><p>50 公克的甘油吸收 290 卡：ΔT ＝ 290 ÷（50 × 0.58）＝ <b>10℃</b>。</p>')}
+  {{sim:simHmst}}
+  ${kp('比較題的訣竅', '<p>固定兩個量，剩下兩個量的關係：</p>' + tbl(['固定', '關係'], [['H、ΔT', 'm 大 → S 小（m × S 固定）'], ['m、ΔT', 'S 大 → H 大（成正比）'], ['H、S', 'm 大 → ΔT 小（m × ΔT 固定）'], ['m、S', 'H 大 → ΔT 大（成正比）'], ['H、m', 'S 大 → ΔT 小（S × ΔT 固定）']]))}`,
+  traps: ['乘的是溫度「變化」ΔT。', '在同一邊相乘的兩個量（如 m 和 S）乘積固定時，一個大另一個就小。'],
+  quick: [['m 與 S 相同，H甲 ＜ H乙，則 ΔT甲 ? ΔT乙', 'ΔT甲 ＜ ΔT乙。']] });
+
+card('S4', { body: () => `
+  ${kp('核心一句話', '<p><b>比熱大 → 難升難降；比熱小 → 易升易降。</b></p>')}
+  ${tbl(['生活現象', '原因'], [['白天沙灘燙腳、海水較涼', '水比熱比沙大，升溫慢'], ['晚上海水反而比沙溫暖', '水降溫也慢'], ['海邊日夜溫差比沙漠小', '海水溫度不易升降，能調節氣溫'], ['冰水冰鎮飲料、熱水保溫菜餚', '水比熱大，能吸收或放出很多熱量'], ['糖炒栗子加小黑砂', '黑砂比熱小升溫快，顆粒小又能填縫幫忙傳熱']])}
+  {{sim:simHmst}}`,
+  traps: ['比熱大的水「升溫慢」，但要升同樣溫度反而要「吸收比較多」熱量。'],
+  quick: [['相同質量的鐵和水，同熱源加熱，誰升溫快？', '鐵，比熱較小。']] });
+
+card('V1', { body: () => `
+  ${kp('溫度與體積', '<p>大部分物質<b>熱脹冷縮</b>。溫度改變時體積變化的程度：<b>氣體 ＞ 液體 ＞ 固體</b>。</p><p>粒子觀點：<b>粒子本身大小不變</b>，是粒子之間的距離變大（受熱）或變小（遇冷）。質量不變。</p>')}
+  {{sim:simExpand}}
+  ${tbl(['應用', '說明'], [['凹陷的乒乓球泡熱水', '球殼受熱膨脹，恢復圓形'], ['鐵軌接頭留空隙', '夏天受熱伸長時不會擠壓變形'], ['橋面的伸縮縫', '讓橋面有熱脹冷縮的空間'], ['酒精溫度計', '酒精熱脹冷縮']])}`,
+  traps: ['不是粒子「變大」，是粒子間距離變大。', '用河水冰鎮飲料是熱量流動，不是熱脹冷縮。'],
+  quick: [['固、液、氣三態，誰的熱脹冷縮最明顯？', '氣體。']] });
+
+card('V2', { body: () => `
+  ${kp('水是例外', '<p>水在 <b>4℃</b> 時體積<b>最小</b>、密度<b>最大</b>。</p><ul><li>4℃ 以上：和一般物質一樣，溫度升高體積變大。</li><li>4℃ 以下：溫度愈<b>低</b>，體積反而愈<b>大</b>。</li></ul>')}
+  {{sim:simWater4}}
+  ${kp('為什麼密度最大？', '<p>同樣 1 公克，體積最小的時候，密度＝質量÷體積 就最大。</p>')}`,
+  traps: ['密度最大是 4℃，不是 0℃。', '從 0℃ 加熱到 8℃，體積先變小（到 4℃）再變大。'],
+  quick: [['把 4℃ 的水冷卻到 1℃，體積怎麼變？', '變大。']] });
+
+card('P1', { body: () => `
+  ${kp('三態變化與吸放熱', tbl(['變化', '方向', '吸熱／放熱'], [['熔化', '固 → 液', '吸熱'], ['汽化', '液 → 氣', '吸熱'], ['昇華', '固 → 氣', '吸熱'], ['凝固', '液 → 固', '放熱'], ['凝結', '氣 → 液', '放熱'], ['凝華', '氣 → 固', '放熱']]))}
+  ${kp('記法', '<p>往「<b>固 → 液 → 氣</b>」方向（粒子愈來愈自由）要<b>吸熱</b>；反方向要<b>放熱</b>。</p>')}
+  {{sim:simPhase}}
+  <p>例：冬天窗戶起水珠＝水蒸氣<b>凝結</b>（放熱）；樟腦丸變小＝<b>昇華</b>（吸熱）。</p>`,
+  traps: ['冰變水是「吸熱」，水變冰是「放熱」，別寫反。', '凝結是氣→液，凝固是液→固，名字很像。'],
+  quick: [['液態水吸熱會變成什麼？', '水蒸氣（汽化）。']] });
+
+card('P2', { body: () => `
+  ${kp('加熱冰塊（常壓）', '<p>下面的模擬按「加熱」，對照下面的 a～e 段。</p>')}
+  {{sim:simPhase}}
+  ${kp('曲線分段', heatCurveSvg({ names: true }) + tbl(['段', '狀態', '溫度'], [['a', '固態（冰）', '上升'], ['b', '冰水共存（熔化中）', '<b>維持 0℃</b>'], ['c', '液態（水）', '上升'], ['d', '水和水蒸氣共存（沸騰中）', '<b>維持 100℃</b>'], ['e', '氣態（水蒸氣）', '上升']]))}
+  ${kp('重點', '<ul><li><b>熔點</b>：固態開始熔化的溫度；水是 0℃。同物質<b>熔點＝凝固點</b>（又叫冰點）。</li><li><b>沸點</b>：開始大量汽化的溫度；水是 100℃。同物質<b>沸點＝凝結點</b>。</li><li>改變狀態時，熱量用來改變狀態，<b>溫度不變</b>。所以「吸熱溫度一定上升」是錯的。</li></ul>')}`,
+  traps: ['冰水混合物吸熱時溫度維持 0℃，冰全部熔化後才會上升。', '水完全變成水蒸氣後，再加熱溫度會繼續上升。'],
+  quick: [['水凝固成冰的過程中，放熱還是吸熱？溫度變嗎？', '放熱；溫度維持 0℃ 不變。']] });
+
+card('C1', { body: () => `
+  ${kp('傳導', '<p>透過<b>接觸</b>，熱從高溫處經由物質傳到低溫處。固體主要靠傳導。</p>')}
+  {{sim:simConduct}}
+  ${tbl(['', '例子'], [['熱的良導體', '大部分金屬；銀最好、銅次之'], ['熱的不良導體', '塑膠、木頭、不流動的空氣']])}
+  ${kp('錢幣與白布', '<p>線香直接碰白布會燒破；白布緊包錢幣時卻燒不破，摸錢幣卻很燙 → 錢幣是良導體，<b>很快把熱傳走</b>，白布溫度升不上去。</p>')}
+  ${kp('生活應用', '<ul><li>鍋子用金屬（讓食物快熱），把手用塑膠（隔熱）。</li><li>雙層玻璃杯：中間的空氣隔熱。</li><li>火鍋裡的金屬湯匙會燙手 → 改用木湯匙或用布包著。</li></ul>')}`,
+  traps: ['教室的鐵椅和木椅溫度其實一樣，鐵摸起來冰是因為導熱快、把手的熱帶走。', '傳導需要物質，真空中不能傳導。'],
+  quick: [['金屬中導熱最好的是？', '銀（銅次之）。']] });
+
+card('C2', { body: () => `
+  ${kp('對流', '<p>在<b>液體或氣體</b>中，藉著物質<b>流動</b>傳送熱。</p><p>受熱的部分<b>膨脹、密度變小而上升</b>；較冷、密度較大的部分<b>下沉</b>補位，就這樣循環。</p>')}
+  {{sim:simConvect}}
+  ${tbl(['加熱位置', '結果'], [['試管底部', '整管水對流，較晚沸騰，但整管幾乎同時沸騰'], ['試管上方', '只有上方對流，很快沸騰；底部幾乎不熱']])}
+  ${kp('生活應用', '<ul><li>冷氣裝<b>高處</b>（冷空氣下降）、暖氣放<b>低處</b>（熱空氣上升）。</li><li>燒開水加熱壺底，整壺都能燒開。</li><li>火災現場容易起風：熱空氣上升，冷空氣流進來。</li><li>循環扇往上吹，幫助房間冷熱空氣循環。</li></ul>')}`,
+  traps: ['熱空氣密度「較小」才上升，不是較大。', '固體不能流動，不能對流。'],
+  quick: [['為什麼冷氣裝在高處？', '冷空氣密度大會下降，形成對流讓整個房間變涼。']] });
+
+card('C3', { body: () => `
+  ${kp('輻射', '<p><b>不需要介質</b>，熱直接傳到四周。太陽的熱穿過太空傳到地球，就是輻射。物體表面隨時都在發出輻射，也在吸收周圍的輻射。</p>')}
+  {{sim:simRadiate}}
+  ${kp('影響輻射的因素', '<ul><li><b>溫度</b>：溫度愈高，發出的輻射愈多。</li><li><b>表面</b>：顏色<b>深</b>、表面<b>粗糙</b> → 容易吸收、也容易發出；顏色淺、表面光滑 → 不易吸收、也不易發出。</li></ul>')}
+  ${tbl(['應用', '為什麼'], [['太陽能熱水器集熱板做成深色', '多吸收太陽的輻射'], ['油罐車、儲油槽漆成淺色', '少吸收輻射，避免溫度過高'], ['夏天穿淺色衣服較涼', '不易吸收輻射熱']])}`,
+  traps: ['深色「吸得快」也「放得快」：放在冰塊旁，黑布那支降溫也比較快。', '輻射不需要空氣，真空也能傳。'],
+  quick: [['黑布和白布包住溫度計放在酒精燈旁，哪支升溫快？', '黑布。']] });
+
+card('C4', { body: () => `
+  ${kp('判斷三種傳熱方式', tbl(['方式', '關鍵字', '例子'], [['傳導', '接觸、固體', '坐曬過的鐵椅、灰燼包地瓜窯烤、手握熱飲'], ['對流', '液體或氣體在流動', '火災起風、冷氣裝高處、水餃在滾水中翻滾'], ['輻射', '不需介質、隔空', '太陽傳熱到地球、站在營火前、淺色衣服']]))}
+  ${kp('保暖：留住不流動的空氣', '<p>棉被愈<b>蓬鬆</b>，裡面不流動的空氣愈多，空氣導熱差，體溫不易散失。壓扁的羽絨衣要先甩一甩、拍一拍，讓羽毛蓬鬆再穿。</p>')}
+  ${kp('保溫瓶（課本補充）', '<ul><li>真空夾層、不易導熱的瓶蓋 → 擋<b>傳導</b>。</li><li>瓶口縮小、蓋緊 → 擋<b>對流</b>。</li><li>鍍銀的亮面 → 反射、擋<b>輻射</b>。</li></ul>')}`,
+  traps: ['「冬天穿淺色衣服體溫較不易下降」是輻射（淺色不易放出輻射）。', '「灰燼包著地瓜」是接觸傳熱，屬於傳導。'],
+  quick: [['火災現場容易起風，主要是哪種傳熱方式？', '對流。']] });
+
+/* ---- d_r_6.js ---- */
+/* ===== 第 6 章 複習卡 E1–M3（全部用自己的話撰寫；圖為自繪 SVG） ===== */
+card('E1', { body: () => `
+  ${kp('純物質還能再分嗎？', '<p>有些純物質可以用<b>通電、加熱、照光</b>等化學方法，分解成更簡單的物質：</p><ul><li>拉瓦節：<b>水 → 氫氣＋氧氣</b></li><li>卜利士力：用凸透鏡聚陽光加熱 <b>氧化汞 → 汞＋氧氣</b></li></ul>')}
+  ${tbl(['', '意思', '例子'], [['元素', '用化學方法也不能再拆解的純物質', '氫氣、氧氣、汞、鎂、鐵'], ['化合物', '由兩種以上元素，按<b>固定比例</b>結合成的純物質', '水、二氧化碳、氯化鈉、氧化汞']])}
+  ${kp('化合物有「新的性質」', '<p>鈉：銀白色、有金屬光澤的固體；氯：黃綠色、有毒的氣體；兩者化合成<b>氯化鈉（食鹽）</b>：可以吃的白色顆粒。化合物的性質和組成元素都不同。</p>')}`,
+  traps: ['能被分解成更簡單的物質，就不是元素（例如水）。', '過濾、蒸發是分離混合物，不是分解化合物。'],
+  quick: [['氧化汞加熱分解成什麼？所以它是元素還是化合物？', '汞和氧氣；是化合物。']] });
+
+card('E2', { body: () => `
+  ${kp('物質的分類', `<div class="svgbox">${SVG(440, 170, [
+    `<rect x="170" y="8" width="100" height="34" rx="8" fill="#e3f4f5" stroke="#0e7c86"/>` + text(220, 31, '物質', 'k', 15, 'middle', 'font-weight="700"'),
+    line(220, 42, 110, 70) + line(220, 42, 330, 70),
+    `<rect x="50" y="70" width="120" height="34" rx="8" fill="#fff4dc" stroke="#b26a00"/>` + text(110, 93, '混合物', 'k', 15, 'middle', 'font-weight="700"'),
+    `<rect x="270" y="70" width="120" height="34" rx="8" fill="#e6f5ec" stroke="#1f8a4c"/>` + text(330, 93, '純物質', 'k', 15, 'middle', 'font-weight="700"'),
+    line(330, 104, 270, 130) + line(330, 104, 390, 130),
+    `<rect x="215" y="130" width="100" height="34" rx="8" fill="#fff" stroke="#1f8a4c"/>` + text(265, 153, '元素', 'k', 15, 'middle', 'font-weight="700"'),
+    `<rect x="335" y="130" width="100" height="34" rx="8" fill="#fff" stroke="#1f8a4c"/>` + text(385, 153, '化合物', 'k', 15, 'middle', 'font-weight="700"'),
+    text(110, 125, '空氣、食鹽水', 'gr', 12) ].join(''))}</div>`)}
+  ${tbl(['類別', '特徵', '例子'], [['混合物', '兩種以上純物質<b>任意比例</b>混合，各成分保有原來的性質', '空氣、食鹽水（濃淡不同，密度、沸點跟著變）'], ['純物質', '只有一種物質，成分與性質固定（熔點、沸點固定）', '水（一大氣壓下沸點 100℃）'], ['元素', '純物質中，不能再用化學方法分解的', '氧、汞、氮、硫、鎂、鐵'], ['化合物', '純物質中，由兩種以上元素化合的', '水、氧化汞、二氧化碳、硝酸鉀']])}
+  ${kp('用粒子圖判斷', boxesSvg([{ mols: Array(6).fill(['O', 'O']), label: '元素' }, { mols: Array(6).fill(['H', 'O', 'H']), label: '化合物' }, { mols: [['N', 'N'], ['O', 'O'], ['N', 'N'], ['O', 'C', 'O'], ['N', 'N'], ['O', 'O']], label: '混合物' }], { w: 150, h: 160 }) + '<p>只有一種原子 → 元素；只有一種分子、分子含不同原子 → 化合物；不只一種分子 → 混合物。</p>')}`,
+  traps: ['元素和化合物「都是」純物質。', '空氣有很多種氣體，是混合物。'],
+  quick: [['氧氣和二氧化碳，要用哪一種分法分成不同類？', '元素／化合物（氧氣是元素、二氧化碳是化合物）。']] });
+
+card('E3', { body: () => `
+  ${kp('元素符號怎麼來？', '<p>取元素<b>拉丁文、希臘文或英文名稱</b>的第一個字母，<b>大寫</b>。</p><p>第一個字母撞在一起時，<b>再加一個小寫字母</b>：碳 C、鈣 Ca、鉻 Cr。</p>')}
+  ${tbl(['狀態', '非金屬', '金屬'], [['固態', '碳 C、矽 Si、磷 P、硫 S、碘 I', '鈉 Na、鎂 Mg、鋁 Al、鉀 K、鈣 Ca、鐵 Fe、銅 Cu、鋅 Zn、銀 Ag、錫 Sn、金 Au'], ['液態', '溴 Br', '汞 Hg'], ['氣態', '氫 H、氦 He、氮 N、氧 O、氯 Cl、氬 Ar', '（無）']])}
+  ${kp('長得不像英文的', '<p>鈉 Na、鉀 K、鐵 Fe、銅 Cu、銀 Ag、金 Au、汞 Hg：符號來自拉丁文等古老名稱，所以和英文名字對不起來。</p>')}`,
+  traps: ['第二個字母一定小寫：Ca 不是 CA。', 'Co 是鈷、Ca 是鈣、C 是碳，不要混。'],
+  quick: [['鈣和鉻的符號？', 'Ca、Cr。']] });
+
+card('E4', { body: () => `
+  ${kp('看部首猜狀態', tbl(['部首', '常溫常壓的狀態', '例子'], [['金', '固態金屬', '鈉、鎂、鐵、銅、銀'], ['石', '固態非金屬', '碳、矽、磷、硫、碘'], ['水／氵', '液態', '汞（金屬）、溴（非金屬）'], ['气', '氣態', '氫、氦、氮、氧、氯']]))}
+  ${kp('例外要注意', '<p><b>汞</b>是金屬，但常溫下是<b>液體</b>，所以用「水」部，不是「金」字旁。所以「所有金屬都有金字旁」是<b>錯</b>的。</p>')}`,
+  traps: ['汞是液態金屬（水部）；溴是液態非金屬（氵）。'],
+  quick: [['只看「氖」的部首，它常溫下是什麼狀態？', '氣態（气字頭）。']] });
+
+card('G1', { body: () => `
+  ${kp('實驗：鋁、鐵、銅、石墨、硫', '<p>用砂紙磨表面看<b>光澤</b>、接電池燈泡測<b>導電</b>、用鐵鎚敲看<b>會不會碎</b>。</p>')}
+  ${tbl(['', '金屬元素', '非金屬元素'], [['狀態', '多為固態（汞是液態）', '固態、氣態都有（溴是液態）'], ['顏色', '多為銀白、銀灰色（金是黃色、銅是紅棕色）', '沒有固定顏色'], ['光澤', '有金屬光澤', '無金屬光澤'], ['延展性', '有，可拉成細線、打成薄片', '大多沒有，固體敲了易碎'], ['導電導熱', '良導體', '大多是不良導體（<b>石墨例外，能導電</b>）']])}
+  ${kp('實驗結論', '<p>鋁、鐵、銅 → 金屬；石墨、硫 → 非金屬。石墨雖然能導電，但沒有金屬光澤、易碎，仍是非金屬。</p>')}`,
+  traps: ['能導電不一定是金屬（石墨）。', '硫不導電；石墨能導電：兩者共同點是沒光澤、易碎。'],
+  quick: [['鋁、鐵、銅有哪些共同性質？', '有金屬光澤、能導電、敲擊不易碎（有延展性）。']] });
+
+card('G2', { body: () => `
+  ${tbl(['金屬', '特色', '用途'], [['銀 Ag', '導電性第 1、性質安定', '精密儀器、電子元件、餐具'], ['銅 Cu', '導電性第 2、延展性好、紅棕色', '電線；青銅（銅＋錫）香爐、黃銅（銅＋鋅）樂器水龍頭'], ['金 Au', '延展性第 1、非常安定、黃色', '飾品、電路板接線'], ['鐵 Fe', '容易生鏽；地殼金屬含量第 2', '鐵釘、鐵鍋；合金不鏽鋼做餐具'], ['鋁 Al', '地殼金屬含量第 1、密度小；表面緻密氧化鋁保護內層', '鋁門窗、鋁罐、鋁合金做飛機外殼'], ['汞 Hg', '唯一的液態金屬（水銀）、有毒', '含汞物品（如日光燈管）要回收'], ['鈦 Ti', '密度小、硬度高、抗腐蝕', '人工關節、高爾夫球桿、火箭']])}
+  ${kp('合金', '<p>把金屬和其他金屬混合，改善性質：不鏽鋼（鐵為主）、青銅（銅＋錫）、黃銅（銅＋鋅）、鋁合金。</p>')}`,
+  traps: ['地殼中最多的金屬是「鋁」，第二是鐵。', '導電最好的是銀；電線用銅是因為導電也好又便宜。'],
+  quick: [['哪一種金屬常溫下是液體？', '汞（水銀）。']] });
+
+card('G3', { body: () => `
+  ${kp('碳 C：同一種元素，不同樣子', tbl(['形態', '樣子', '用途'], [['石墨', '黑色、易碎、能導電', '鉛筆芯、電極'], ['鑽石', '無色透明、硬度很高', '切割、飾品'], ['石墨烯', '單原子厚的薄膜、導電導熱佳', '電子產品的電極材料'], ['煤炭', '黑色、質脆、雜質多', '燃料；處理後做活性碳（脫色脫臭）']]) + '<p>碳原子<b>排列方式不同</b>，性質就不同。碳也是形成化合物<b>種類最多</b>的元素。</p>')}
+  ${kp('矽 Si', '<p>地殼含量<b>僅次於氧</b>，自然界以化合物存在。導電性介於金屬和非金屬之間，提煉後做成<b>矽晶圓</b>，製造積體電路（IC），3C 產品都用得到。</p>')}
+  ${kp('硫 S', '<p>又稱<b>硫磺</b>，黃色、易碎，火山噴氣口附近常看到和溫泉區；可做硫酸、煙火的黑火藥。銀飾泡含硫的溫泉會變黑（生成硫化銀）。</p>')}`,
+  traps: ['石墨烯是碳，不是矽。', '鑽石不導電、石墨能導電，雖然都是碳。'],
+  quick: [['石墨和鑽石性質不同的原因？', '碳原子的排列方式不同。']] });
+
+card('A1', { body: () => `
+  ${kp('德謨克利特（約西元前 400 年）', '<p>物質一直切下去，最後是一種<b>無法再切分</b>的極小粒子，叫<b>原子</b>。但只是想法，沒有經過科學證明。</p>')}
+  ${kp('道耳頓的原子說（1803 年，根據實驗）', '<ol><li>所有物質都由<b>不能再分的原子</b>構成。</li><li><b>相同元素</b>的原子質量、性質<b>相同</b>；不同元素的原子質量、性質不同。</li><li>化合物是不同元素的原子依<b>簡單整數比</b>組成（水 O：H＝1：2、二氧化碳 O：C＝2：1、氨 N：H＝1：3）。</li><li>化學反應只是原子<b>重新排列</b>，原子種類和數目都不變。</li></ol><p class="muted">重點放在第 1、2 點；第 4 點下學期會再學。</p>')}
+  ${kp('原子說對嗎？', '<p>後來發現原子裡還有電子、質子、中子，所以「原子不可分割」<b>不正確</b>。科學會隨著新證據修正。</p>')}`,
+  traps: ['道耳頓那時還不知道電子、原子核。', '原子說不是完全正確的「真理」，後來被修正了。'],
+  quick: [['原子說哪一點後來被推翻？', '原子不可分割（湯姆森發現電子）。']] });
+
+card('A2', { body: () => `
+  ${tbl(['年代', '科學家', '發現', '原子的樣子'], [['1803', '道耳頓', '提出原子說', '不可分割的小球'], ['1897', '湯姆森', '發現<b>電子</b>（帶負電、很輕）', '電子像葡萄乾，散布在原子裡'], ['1911', '拉塞福', '金箔實驗，發現<b>原子核</b>；後來又發現質子', '中間有很小的原子核，電子在外面繞'], ['1932', '查兌克', '發現<b>中子</b>（不帶電、質量和質子相近）', '原子核＝質子＋中子']])}
+  {{sim:simGold}}
+  ${kp('金箔實驗怎麼推理', '<ul><li>大部分粒子<b>直直穿過</b> → 原子裡<b>大部分是空的</b>。</li><li>少數粒子<b>被彈回</b> → 中心有<b>體積小、質量大、帶正電</b>的東西：原子核。</li></ul>')}
+  <p class="muted">科學家的名字不用背；要知道每一次新發現讓原子模型怎麼改變。</p>`,
+  traps: ['湯姆森發現電子；拉塞福發現原子核；查兌克發現中子。順序：電子 → 原子核 → 中子。'],
+  quick: [['金箔實驗中，少數粒子被彈回，代表什麼？', '原子中心有體積小、質量大、帶正電的原子核。']] });
+
+card('A3', { body: () => `
+  ${kp('原子裡有什麼？', `<div class="svgbox">${atomSvg(3, 4, 3, { w: 240, h: 210 })}</div><p class="muted" style="text-align:center">圖為鋰原子（未按真實比例）</p>`)}
+  ${tbl(['粒子', '帶電', '位置', '質量'], [['質子', '正電（＋）', '原子核內', '約為電子的 1836 倍'], ['中子', '不帶電', '原子核內', '和質子差不多'], ['電子', '負電（－）', '原子核外繞行', '很小，可忽略']])}
+  ${kp('三個重點', '<ul><li><b>電中性</b>：質子數＝電子數，正負電量抵消，原子不帶電。</li><li><b>質量集中在原子核</b>：電子太輕了。</li><li><b>原子核非常小</b>：原子像一座棒球場，原子核只像中間的一顆鋼珠；電子繞行的範圍就是原子的大小。</li></ul>')}
+  {{sim:simAtom}}`,
+  traps: ['電子在原子核「外」，不在原子核裡。', '中子不帶電，不能用來抵消電。'],
+  quick: [['原子為什麼是電中性？', '質子數等於電子數，正負電量互相抵消。']] });
+
+card('A4', { body: () => `
+  ${kp('兩個數字', `<p style="font-size:1.4em;text-align:center">${nuclide('Li', 3, 7)}</p><ul><li>左上：<b>質量數</b>＝質子數＋中子數（7＝3＋4）</li><li>左下：<b>原子序</b>＝質子數（3）＝電子數（3）</li></ul>`)}
+  ${kp('三個公式', '<p style="text-align:center"><b>質子數＝原子序＝電子數</b><br><b>質量數＝中子數＋質子數</b><br><b>中子數＝質量數－原子序</b></p>')}
+  ${tbl(['元素', '原子序', '電子數', '中子數', '質量數'], [['氫 H', '1', '1', '0', '1'], ['碳 C', '6', '6', '6', '12'], ['氧 O', '8', '8', '8', '16'], ['鈉 Na', '11', '11', '12', '23'], ['鐵 Fe', '26', '26', '30', '56']])}
+  {{sim:simAtom}}
+  ${kp('判斷元素看質子數', '<p>同一種元素的原子，<b>質子數都相同</b>；質子數不同，就是不同的元素。</p>')}`,
+  traps: ['只知道原子序，不知道質量數，就算不出中子數。', '電子太輕，不算進質量數。'],
+  quick: [['鈾的質量數 238、中子數 146，原子序是？', '238－146＝92。']] });
+
+card('A5', { body: () => `
+  <p class="muted">（課本「延伸補充」的內容）</p>
+  ${kp('同位素', '<p><b>原子序相同、質量數不同</b>的原子，互為同位素。</p><p>也就是：質子數、電子數、化學性質都<b>相同</b>，只有<b>中子數不同</b>。</p>')}
+  ${tbl(['', '氫', '氘', '氚'], [['符號', nuclide('H', 1, 1), nuclide('H', 1, 2), nuclide('H', 1, 3)], ['質子數', '1', '1', '1'], ['中子數', '0', '1', '2'], ['質量數', '1', '2', '3']])}
+  {{sim:simAtom}}`,
+  traps: ['同位素是「同一種元素」，不是不同的元素。', '原子序不同（如 ¹⁴C 和 ¹⁴N）就不是同位素，即使質量數相同。'],
+  quick: [['氫、氘、氚的中子數？', '0、1、2。']] });
+
+card('Q1', { body: () => `
+  ${kp('週期表的歷史', '<ul><li><b>門得列夫</b>（1869）：依<b>質量</b>由小到大排，化學性質相似的放同一縱行；還留了空格給未知元素。</li><li><b>莫斯利</b>：改用<b>原子序</b>排列，修正成現在的週期表。</li></ul>')}
+  ${kp('怎麼看週期表', '<ul><li>照<b>原子序由小到大</b>，從左到右、由上到下排。</li><li><b>橫列＝週期</b>，共 7 個週期；同一週期由左到右，性質規律地變化。</li><li><b>縱行＝族</b>，共 1～18 族；<b>同一族的元素化學性質相似</b>。</li><li>左側和中間是<b>金屬</b>，右側多是非金屬。</li></ul>')}
+  {{sim:simPT}}
+  <p class="muted">週期表不用背，要知道元素性質有<b>規律性與週期性</b>。</p>`,
+  traps: ['橫列是週期、縱行是族，不要顛倒。', '現在的週期表依「原子序」，不是依質量。'],
+  quick: [['同一族還是同一週期的元素性質相似？', '同一族。']] });
+
+card('Q2', { body: () => `
+  {{sim:simPT}}
+  ${tbl(['族', '名稱', '例子', '性質'], [['第 1 族', '鹼金屬（氫除外）', '鋰、鈉、鉀', '活潑、質軟可用刀切、熔點低；和水劇烈反應生成氫氣與鹼性物質並放熱起火 → 保存在<b>礦物油</b>中'], ['第 2 族', '鹼土金屬', '鈹、鎂、鈣、鋇', '常以化合物存在地殼，氧化物溶在水裡呈鹼性；鎂、鈣、鋇的氯化物遇碳酸鈉產生<b>白色沉澱</b>'], ['第 17 族', '鹵素', '氟、氯、溴、碘', '<b>最活潑的非金屬</b>，有毒，狀態和顏色多變（碘易昇華）'], ['第 18 族', '鈍氣', '氦、氖、氬', '化學性質<b>非常安定</b>，不易反應；通電發出色光（氖是紅光）']])}
+  ${kp('實驗推理', '<p>標籤脫落的元素：泡在礦物油中、質軟可用刀切、遇水起火 → <b>鹼金屬</b>（例如鈉）。</p>')}`,
+  traps: ['氫在第 1 族，但不是鹼金屬。', '鈍氣最不活潑；鹵素是「非金屬」裡最活潑的。'],
+  quick: [['碳酸鈉加入氯化鈉、氯化鈣溶液，哪一杯沉澱？', '氯化鈣（鈣是鹼土金屬）。']] });
+
+card('M1', { body: () => `
+  ${kp('原子和分子', '<ul><li><b>原子</b>：組成物質的基本粒子。</li><li><b>分子</b>：亞佛加厥提出，<b>能保有純物質特性的最小粒子</b>，大多由 2 個以上原子結合而成。</li></ul>')}
+  ${kp('元素有三種存在方式', tbl(['方式', '例子'], [['單一原子就能穩定存在', '氦 He、氖 Ne（鈍氣）'], ['數個相同原子組成分子', '氧 O₂、臭氧 O₃、氮 N₂'], ['大量同種原子堆疊', '金屬，如鉀 K']]))}
+  {{sim:simMol}}
+  ${kp('用粒子圖分類', boxesSvg([{ mols: Array(6).fill(['He']), label: '元素' }, { mols: Array(6).fill(['O', 'C', 'O']), label: '化合物' }, { mols: [['N', 'N'], ['O', 'O'], ['N', 'N'], ['O', 'C', 'O'], ['N', 'N'], ['O', 'O']], label: '混合物' }], { w: 150, h: 160 }))}`,
+  traps: ['O₂ 和 O₃ 都只有氧原子，都是元素。', '分子由原子組成，原子比分子小。'],
+  quick: [['單獨一個原子就很穩定的例子？', '氦、氖等鈍氣。']] });
+
+card('M2', { body: () => `
+  ${kp('化學式', '<p>用<b>元素符號和數字</b>表示純物質的組成。分子式能表示一個分子中原子的種類和數目。</p>')}
+  ${kp('數字在哪裡，意思不同', `<p style="font-size:1.6em;text-align:center"><span style="color:#d32f2f">2</span>H<sub style="color:#1565c0">2</sub>O</p><ul><li><b style="color:#d32f2f">前面的大數字</b>：分子數目 → 2 個水分子。</li><li><b style="color:#1565c0">右下角的小數字</b>：一個分子裡該原子的數目 → 每個水分子 2 個氫。</li><li>數目是 1 就省略（O 沒有寫 1）。</li></ul><p>所以 2H₂O 共有 4 個氫原子、2 個氧原子。</p>`)}
+  {{sim:simMol}}
+  ${tbl(['寫法', '意思'], [['O', '1 個氧原子'], ['2O', '2 個（分開的）氧原子'], ['O₂', '1 個氧分子（2 個氧原子）'], ['3O₂', '3 個氧分子，共 6 個氧原子'], ['O₃', '1 個臭氧分子']])}`,
+  traps: ['2O 和 O₂ 不一樣。', 'H₂ 是氫分子，一個氫原子寫 H。'],
+  quick: [['C₆H₁₂O₆ 一個分子有幾個原子？', '6＋12＋6＝24 個。']] });
+
+card('M3', { body: () => `
+  ${kp('書寫原則', tbl(['情況', '寫法', '例子'], [['金屬元素', '直接寫元素符號', '鈉 Na、銅 Cu、鉀 K'], ['金屬＋非金屬', '金屬寫前、非金屬寫後（和中文唸法相反）', '氯化鈉 NaCl、氯化鈣 CaCl₂'], ['含氧化合物', '氧寫在後面', '二氧化碳 CO₂、氧化鎂 MgO'], ['含碳、氫、氧', '依 C → H → O 排', '葡萄糖 C₆H₁₂O₆'], ['有原子團', '原子團通常寫後面', '氫氧化鈉 NaOH、硫酸 H₂SO₄']]))}
+  ${kp('常見化學式', tbl(['物質', '化學式', '物質', '化學式'], [['氦氣', 'He', '氧化銅', 'CuO'], ['氮氣', 'N₂', '二氧化錳', 'MnO₂'], ['氧氣', 'O₂', '氯化鈉', 'NaCl'], ['臭氧', 'O₃', '氯化鈣', 'CaCl₂'], ['水', 'H₂O', '葡萄糖', 'C₆H₁₂O₆'], ['二氧化碳', 'CO₂', '氫氧化鈉', 'NaOH'], ['氧化鎂', 'MgO', '硫酸', 'H₂SO₄'], ['碳酸鈣', 'CaCO₃', '硝酸鉀', 'KNO₃']]))}`,
+  traps: ['氯化鈉唸「氯」在前，化學式卻是 Na 在前。', '氧氣是 O₂，不是 O。'],
+  quick: [['氯化鈣的化學式？Ca 和 Cl 原子數比？', 'CaCl₂；1：2。']] });
+
+/* ---- e_sims5.js ---- */
+/* ===== 互動模擬：第 5 章 溫度與熱 ===== */
+const segBtns = (k, list, on) => `<span class="seg" data-k="${k}">${list.map(([v, t]) => `<button data-v="${v}" class="${v === on ? 'on' : ''}">${t}</button>`).join('')}</span>`;
+const bindSeg = (host, k, fn) => $$(`[data-k="${k}"] button`, host).forEach(b => b.onclick = () => { $$(`[data-k="${k}"] button`, host).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
+const tColor = T => { const f = Math.max(0, Math.min(1, (T - 15) / 85)); return `rgb(${Math.round(70 + 185 * f)},${Math.round(120 - 60 * f)},${Math.round(220 - 190 * f)})`; };
+
+/* --- 自製溫度計：放進熱水／冰水，看液面（玻璃先受熱，液面會先小降一下） --- */
+SIMS.simThermo = host => {
+  let bath = 25, Tw = 25, Tg = 25, last = null;
+  simBox(host, '自製溫度計', '把錐形瓶放進熱水或冰水，看細玻璃管裡的液面怎麼移動。仔細看剛放進去的那一下！',
+    `<div class="ctl">${segBtns('b', [['10', '放進 10℃ 冰水'], ['25', '放在 25℃ 室溫'], ['60', '放進 60℃ 熱水']], '25')}</div>${svgOpen(420, 300)}<div class="out" data-k="out"></div>`);
+  bindSeg(host, 'b', v => { bath = +v; });
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    Tg += (bath - Tg) * dt * 2.2; Tw += (bath - Tw) * dt * .45;      // 玻璃薄，先熱（冷）；水後熱（冷）
+    const h = 95 + (Tw - 25) * 2.3 - (Tg - 25) * .55;               // 液面高度：水膨脹讓液面升、玻璃膨脹讓液面降
+    const cx = 160, top = 200 - h;
+    let s = `<rect x="20" y="150" width="280" height="130" rx="10" fill="${bath > 30 ? '#ffd9cc' : bath < 20 ? '#d6ecff' : '#eef3f7'}" stroke="#9fb3c8"/>`;
+    s += text(36, 172, bath > 30 ? '熱水 60℃' : bath < 20 ? '冰水 10℃' : '室溫 25℃', bath > 30 ? 'r' : bath < 20 ? 'b' : 'gr', 14, 'start', 'font-weight="700"');
+    s += `<path d="M${cx - 18},150 L${cx - 18},185 L${cx - 70},262 Q${cx - 74},272 ${cx - 62},272 L${cx + 62},272 Q${cx + 74},272 ${cx + 70},262 L${cx + 18},185 L${cx + 18},150 Z" fill="#e0525a" fill-opacity=".85" stroke="#555" stroke-width="2"/>`;
+    s += `<rect x="${cx - 20}" y="140" width="40" height="16" rx="3" fill="#6d4c41"/>`;
+    s += `<rect x="${cx - 5}" y="20" width="10" height="125" fill="#fff" stroke="#555" stroke-width="1.6"/><rect x="${cx - 4}" y="${top.toFixed(1)}" width="8" height="${(145 - top).toFixed(1)}" fill="#e0525a"/>`;
+    s += line(cx - 30, 200 - 95, cx + 30, 200 - 95, 'gr', 1.5, 'stroke-dasharray="4 3"') + text(cx - 12, 200 - 95 + 4, '原來的液面', 'gr', 12, 'end');
+    s += line(cx + 6, top, cx + 18, top, 'k', 1.5) + text(cx + 20, top + 4, '現在', 'k', 12, 'start');
+    s += text(340, 40, `瓶中水 ${Tw.toFixed(1)}℃`, 'r', 13, 'middle') + text(340, 62, `玻璃瓶 ${Tg.toFixed(1)}℃`, 'gr', 13, 'middle');
+    setG(host, s);
+    const d = h - 95;
+    Q(host, 'out').innerHTML = Math.abs(bath - Tw) < .5 ? (bath > 30 ? '水受熱<b>膨脹</b>，液面<b>上升</b>。' : bath < 20 ? '水遇冷<b>收縮</b>，液面<b>下降</b>。' : '回到室溫，液面回到原來的位置。')
+      : (bath > 30 && d < 0 ? '咦？液面先<b>下降</b>一點：玻璃瓶先受熱膨脹、容量變大了。接著水受熱膨脹，液面就會上升。' : bath < 20 && d > 0 ? '液面先<b>上升</b>一點：玻璃瓶先遇冷收縮。接著水遇冷收縮，液面就會下降。' : '水的溫度正在改變中……');
+  });
+};
+
+/* --- 攝氏與華氏溫標對照 --- */
+SIMS.simScale = host => {
+  simBox(host, '攝氏 ℃ 與華氏 ℉ 對照', '拉動溫度，比較同一個溫度在兩種溫標上的數字。',
+    `<div class="ctl">${rng(host, '溫度', 't', -20, 110, 1, 25, '℃')}</div>${svgOpen(420, 300)}<div class="out" data-k="out"></div>`);
+  const draw = () => {
+    const C = +Q(host, 't').value, F = C * 1.8 + 32, y = c => 270 - (c + 20) / 130 * 240;
+    Q(host, 'tv').textContent = C + '℃';
+    let s = '';
+    [[120, '攝氏 ℃'], [300, '華氏 ℉']].forEach(([x, n]) => { s += `<rect x="${x - 9}" y="22" width="18" height="250" rx="9" fill="#fff" stroke="#555" stroke-width="1.6"/><rect x="${x - 5}" y="${y(C).toFixed(1)}" width="10" height="${(268 - y(C)).toFixed(1)}" fill="#e0525a"/>` + text(x, 292, n, 'k', 14, 'middle', 'font-weight="700"'); });
+    [[0, '水結冰', 32], [37.7, '人體發燒（約）', 100], [100, '水沸騰', 212]].forEach(([c, n, f]) => { s += line(70, y(c), 350, y(c), 'gr', 1, 'stroke-dasharray="4 4"') + text(210, y(c) - 4, n, 'gr', 12) + text(100, y(c) + 4, c, 'b', 13, 'end') + text(320, y(c) + 4, f, 'p', 13, 'start'); });
+    s += line(92, y(C), 328, y(C), 'r', 2) + text(210, y(C) + 16, '同一個溫度', 'r', 12);
+    setG(host, s);
+    Q(host, 'out').innerHTML = `攝氏 <b>${C}℃</b> ＝ 華氏 <b>${round(F, 1)}℉</b>。兩種溫標的數字不同，但說的是同樣的冷熱程度。<small class="muted">（課本只要知道兩者可以換算，不考換算計算）</small>`;
+  };
+  Q(host, 't').oninput = draw; draw();
+};
+
+/* --- 加熱實驗：不同水量（5-2）／水與甘油（5-3），數據取自課本 --- */
+SIMS.simHeat = (host, mode0) => {
+  const DATA = { w50: ['50g 水', [0, 3.6, 7.2, 10.8, 14.4, 18.0], '#1565c0'], w100: ['100g 水', [0, 1.7, 3.5, 5.5, 7.2, 9.0], '#2e7d32'], g50: ['50g 甘油', [0, 6.2, 12.2, 18.6, 24.6, 31.0], '#7b1fa2'] };
+  let mode = host.dataset.mode || 'mass', t = 0, run = false, last = null;
+  const pair = () => mode === 'mass' ? ['w50', 'w100'] : ['w50', 'g50'];
+  simBox(host, mode === 'mass' ? '加熱不同質量的水' : '加熱等質量的水和甘油', mode === 'mass' ? '同一種熱源、同樣的初溫 25℃，比較 50 公克、100 公克兩杯水。' : '同一種熱源、同樣 50 公克、同樣初溫 25℃，比較水和甘油。',
+    `<div class="ctl"><button class="btn primary" data-k="go">▶ 開始加熱</button><button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(460, 300)}<div class="out" data-k="out"></div><p class="muted" style="margin:4px 0 0">數據取自課本探討活動／實驗的紀錄表。</p>`);
+  Q(host, 'go').onclick = () => { run = !run; Q(host, 'go').textContent = run ? '⏸ 暫停' : '▶ 繼續加熱'; if (t >= 2.5) t = 0; };
+  Q(host, 'rs').onclick = () => { t = 0; run = false; Q(host, 'go').textContent = '▶ 開始加熱'; };
+  const val = (k, tt) => { const d = DATA[k][1], i = Math.min(4, Math.floor(tt / .5)), f = (tt - i * .5) / .5; return d[i] + (d[i + 1] - d[i]) * Math.min(1, f); };
+  loop(host, now => {
+    const dt = last == null ? 0 : now - last; last = now;
+    if (run) { t = Math.min(2.5, t + dt * .25); if (t >= 2.5) { run = false; Q(host, 'go').textContent = '▶ 再看一次'; } }
+    const [A, B] = pair(); let s = '';
+    [A, B].forEach((k, i) => {   // 左邊兩個燒杯
+      const x = 30 + i * 95, dT = val(k, t), [n, , c] = DATA[k], lv = k === 'w100' ? 70 : 45;
+      s += `<rect x="${x}" y="${150 - lv}" width="70" height="${lv}" fill="${k === 'g50' ? '#e8d5f5' : '#cfe6fb'}" stroke="none"/><path d="M${x},70 L${x},150 L${x + 70},150 L${x + 70},70" fill="none" stroke="#555" stroke-width="2"/>`;
+      s += text(x + 35, 170, n, c, 13, 'middle', 'font-weight="700"') + text(x + 35, 190, (25 + dT).toFixed(1) + '℃', 'r', 14, 'middle', 'font-weight="700"');
+      if (run) s += `<path d="M${x + 25},${228} Q${x + 35},${200 + 6 * Math.sin(now * 12 + i)} ${x + 45},228 Z" fill="#ff9800"/>`;
+      s += `<rect x="${x + 22}" y="228" width="26" height="22" fill="#90a4ae"/>`;
+    });
+    const gx = 230, gy = 260, W = 210, H = 220, X = tt => gx + tt / 2.5 * W, Y = d => gy - d / 32 * H;   // 右邊：上升溫度－時間圖
+    s += line(gx, gy, gx + W + 6, gy, 'k', 1.4) + line(gx, gy, gx, gy - H - 6, 'k', 1.4) + text(gx + W, gy + 32, '加熱時間（分）', 'k', 12, 'end') + text(gx + 4, gy - H - 10, '上升溫度（℃）', 'k', 12, 'start');
+    [0, .5, 1, 1.5, 2, 2.5].forEach(v => s += text(X(v), gy + 14, v, 'gr', 11)); [10, 20, 30].forEach(v => s += line(gx, Y(v), gx + W, Y(v), '#e3e8ee', 1) + text(gx - 4, Y(v) + 4, v, 'gr', 11, 'end'));
+    [A, B].forEach(k => { const [n, d, c] = DATA[k]; let pts = []; for (let i = 0; i <= 5 && i * .5 <= t + 1e-9; i++) pts.push([X(i * .5), Y(d[i])]); pts.push([X(t), Y(val(k, t))]);
+      s += `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+      pts.slice(0, -1).forEach(p => s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${c}"/>`);
+      if (t > .3) s += text(X(t) + 4, Y(val(k, t)) - 6, n, c, 12, 'start', 'font-weight="700"'); });
+    setG(host, s);
+    Q(host, 'out').innerHTML = `加熱 <b>${t.toFixed(1)}</b> 分鐘：${DATA[A][0]} 上升 ${val(A, t).toFixed(1)}℃、${DATA[B][0]} 上升 ${val(B, t).toFixed(1)}℃。` + (t >= 2.5 ? (mode === 'mass' ? '<br>兩條都是通過原點的直線；同樣時間，<b>水量多的上升較少</b>。要上升一樣多，100g 水約要 2 倍時間。' : '<br>同樣時間，<b>甘油上升得比水多</b>，而且差距愈來愈大：甘油的比熱比水小。') : '');
+  });
+};
+
+/* --- 熱平衡：熱水和冷水接觸 --- */
+SIMS.simEquil = host => {
+  let Th = 80, Tc = 20, mh = 1, mc = 1, run = false, last = null;
+  simBox(host, '熱平衡', '把熱水杯和冷水杯貼在一起（假設不和外界交換熱量），看溫度怎麼變、熱量往哪裡流。',
+    `<div class="ctl">${segBtns('m', [['1', '兩杯水一樣多'], ['3', '冷水是熱水的 3 倍']], '1')}<button class="btn primary" data-k="go">▶ 貼在一起</button><button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(440, 250)}<div class="out" data-k="out"></div>`);
+  bindSeg(host, 'm', v => { mc = +v; Th = 80; Tc = 20; run = false; });
+  Q(host, 'go').onclick = () => { run = true; }; Q(host, 'rs').onclick = () => { Th = 80; Tc = 20; run = false; };
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    if (run) { const q = (Th - Tc) * dt * .9; Th -= q / mh; Tc += q / mc; }
+    let s = '';
+    const cup = (x, w, T, n) => `<rect x="${x}" y="${190 - w}" width="110" height="${w}" fill="${tColor(T)}" fill-opacity=".75"/><path d="M${x},60 L${x},190 L${x + 110},190 L${x + 110},60" fill="none" stroke="#555" stroke-width="2.4"/>` + text(x + 55, 215, n, 'k', 14, 'middle', 'font-weight="700"') + text(x + 55, 238, T.toFixed(1) + '℃', 'r', 16, 'middle', 'font-weight="700"');
+    s += cup(60, 60, Th, '熱水') + cup(170, mc === 1 ? 60 : 125, Tc, mc === 1 ? '冷水' : '冷水（3 倍量）');
+    const gap = Th - Tc;
+    if (run && gap > .4) { const k = Math.min(1, gap / 60); for (let i = 0; i < 3; i++) { const yy = 120 + i * 22, off = (now * 40 + i * 13) % 26; s += arrow(140 + off * .4, yy, 186 + off * .4, yy, 'r', 2 + 2 * k); } s += text(170, 52, '熱量 →', 'r', 14, 'middle', 'font-weight="700"'); }
+    s += text(360, 90, '最後溫度', 'gr', 12) + text(360, 112, run && gap < .4 ? (Th.toFixed(1) + '℃') : '？', 'p', 18, 'middle', 'font-weight="700"');
+    setG(host, s);
+    Q(host, 'out').innerHTML = !run ? '按「貼在一起」開始。猜猜看：最後兩杯會是幾度？' : gap > .4 ? '熱量由<b>高溫的熱水</b>流向<b>低溫的冷水</b>：熱水降溫、冷水升溫。' : `兩杯溫度相同了（${Th.toFixed(1)}℃，介於 20～80℃ 之間），不再改變：<b>熱平衡</b>。熱水放出的熱量＝冷水吸收的熱量。${mc > 1 ? '冷水比較多，最後溫度比較接近冷水原本的溫度。' : ''}`;
+  });
+};
+
+/* --- 比熱比較：同熱量（同熱源同時間）加到不同物質 --- */
+SIMS.simHmst = host => {
+  const names = Object.keys(SH);
+  simBox(host, '同樣的熱量，誰升溫多？', '用同一個熱源，把同樣多的熱量給兩種物質（質量相同），比較上升的溫度。H ＝ m × S × ΔT。',
+    `<div class="ctl"><label>物質甲 <select data-k="a">${names.map(n => `<option ${n === '水' ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label>物質乙 <select data-k="b">${names.map(n => `<option ${n === '鐵' ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${rng(host, '質量', 'm', 50, 200, 50, 100, ' 公克')}${rng(host, '給的熱量', 'h', 100, 1000, 100, 500, ' 卡')}</div>${svgOpen(420, 240)}<div class="out" data-k="out"></div>`);
+  const draw = () => {
+    const a = Q(host, 'a').value, b = Q(host, 'b').value, m = +Q(host, 'm').value, H = +Q(host, 'h').value;
+    Q(host, 'mv').textContent = m + ' 公克'; Q(host, 'hv').textContent = H + ' 卡';
+    const da = H / (m * SH[a]), db = H / (m * SH[b]), mx = Math.max(da, db, 1);
+    let s = line(40, 200, 400, 200, 'k', 1.4);
+    [[a, da, 110, '#1565c0'], [b, db, 280, '#e07b00']].forEach(([n, d, x, c]) => { const h = d / mx * 160;
+      s += `<rect x="${x - 40}" y="${200 - h}" width="80" height="${h}" fill="${c}" rx="4"/>` + text(x, 194 - h, '上升 ' + round(d, 1) + '℃', c, 14, 'middle', 'font-weight="700"') + text(x, 222, `${n}（S＝${SH[n]}）`, 'k', 13); });
+    setG(host, s);
+    Q(host, 'out').innerHTML = `ΔT ＝ H ÷（m × S）。${a}：${H} ÷（${m} × ${SH[a]}）≈ <b>${round(da, 1)}℃</b>；${b}：${H} ÷（${m} × ${SH[b]}）≈ <b>${round(db, 1)}℃</b>。<br>${SH[a] === SH[b] ? '比熱一樣，上升溫度也一樣。' : `比熱${SH[a] > SH[b] ? '大' : '小'}的<b>${a}</b>升溫${SH[a] > SH[b] ? '少（難升難降）' : '多（易升易降）'}。`}`;
+  };
+  $$('select,input', host).forEach(e => e.oninput = draw); draw();
+};
+
+/* --- 熱脹冷縮：粒子大小不變，間距變大；氣體＞液體＞固體 --- */
+SIMS.simExpand = host => {
+  simBox(host, '熱脹冷縮的粒子模型', '提高溫度，看三種狀態的粒子。粒子本身有沒有變大？誰膨脹得最多？',
+    `<div class="ctl">${rng(host, '溫度', 't', 0, 100, 1, 20, '℃')}</div>${svgOpen(460, 250)}<div class="out" data-k="out"></div>`);
+  const K = [['固體', .0012], ['液體', .004], ['氣體', .012]];
+  loop(host, now => {
+    const T = +Q(host, 't').value; Q(host, 'tv').textContent = T + '℃';
+    let s = '';
+    K.forEach(([n, k], j) => {
+      const x0 = 12 + j * 152, sc = 1 + k * (T - 20), sp = (j === 2 ? 30 : 18) * sc, jig = j === 0 ? 1.2 : j === 1 ? 3 : 6, W = Math.min(140, 4 * sp + 18);
+      s += `<rect x="${x0 + (140 - W) / 2}" y="${40 + (140 - W) / 2}" width="${W}" height="${W}" fill="none" stroke="#9fb3c8" stroke-dasharray="${j === 0 ? '0' : '5 4'}" stroke-width="2"/>`;
+      for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) {
+        const cx = x0 + 70 + (a - 1.5) * sp + jig * Math.sin(now * (3 + a) + b * 1.7), cy = 110 + (b - 1.5) * sp + jig * Math.cos(now * (2.5 + b) + a);
+        s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${['#8d6e63', '#1e88e5', '#90a4ae'][j]}"/>`;
+      }
+      s += text(x0 + 70, 212, n, 'k', 15, 'middle', 'font-weight="700"') + text(x0 + 70, 234, `體積 × ${(sc ** 3).toFixed(3)}`, 'gr', 12);
+    });
+    setG(host, s);
+    Q(host, 'out').innerHTML = `粒子的<b>大小都沒變</b>，變的是<b>粒子之間的距離</b>。溫度改變時，體積變化：<b>氣體 ＞ 液體 ＞ 固體</b>。<small class="muted">（膨脹倍數為示意，已放大）</small>`;
+  });
+};
+
+/* --- 水在 4℃ 時體積最小、密度最大 --- */
+SIMS.simWater4 = host => {
+  simBox(host, '水的特例：4℃', '拉動溫度，看 1 公克純水的體積和密度。哪個溫度體積最小？',
+    `<div class="ctl">${rng(host, '水溫', 't', 0, 16, .5, 10, '℃')}</div>${svgOpen(440, 250)}<div class="out" data-k="out"></div>`);
+  const rho = T => 1 - 7.9e-6 * (T - 4) ** 2;
+  const draw = () => {
+    const T = +Q(host, 't').value; Q(host, 'tv').textContent = T + '℃';
+    const x0 = 60, y0 = 210, W = 340, X = t => x0 + t / 16 * W, Y = v => y0 - (v - .9998) / .0014 * 170;
+    let s = line(x0, y0, x0 + W + 6, y0, 'k', 1.4) + line(x0, y0, x0, 24, 'k', 1.4) + text(x0 + W, y0 + 36, '溫度（℃）', 'k', 12, 'end') + text(x0 + 4, 18, '體積（cm³）', 'k', 12, 'start');
+    [0, 4, 8, 12, 16].forEach(v => s += text(X(v), y0 + 15, v, 'gr', 11));
+    let d = ''; for (let t = 0; t <= 16; t += .25) d += (t ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(1 / rho(t)).toFixed(1);
+    s += `<path d="${d}" fill="none" stroke="#1565c0" stroke-width="3"/>` + line(X(4), y0, X(4), Y(1), 'gr', 1, 'stroke-dasharray="4 4"') + text(X(4), Y(1) + 16, '4℃ 最低點', 'gr', 12);
+    s += `<circle cx="${X(T).toFixed(1)}" cy="${Y(1 / rho(T)).toFixed(1)}" r="7" fill="#d32f2f"/>`;
+    setG(host, s);
+    Q(host, 'out').innerHTML = `${T}℃：體積約 <b>${(1 / rho(T)).toFixed(5)}</b> cm³、密度約 <b>${rho(T).toFixed(5)}</b> g/cm³。` + (T < 4 ? '<br>低於 4℃：溫度愈低，體積反而<b>愈大</b>（熱脹冷縮的例外）。' : T === 4 ? '<br>4℃：體積<b>最小</b>、密度<b>最大</b>。' : '<br>高於 4℃：和一般物質一樣，溫度愈高體積愈大。');
+  };
+  Q(host, 't').oninput = draw; draw();
+};
+
+/* --- 水的加熱曲線（三態變化） --- */
+SIMS.simPhase = host => {
+  let t = 0, dir = 0, last = null;
+  const TK = [0, 1, 3, 5, 9, 10.4], TT = [-20, 0, 0, 100, 100, 135];
+  const temp = x => { for (let i = 0; i < 5; i++) if (x <= TK[i + 1]) return TT[i] + (TT[i + 1] - TT[i]) * (x - TK[i]) / (TK[i + 1] - TK[i]); return 135; };
+  simBox(host, '水的三態變化', '按住「加熱」或「冷卻」，看溫度、狀態和曲線。注意：哪些時候一直在加熱，溫度卻不變？',
+    `<div class="ctl"><button class="btn primary" data-k="hot">🔥 加熱（吸熱）</button><button class="btn" data-k="cold">❄ 冷卻（放熱）</button><button class="btn" data-k="st">⏸ 停</button><button class="btn" data-k="rs">↺ 回到冰</button></div>${svgOpen(470, 270)}<div class="out" data-k="out"></div>`);
+  Q(host, 'hot').onclick = () => dir = 1; Q(host, 'cold').onclick = () => dir = -1; Q(host, 'st').onclick = () => dir = 0; Q(host, 'rs').onclick = () => { t = 0; dir = 0; };
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    t = Math.max(0, Math.min(10.4, t + dir * dt * .9)); if (t === 0 || t === 10.4) dir = 0;
+    const T = temp(t), melt = t < 1 ? 0 : t < 3 ? (t - 1) / 2 : 1, boil = t < 5 ? 0 : t < 9 ? (t - 5) / 4 : 1;
+    const st = t < 1 ? '固態（冰）' : t < 3 ? '固態＋液態共存（熔化／凝固中）' : t < 5 ? '液態（水）' : t < 9 ? '液態＋氣態共存（沸騰／凝結中）' : '氣態（水蒸氣）';
+    let s = `<path d="M20,70 L20,200 L140,200 L140,70" fill="none" stroke="#555" stroke-width="2.4"/>`;
+    const wl = (1 - boil) * (melt * 90);
+    if (wl > 1) s += `<rect x="22" y="${200 - wl}" width="116" height="${wl}" fill="#9fd0f6"/>`;
+    for (let i = 0; i < Math.round((1 - melt) * 6); i++) s += `<rect x="${30 + (i % 3) * 36}" y="${178 - Math.floor(i / 3) * 28 - (melt > 0 ? wl * .4 : 0)}" width="28" height="22" rx="4" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/>`;
+    if (t > 5) for (let i = 0; i < Math.round(boil * 14) + (t < 9 ? 3 : 0); i++) { const x = 30 + ((i * 37) % 100), y = 190 - wl - ((now * 40 + i * 23) % 120); if (y > 72) s += `<circle cx="${x}" cy="${y.toFixed(1)}" r="${t < 9 && y > 200 - wl ? 4 : 3}" fill="${y > 200 - wl ? '#ffffff' : '#cfd8dc'}" stroke="#90a4ae"/>`; }
+    s += text(80, 225, T.toFixed(0) + '℃', 'r', 20, 'middle', 'font-weight="700"');
+    const x0 = 190, y0 = 230, W = 260, X = v => x0 + v / 10.4 * W, Y = v => y0 - (v + 25) / 165 * 200;
+    s += line(x0, y0, x0 + W, y0, 'k', 1.4) + line(x0, y0, x0, 20, 'k', 1.4) + line(x0, Y(0), x0 + W, Y(0), 'gr', 1, 'stroke-dasharray="4 4"') + line(x0, Y(100), x0 + W, Y(100), 'gr', 1, 'stroke-dasharray="4 4"');
+    s += text(x0 - 4, Y(0) + 4, '0', 'k', 12, 'end') + text(x0 - 4, Y(100) + 4, '100', 'k', 12, 'end') + text(x0 + W, y0 + 18, '吸收的熱量（加熱時間）→', 'k', 11, 'end') + text(x0 + 4, 16, '溫度（℃）', 'k', 11, 'start');
+    let d = ''; for (let v = 0; v <= 10.4; v += .1) d += (v ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(temp(v)).toFixed(1);
+    s += `<path d="${d}" fill="none" stroke="#f3b3b3" stroke-width="3"/>`;
+    let d2 = ''; for (let v = 0; v <= t; v += .1) d2 += (v ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(temp(v)).toFixed(1);
+    if (d2) s += `<path d="${d2}" fill="none" stroke="#d32f2f" stroke-width="3.4"/>`;
+    s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(T).toFixed(1)}" r="6" fill="#d32f2f"/>`;
+    setG(host, s);
+    const flat = (t > 1 && t < 3) || (t > 5 && t < 9);
+    Q(host, 'out').innerHTML = `狀態：<b>${st}</b>。${flat ? `<br>${dir < 0 ? '一直放熱' : '一直吸熱'}，但溫度維持 <b>${T.toFixed(0)}℃</b>：熱量用來改變狀態。${t < 3 ? '這個溫度是熔點（＝凝固點）。' : '這個溫度是沸點（＝凝結點）。'}` : dir ? `<br>狀態不變，溫度${dir > 0 ? '上升' : '下降'}。` : ''}`;
+  });
+};
+
+/* --- 傳導：金屬棒與木棒，一端加熱 --- */
+SIMS.simConduct = host => {
+  const N = 28; let rods, run = false, last = null;
+  const D = { 銅: 60, 鐵: 18, 木頭: .6 }, SUB = 40;
+  const reset = () => { rods = { 銅: Array(N).fill(25), 鐵: Array(N).fill(25), 木頭: Array(N).fill(25) }; };
+  reset();
+  simBox(host, '熱的傳導', '三根一樣長的棒子，左端同時放在火上。熱沿著棒子一格一格傳過去，看哪一根傳得快。',
+    `<div class="ctl"><button class="btn primary" data-k="go">🔥 開始加熱</button><button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(460, 230)}<div class="out" data-k="out"></div>`);
+  Q(host, 'go').onclick = () => { run = !run; Q(host, 'go').textContent = run ? '⏸ 暫停' : '🔥 繼續加熱'; };
+  Q(host, 'rs').onclick = () => { reset(); run = false; Q(host, 'go').textContent = '🔥 開始加熱'; };
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    if (run) Object.keys(rods).forEach(k => { let r = rods[k]; for (let s = 0; s < SUB; s++) { r[0] = 100; const n = r.slice(); for (let i = 1; i < N; i++) { const L = r[i - 1], R = i < N - 1 ? r[i + 1] : r[i]; n[i] = r[i] + D[k] * dt / SUB * 2.2 * (L + R - 2 * r[i]) - .02 * dt / SUB * (r[i] - 25); } rods[k] = r = n; } });
+    let s = '';
+    Object.keys(rods).forEach((k, j) => { const y = 40 + j * 62, r = rods[k];
+      s += text(14, y + 16, k, 'k', 14, 'start', 'font-weight="700"');
+      r.forEach((T, i) => s += `<rect x="${70 + i * 13}" y="${y}" width="13" height="24" fill="${tColor(T)}"/>`);
+      s += `<rect x="70" y="${y}" width="${N * 13}" height="24" fill="none" stroke="#555" stroke-width="1.4"/>` + text(70 + N * 13 + 6, y + 16, r[N - 1].toFixed(0) + '℃', 'r', 13, 'start');
+      if (run) s += `<path d="M58,${y + 30} Q64,${y + 6 + 4 * Math.sin(now * 14 + j)} 70,${y + 30} Z" fill="#ff9800"/>`; });
+    s += text(70 + N * 6.5, 222, '← 加熱端　　　　　　　　另一端 →', 'gr', 12);
+    setG(host, s);
+    Q(host, 'out').innerHTML = '顏色愈紅愈熱。<b>銅</b>傳得最快、鐵次之，<b>木頭</b>幾乎傳不過去：金屬是熱的<b>良導體</b>，木頭是熱的<b>不良導體</b>。<small class="muted">（傳熱速度為示意）</small>';
+  });
+};
+
+/* --- 對流：試管底部加熱 vs 上方加熱 --- */
+SIMS.simConvect = host => {
+  let mode = 'bot', L, run = false, last = null, P = [];
+  const NL = 12, reset = () => { L = Array(NL).fill(25); P = Array.from({ length: 26 }, (_, i) => ({ ph: i / 26 * 6.283, r: .3 + .6 * ((i * 7) % 10) / 10 })); };
+  reset();
+  simBox(host, '熱的對流', '試管裡撒了碎色紙（小點）。比較加熱底部和加熱上方：哪裡的水會流動？哪一支整管都變熱？',
+    `<div class="ctl">${segBtns('m', [['bot', '加熱試管底部'], ['top', '加熱試管上方']], 'bot')}<button class="btn primary" data-k="go">🔥 加熱</button><button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(420, 320)}<div class="out" data-k="out"></div>`);
+  bindSeg(host, 'm', v => { mode = v; reset(); run = false; Q(host, 'go').textContent = '🔥 加熱'; });
+  Q(host, 'go').onclick = () => { run = !run; Q(host, 'go').textContent = run ? '⏸ 暫停' : '🔥 繼續'; };
+  Q(host, 'rs').onclick = () => { reset(); run = false; Q(host, 'go').textContent = '🔥 加熱'; };
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    const hi = mode === 'bot' ? 0 : 7;                        // 加熱的那一層（0 是最底層）
+    if (run) {
+      if (mode === 'bot') { const avg = L.reduce((a, b) => a + b, 0) / NL; const nv = Math.min(100, avg + dt * 6); L = L.map(() => nv); }
+      else { for (let i = hi; i < NL; i++) L[i] = Math.min(100, L[i] + dt * 14 * (i >= hi ? 1 : 0)); for (let i = 0; i < hi; i++) L[i] = Math.min(100, L[i] + dt * .25 * (L[hi] - L[i]) / 75); }
+    }
+    const x0 = 160, w = 70, yTop = 40, yBot = 260, lh = (yBot - yTop) / NL;
+    let s = '';
+    L.forEach((T, i) => s += `<rect x="${x0}" y="${(yBot - (i + 1) * lh).toFixed(1)}" width="${w}" height="${(lh + .5).toFixed(1)}" fill="${tColor(T)}" fill-opacity=".55"/>`);
+    s += `<path d="M${x0},${yTop - 10} L${x0},${yBot} Q${x0 + w / 2},${yBot + 26} ${x0 + w},${yBot} L${x0 + w},${yTop - 10}" fill="none" stroke="#555" stroke-width="2.4"/>`;
+    const y1 = mode === 'bot' ? yBot - 4 : yBot - (hi + .5) * lh, y2 = yTop + 6;            // 對流的範圍
+    P.forEach(p => { if (run) p.ph += dt * 1.6; const a = p.ph, cx = x0 + w / 2 + Math.cos(a) * (w / 2 - 8) * p.r, cy = (y1 + y2) / 2 + Math.sin(a) * (y1 - y2) / 2 * p.r;
+      const still = !run; s += `<circle cx="${(still ? x0 + 10 + (p.r * 50) : cx).toFixed(1)}" cy="${(still ? yTop + 2 + p.r * 6 : cy).toFixed(1)}" r="3" fill="#e65100"/>`; });
+    const fy = mode === 'bot' ? yBot + 18 : yBot - (hi + .5) * lh;
+    if (run) s += `<path d="M${mode === 'bot' ? x0 + w / 2 - 12 : x0 + w + 2},${mode === 'bot' ? fy + 26 : fy + 12} Q${mode === 'bot' ? x0 + w / 2 : x0 + w + 22 + 4 * Math.sin(now * 13)},${mode === 'bot' ? fy - 4 + 4 * Math.sin(now * 13) : fy} ${mode === 'bot' ? x0 + w / 2 + 12 : x0 + w + 2},${mode === 'bot' ? fy + 26 : fy - 12} Z" fill="#ff9800"/>`;
+    s += text(x0 - 10, yTop + 10, '上 ' + L[NL - 1].toFixed(0) + '℃', 'r', 13, 'end') + text(x0 - 10, yBot - 4, '底 ' + L[0].toFixed(0) + '℃', 'b', 13, 'end');
+    if (L[NL - 1] >= 99.5) s += text(x0 + w / 2, 24, '上方的水沸騰了！', 'r', 14, 'middle', 'font-weight="700"');
+    setG(host, s);
+    Q(host, 'out').innerHTML = !run && L[NL - 1] < 26 ? '加熱前，碎色紙浮在水面。' : mode === 'bot' ? '底部的水受熱、密度變小而<b>上升</b>，上方較冷的水<b>下沉</b>補位：整管水都在對流，<b>幾乎同時</b>變熱、沸騰（比較慢才沸騰）。' : '只有加熱處<b>以上</b>的水在對流，上方水量少很快就沸騰；熱水不會往下跑，所以<b>底部幾乎不熱</b>。';
+  });
+};
+
+/* --- 輻射：黑布與白布包住溫度計 --- */
+SIMS.simRadiate = host => {
+  let mode = 'hot', Tb = 25, Tw = 25, run = false, last = null;
+  simBox(host, '熱的輻射', '兩支溫度計，一支包黑布、一支包白布，放在中央熱源（或冰塊）兩側相同距離。哪一支溫度變得快？',
+    `<div class="ctl">${segBtns('m', [['hot', '中間放酒精燈'], ['ice', '中間放一大盆冰塊']], 'hot')}<button class="btn primary" data-k="go">▶ 開始</button><button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(440, 260)}<div class="out" data-k="out"></div>`);
+  bindSeg(host, 'm', v => { mode = v; Tb = Tw = 25; run = false; });
+  Q(host, 'go').onclick = () => { run = true; }; Q(host, 'rs').onclick = () => { Tb = Tw = 25; run = false; };
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    const src = mode === 'hot' ? 70 : 0;
+    if (run) { Tb += (src - Tb) * dt * .09; Tw += (src - Tw) * dt * .035; }
+    let s = '';
+    const th = (x, T, cloth) => `<rect x="${x - 6}" y="40" width="12" height="160" rx="6" fill="#fff" stroke="#555"/><rect x="${x - 3}" y="${(190 - (T + 10) * 1.6).toFixed(1)}" width="6" height="${((T + 10) * 1.6).toFixed(1)}" fill="#e0525a"/><rect x="${x - 16}" y="180" width="32" height="40" rx="8" fill="${cloth}" stroke="#555"/>` + text(x, 242, T.toFixed(1) + '℃', 'r', 15, 'middle', 'font-weight="700"');
+    s += th(70, Tb, '#222') + th(370, Tw, '#fafafa') + text(70, 30, '黑布', 'k', 14, 'middle', 'font-weight="700"') + text(370, 30, '白布', 'k', 14, 'middle', 'font-weight="700"');
+    if (mode === 'hot') s += `<rect x="200" y="175" width="40" height="45" rx="6" fill="#90caf9" stroke="#555"/><path d="M210,175 Q220,${135 + 5 * Math.sin(now * 13)} 230,175 Z" fill="#ff9800"/>`;
+    else s += `<rect x="185" y="170" width="70" height="50" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/>` + text(220, 200, '冰塊', 'b', 14);
+    if (run) for (let i = 0; i < 3; i++) { const off = (now * 50 + i * 30) % 90; const dirH = mode === 'hot';
+      const xl = dirH ? 190 - off : 100 + off, xr = dirH ? 250 + off : 340 - off; const y = 140 + i * 18;
+      s += `<path d="M${xl},${y} q4,-6 8,0 t8,0" fill="none" stroke="${dirH ? '#e07b00' : '#7a9cc6'}" stroke-width="2"/><path d="M${xr},${y} q4,-6 8,0 t8,0" fill="none" stroke="${dirH ? '#e07b00' : '#7a9cc6'}" stroke-width="2"/>`; }
+    setG(host, s);
+    Q(host, 'out').innerHTML = !run ? '按「開始」。熱經由<b>輻射</b>傳到溫度計，不需要介質。' : mode === 'hot' ? '包<b>黑布</b>的升溫比較快：深色物體<b>容易吸收</b>輻射。' : '包<b>黑布</b>的溫度下降也較快：深色物體也<b>容易放出</b>輻射。淺色的白布吸收、放出都比較慢。';
+  });
+};
+
+/* ---- e_sims6.js ---- */
+/* ===== 互動模擬：第 6 章 物質的基本結構 ===== */
+const PT20 = [ // [符號, 中文, 週期, 族, 類別(m 金屬／n 非金屬／s 類金屬), 常溫狀態, 質量數]
+  ['H', '氫', 1, 1, 'n', '氣', 1], ['He', '氦', 1, 18, 'n', '氣', 4], ['Li', '鋰', 2, 1, 'm', '固', 7], ['Be', '鈹', 2, 2, 'm', '固', 9], ['B', '硼', 2, 13, 's', '固', 11], ['C', '碳', 2, 14, 'n', '固', 12],
+  ['N', '氮', 2, 15, 'n', '氣', 14], ['O', '氧', 2, 16, 'n', '氣', 16], ['F', '氟', 2, 17, 'n', '氣', 19], ['Ne', '氖', 2, 18, 'n', '氣', 20], ['Na', '鈉', 3, 1, 'm', '固', 23], ['Mg', '鎂', 3, 2, 'm', '固', 24],
+  ['Al', '鋁', 3, 13, 'm', '固', 27], ['Si', '矽', 3, 14, 's', '固', 28], ['P', '磷', 3, 15, 'n', '固', 31], ['S', '硫', 3, 16, 'n', '固', 32], ['Cl', '氯', 3, 17, 'n', '氣', 35], ['Ar', '氬', 3, 18, 'n', '氣', 40],
+  ['K', '鉀', 4, 1, 'm', '固', 39], ['Ca', '鈣', 4, 2, 'm', '固', 40],
+];
+const GNAME = { 1: '鹼金屬（第 1 族，氫除外）', 2: '鹼土金屬（第 2 族）', 17: '鹵素（第 17 族）', 18: '鈍氣（第 18 族）' };
+
+/* --- 拉塞福的金箔實驗 --- */
+SIMS.simGold = host => {
+  let mode = 'real', P = [], last = null, hit = 0, back = 0, n = 0;
+  simBox(host, '拉塞福的金箔實驗', '帶正電的粒子射向很薄的金箔。先看「如果原子像湯姆森的模型」會怎樣，再看「實際的結果」。',
+    `<div class="ctl">${segBtns('m', [['thom', '如果是湯姆森模型'], ['real', '實際的結果']], 'real')}<button class="btn" data-k="rs">↺ 重來</button></div>${svgOpen(460, 260)}<div class="out" data-k="out"></div>`);
+  bindSeg(host, 'm', v => { mode = v; P = []; n = back = hit = 0; }); Q(host, 'rs').onclick = () => { P = []; n = back = hit = 0; };
+  const NUC = [70, 130, 190].map(y => ({ x: 250, y }));
+  loop(host, now => {
+    const dt = last == null ? 0 : Math.min(.05, now - last); last = now;
+    if (Math.random() < dt * 9) { P.push({ x: 10, y: 30 + Math.random() * 200, vx: 170, vy: 0, done: false }); n++; }
+    P.forEach(p => {
+      if (mode === 'real' && !p.done && p.x > 236 && p.x < 254) { const nu = NUC.reduce((a, b) => Math.abs(b.y - p.y) < Math.abs(a.y - p.y) ? b : a), d = p.y - nu.y;
+        if (Math.abs(d) < 4) { p.vx = -150; p.vy = d * 8; back++; p.done = true; } else if (Math.abs(d) < 14) { p.vy = 1600 / d; p.vx = 150; hit++; p.done = true; } }
+      p.x += p.vx * dt; p.y += p.vy * dt; });
+    P = P.filter(p => p.x > -10 && p.x < 470 && p.y > -10 && p.y < 270);
+    let s = `<rect x="240" y="20" width="20" height="220" fill="#ffd54f" fill-opacity=".35" stroke="#f9a825"/>` + text(250, 254, '金箔', 'o', 13);
+    if (mode === 'thom') for (let i = 0; i < 4; i++) s += `<circle cx="250" cy="${45 + i * 57}" r="26" fill="#ffccbc" fill-opacity=".6" stroke="#e57373"/>`;
+    else NUC.forEach(q => s += `<circle cx="${q.x}" cy="${q.y}" r="4" fill="#d32f2f"/>`);
+    P.forEach(p => s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="#1565c0"/>`);
+    s += text(30, 18, '帶正電的粒子 →', 'b', 12, 'start');
+    setG(host, s);
+    Q(host, 'out').innerHTML = mode === 'thom' ? '如果正電均勻散開（湯姆森模型），粒子應該<b>全部直直穿過</b>，不會被彈回。' : `射出 ${n} 個：大部分直直穿過，有 ${hit} 個偏轉、<b>${back} 個被彈回</b>。<br>大部分穿過 → 原子裡<b>大多是空的</b>；少數彈回 → 中心有<b>體積很小、質量很大、帶正電</b>的原子核。<small class="muted">（原子核畫得比實際大很多）</small>`;
+  });
+};
+
+/* --- 組一個原子：質子、中子、電子 --- */
+SIMS.simAtom = host => {
+  simBox(host, '組一個原子', '調整質子數和中子數（原子是電中性，電子數會跟著質子數）。看看它是什麼元素、質量數是多少。',
+    `<div class="ctl">${rng(host, '質子', 'p', 1, 20, 1, 3, ' 個')}${rng(host, '中子', 'n', 0, 22, 1, 4, ' 個')}</div><div class="row" style="align-items:center;gap:14px"><div data-k="pic" style="flex:0 0 auto"></div><div data-k="info" style="flex:1;min-width:200px"></div></div>`);
+  const draw = () => {
+    const p = +Q(host, 'p').value, n = +Q(host, 'n').value, el = PT20[p - 1], A = p + n;
+    Q(host, 'pv').textContent = p + ' 個'; Q(host, 'nv').textContent = n + ' 個';
+    Q(host, 'pic').innerHTML = atomSvg(p, n, p, { w: 230, h: 210 });
+    const common = A === el[6];
+    Q(host, 'info').innerHTML = `<p style="font-size:1.25em;margin:0 0 6px"><b>${el[1]}（${el[0]}）</b>　${nuclide(el[0], p, A)}</p>
+      <p>質子數＝原子序＝<b>${p}</b><br>電子數＝質子數＝<b>${p}</b>（電中性）<br>質量數＝質子數＋中子數＝${p}＋${n}＝<b>${A}</b></p>
+      <p class="muted">${common ? '這是這種元素最常見的原子。' : `質子數一樣是 ${p}，所以還是「${el[1]}」；只是中子數不同，質量數變成 ${A}（若真的存在，就和常見的${el[1]}原子互為<b>同位素</b>）。`}</p>
+      <p class="muted"><span style="color:#e53935">●</span> 質子（＋）　<span style="color:#9aa5b1">●</span> 中子（不帶電）　<span style="color:#1e63c4">●</span> 電子（－）　圖未依實際比例</p>`;
+  };
+  $$('input', host).forEach(e => e.oninput = draw); draw();
+};
+
+/* --- 互動週期表（前 20 個元素） --- */
+SIMS.simPT = host => {
+  let hl = '', sel = 'Na';
+  simBox(host, '互動週期表（前 20 個元素）', '點元素看資料；按上方按鈕看「金屬／非金屬」或特定的族。橫列是週期、縱行是族。',
+    `<div class="ctl">${segBtns('h', [['', '一般'], ['mn', '金屬／非金屬'], ['1', '第1族'], ['2', '第2族'], ['17', '第17族'], ['18', '第18族']], '')}</div><div data-k="tb"></div><div class="out" data-k="out"></div>`);
+  const col = g => g <= 2 ? g : g - 10;          // 3～12 族先省略
+  const draw = () => {
+    const cw = Math.max(32, Math.min(44, Math.floor(((host.clientWidth || 400) - 70) / 8)));
+    let h = `<div style="display:grid;grid-template-columns:28px repeat(8,${cw}px);gap:3px;font-size:${cw < 40 ? 11 : 13}px">`;
+    h += '<div></div>' + [1, 2, 13, 14, 15, 16, 17, 18].map(g => `<div style="text-align:center;color:#8a97a6">${g}</div>`).join('');
+    for (let p = 1; p <= 4; p++) {
+      h += `<div style="color:#8a97a6;align-self:center">${p}</div>`;
+      for (let c = 1; c <= 8; c++) {
+        const e = PT20.find(x => x[2] === p && col(x[3]) === c);
+        if (!e) { h += '<div></div>'; continue; }
+        let bg = '#f3f6fa';
+        if (hl === 'mn') bg = e[4] === 'm' ? '#cfe3ff' : e[4] === 's' ? '#e8f5e9' : '#ffe0cc';
+        else if (hl && +hl === e[3]) bg = '#ffe08a';
+        h += `<button data-e="${e[0]}" style="height:${cw}px;border:2px solid ${sel === e[0] ? '#d32f2f' : '#9fb3c8'};border-radius:6px;background:${bg};cursor:pointer;line-height:1.05;padding:0"><small style="color:#8a97a6">${PT20.indexOf(e) + 1}</small><br><b>${e[0]}</b><br><small>${e[1]}</small></button>`;
+      }
+    }
+    h += '</div><p class="muted" style="margin:6px 0 0">（3～12 族在第 4 週期之後才出現，這裡省略）' + (hl === 'mn' ? '　藍＝金屬、橘＝非金屬、綠＝類金屬' : '') + '</p>';
+    Q(host, 'tb').innerHTML = h;
+    $$('[data-e]', host).forEach(b => b.onclick = () => { sel = b.dataset.e; draw(); });
+    const e = PT20.find(x => x[0] === sel), Z = PT20.indexOf(e) + 1;
+    Q(host, 'out').innerHTML = `<b>${e[1]}（${e[0]}）</b>：原子序 ${Z}、第 ${e[2]} 週期、第 ${e[3]} 族、${e[4] === 'm' ? '金屬' : e[4] === 's' ? '類金屬' : '非金屬'}、常溫${e[5]}態。` + (GNAME[e[3]] && e[0] !== 'H' ? `屬於<b>${GNAME[e[3]]}</b>。` : e[0] === 'H' ? '氫在第 1 族，但不是鹼金屬。' : '') +
+      (hl && hl !== 'mn' ? `<br>第 ${hl} 族（${GNAME[hl]}）：${{ 1: '活潑、質軟、熔點低，和水劇烈反應，保存在礦物油中。', 2: '常以化合物存在於地殼；鎂、鈣、鋇的氯化物遇碳酸鈉會產生白色沉澱。', 17: '最活潑的非金屬，有毒，狀態和顏色多變。', 18: '化學性質很穩定，很難和其他物質反應。' }[hl]}` : '');
+  };
+  bindSeg(host, 'h', v => { hl = v; draw(); }); draw();
+};
+
+/* --- 分子模型與化學式 --- */
+SIMS.simMol = host => {
+  const L = [
+    ['He', '氦氣', [['He']], '單獨一個原子就很穩定（鈍氣），化學式直接寫元素符號。'],
+    ['O2', '氧氣', [['O', 'O']], '一個氧分子由 2 個氧原子組成，寫成 O₂。'],
+    ['O3', '臭氧', [['O', 'O', 'O']], '一個臭氧分子由 3 個氧原子組成，寫成 O₃。和氧氣一樣只有氧原子，也是元素。'],
+    ['H2O', '水', [['H', 'O', 'H']], '一個水分子有 2 個氫原子、1 個氧原子，寫成 H₂O（1 省略）。'],
+    ['2H2O', '2 個水分子', [['H', 'O', 'H'], ['H', 'O', 'H']], '前面的 2 表示有 2 個水分子；共 4 個氫原子、2 個氧原子。'],
+    ['CO2', '二氧化碳', [['O', 'C', 'O']], '1 個碳原子、2 個氧原子；含氧化合物，氧寫在後面。'],
+    ['NaCl', '氯化鈉', 'grid', '鈉和氯以 1：1 的比例大量堆疊，以最簡比寫成 NaCl；金屬（鈉）寫前面。'],
+    ['K', '鉀', 'metal', '金屬由大量同種原子堆疊而成，化學式直接寫元素符號 K。'],
+  ];
+  let i = 3;
+  simBox(host, '分子模型與化學式', '點一個物質，看它的粒子模型和化學式。數數看有幾個原子、幾種原子。',
+    `<div class="ctl"><span class="seg" data-k="s">${L.map((x, k) => `<button data-i="${k}" class="${k === i ? 'on' : ''}">${sub(x[0])}</button>`).join('')}</span></div>${svgOpen(420, 170)}<div class="out" data-k="out"></div>`);
+  const draw = () => {
+    const [f, n, m, why] = L[i]; let s = '';
+    if (m === 'grid' || m === 'metal') { for (let a = 0; a < 7; a++) for (let b = 0; b < 4; b++) s += atomBall(100 + a * 30, 30 + b * 30, m === 'metal' ? 'K' : (a + b) % 2 ? 'Cl' : 'Na'); }
+    else m.forEach((mm, k) => s += molSvg(mm, 210 + (k - (m.length - 1) / 2) * 90, 80));
+    s += text(210, 160, n, 'k', 15, 'middle', 'font-weight="700"');
+    setG(host, s);
+    Q(host, 'out').innerHTML = `<b>${n}：${sub(f)}</b>　${why}<br><small class="muted">顏色：<span style="color:#e53935">●</span>氧 ○氫 <span style="color:#424242">●</span>碳 <span style="color:#f6c343">●</span>氦 <span style="color:#8e44ad">●</span>鈉 <span style="color:#43a047">●</span>氯 <span style="color:#9c7bd8">●</span>鉀</small>`;
+  };
+  $$('[data-k="s"] button', host).forEach(b => b.onclick = () => { i = +b.dataset.i; $$('[data-k="s"] button', host).forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  draw();
+};
+
+/* ---- z_app.js ---- */
+/* ===== 應用主程式：身分、紀錄回傳、首頁、檢核、複習、路由 ===== */
+/* 任務依課本小節順序排列；sort 為穩定排序，同小節維持定義順序 */
+TASKS.sort((x, y) => SECS.findIndex(c => c.id === x.sec) - SECS.findIndex(c => c.id === y.sec));
+const SELF = ['我覺得我會', '不太確定', '我覺得還不會'];
+const ident = () => store.get('ident', null);
+const who = () => { const m = ident(); return m ? m.cls + '-' + m.seat : 'anon'; };
+const TS = { get: id => store.get('t:' + who() + ':' + id, {}), set: (id, v) => store.set('t:' + who() + ':' + id, v) };
+const passedN = () => TASKS.filter(t => TS.get(t.id).passed).length;
+const secName = id => SECS.find(s => s.id === id).name;
+const go = h => { location.hash = h; };
+
+/* ---------- 紀錄回傳（Google 試算表，離線時先存起來） ---------- */
+let flushTimer = null, flushing = false;
+function sendRecord(rec, now = false) {
+  const me = ident(); if (!me) return;
+  rec = { exam: EXAM, time: new Date().toISOString(), rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), cls: me.cls, seat: me.seat, ...rec };
+  let q = store.get('outbox', []);
+  if (rec.kind === 'prog') q = q.filter(r => !(r.kind === 'prog' && r.task === rec.task && r.cls === rec.cls && r.seat === rec.seat));
+  q.push(rec); store.set('outbox', q);
+  if (now) flushOutbox(); else if (!flushTimer) flushTimer = setTimeout(flushOutbox, 20000);
+}
+async function flushOutbox(keepalive = false) {
+  clearTimeout(flushTimer); flushTimer = null;
+  if (!SHEET_URL || flushing || FILE_MODE) return;
+  const q = store.get('outbox', []); if (!q.length) return;
+  flushing = true;
+  try {
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(q) });
+    const sent = new Set(q.map(r => r.rid));
+    store.set('outbox', store.get('outbox', []).filter(r => !sent.has(r.rid)));
+  } catch (e) { /* 離線時下次再送 */ }
+  flushing = false;
+}
+window.addEventListener('online', () => flushOutbox());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushOutbox(true); });
+
+/* ---------- 共用元件 ---------- */
+function statusOf(t) {
+  const s = TS.get(t.id);
+  if (s.passed) return { cls: 'ok', txt: '✅ 通過', done: true };
+  if ((s.miss || 0) >= 2) return { cls: 'hint', txt: '💡 建議先複習', hint: true };
+  if (s.n) return { cls: 'go', txt: `連對 ${s.streak || 0}/${PASS}` };
+  return { cls: 'no', txt: '⬜ 未開始' };
+}
+function identCard() {
+  const me = ident();
+  let old = null; try { old = JSON.parse(localStorage.getItem('nat2e2:ident')) || JSON.parse(localStorage.getItem('nat2a:ident')); } catch (e) { }
+  if (me) return `<div class="card ident">👤 <b>${me.cls} 班 ${me.seat} 號</b>　<button class="btn" id="idEdit">修改</button></div>`;
+  return `<div class="card ident"><b>開始前，先輸入你的班級和座號（作答紀錄會依此記錄）：</b>
+    <div class="row"><input class="in" id="idCls" placeholder="班級，如 801" inputmode="numeric" maxlength="3" value="${old ? old.cls : ''}"><input class="in" id="idSeat" placeholder="座號" inputmode="numeric" maxlength="2" value="${old ? old.seat : ''}"><button class="btn primary" id="idSave">確定</button></div><div class="muted" id="idFb"></div></div>`;
+}
+function bindIdent(rerender) {
+  $('#idSave')?.addEventListener('click', () => {
+    const c = $('#idCls').value.trim(), s = $('#idSeat').value.trim();
+    if (!/^\d{3}$/.test(c) || !/^\d{1,2}$/.test(s) || Number(s) < 1) { $('#idFb').style.color = '#c62828'; $('#idFb').textContent = '班級請輸入 3 位數字（例如 801），座號輸入 1～2 位數字。'; return; }
+    store.set('ident', { cls: c, seat: String(Number(s)) }); rerender();
+  });
+  $('#idEdit')?.addEventListener('click', () => { if (confirm('要修改班級座號嗎？（每個班級座號的進度分開記錄，改回來原本的進度還在）')) { store.set('ident', null); rerender(); } });
+}
+function offlineNote() {
+  const n = store.get('outbox', []).length;
+  let h = '';
+  if (FILE_MODE && SHEET_URL) h += `<div class="warn-box">⚠ <b>你現在是直接打開檔案</b>，作答紀錄<b>不會</b>送給老師。請改用老師給的網址或 QR code 進入。</div>`;
+  if (n && SHEET_URL && !FILE_MODE) h += `<p class="muted">⏳ 有 ${n} 筆紀錄等待上傳（連上網路後會自動送出）</p>`;
+  return h;
+}
+function updateTop() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const on = h.startsWith('review') || h.startsWith('r/') ? 'review' : h.startsWith('check') || h.startsWith('t/') ? 'check' : 'home';
+  $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.k === on));
+  const me = ident(); $('#me').textContent = me ? `${me.cls}-${me.seat}` : '尚未輸入身分';
+  const p = passedN(); $('#pbar').style.width = (p / TASKS.length * 100) + '%'; $('#ptxt').textContent = `${p}/${TASKS.length}`;
+}
+
+/* ---------- 首頁 ---------- */
+function viewHome() {
+  const p = passedN();
+  let h = `<h2>第 5、6 章 段考複習</h2><p class="muted">溫度與熱、物質的基本結構。先<b>檢核</b>看自己哪裡會、哪裡不會；不會的，回<b>複習</b>補起來，再繼續做題。</p>`;
+  h += offlineNote() + identCard();
+  h += `<div class="hero"><a class="h1" href="#/check"><b>🎯 檢核</b><span>${TASKS.length} 個概念，每個概念<b>連續答對 ${PASS} 題</b>才算通過。題目每次都不一樣。</span></a>
+    <a class="h2" href="#/review"><b>📖 複習</b><span>每個概念一張複習卡，附互動模擬。沒上到課也能自己讀懂。</span></a></div>`;
+  h += `<div class="card"><div class="prog-big"><div class="num">${p}<small> / ${TASKS.length}</small></div><div class="grow"><div class="pbar" style="height:12px;border-radius:99px;overflow:hidden"><i style="width:${p / TASKS.length * 100}%;height:100%;display:block;background:linear-gradient(90deg,var(--c3),var(--good))"></i></div>
+    <p class="muted" style="margin:6px 0 0">第 5 章 ${TASKS.filter(t => t.ch === 5 && TS.get(t.id).passed).length}/${TASKS.filter(t => t.ch === 5).length}　｜　第 6 章 ${TASKS.filter(t => t.ch === 6 && TS.get(t.id).passed).length}/${TASKS.filter(t => t.ch === 6).length}</p></div></div></div>`;
+  h += `<p style="margin:10px 0"><a class="btn primary" href="#/r/${TASKS[0].id}">🚀 不知道從哪裡開始？從第一張複習卡 ${TASKS[0].id} 開始</a></p>`;
+  h += `<h3>怎麼使用？</h3><div class="steps"><div><b>① 檢核</b>挑一個概念開始做題。作答前先自評「我會不會」。</div><div><b>② 連對 3 題</b>連續答對 ${PASS} 題才通過；答錯就重新累計。</div><div><b>③ 卡住就複習</b>答錯時按「看複習卡」，讀完再回來。</div><div><b>④ 全部通過</b>${TASKS.length} 個概念都通過，段考前就穩了！</div></div>`;
+  $('#view').innerHTML = h; bindIdent(route);
+}
+
+/* ---------- 檢核總覽 ---------- */
+function viewBoard() {
+  const p = passedN();
+  let h = `<h2>🎯 檢核</h2>` + offlineNote() + identCard();
+  h += `<div class="card"><div class="prog-big"><div class="num">${p}<small> / ${TASKS.length}</small></div><div class="grow"><div class="pbar" style="height:12px;border-radius:99px;overflow:hidden"><i style="width:${p / TASKS.length * 100}%;height:100%;display:block;background:linear-gradient(90deg,var(--c3),var(--good))"></i></div>
+    <p class="muted" style="margin:6px 0 0">每個任務<b>連續答對 ${PASS} 題</b>就通過。答錯會重新累計；卡住了，每個任務旁邊都有「📖 複習」。</p></div></div></div>`;
+  CHS.map(c => c.ch).forEach(ch => {
+    h += `<div class="ch-h c${ch === 5 ? 3 : 4}">第 ${ch} 章　${CHS.find(c => c.ch === ch).name}</div>`;
+    SECS.filter(s => s.ch === ch).forEach(sec => {
+      const ts = TASKS.filter(t => t.sec === sec.id), pn = ts.filter(t => TS.get(t.id).passed).length;
+      h += `<div class="sec-h"><h3>${sec.name}</h3><span class="sp">${pn}/${ts.length} 通過</span></div><div class="tl">`;
+      ts.forEach(t => {
+        const st = statusOf(t);
+        h += `<div class="tk ${ch === 6 ? 'c4' : ''} ${st.done ? 'done' : ''}"><div class="tt"><span class="chip ${ch === 6 ? 'c4' : ''}">${t.id}</span><span class="st ${st.cls}">${st.txt}</span></div>
+          <h4>我能${t.can}</h4><div class="codes">學習內容 ${t.lc}</div>
+          <div class="tl2"><a class="btn primary" style="padding:3px 14px;color:#fff;border:none" href="#/t/${t.id}">做題</a><a href="#/r/${t.id}">📖 複習</a></div></div>`;
+      });
+      h += `</div>`;
+    });
+  });
+  $('#view').innerHTML = h; bindIdent(route);
+}
+
+/* ---------- 作答 ---------- */
+const HIST = {};      // 每個任務最近出過的題（只在這次開啟頁面期間記，避免連續重複、靠背答案過關）
+function freshQ(t) {
+  const h = HIST[t.id] || (HIST[t.id] = []);
+  let q, sig;
+  for (let k = 0; k < 80; k++) {
+    q = t.gen(); sig = strip(q.stem) + '|' + (q.svg ? String(q.svg).length : 0) + '|' + (q.ans != null ? q.ans : q.opts ? strip(q.opts[q.a]) : '');
+    const w = k < 40 ? 6 : k < 65 ? 3 : 1;           // 先避開最近 6 題；題庫太小再放寬
+    if (!h.slice(0, w).includes(sig)) break;
+  }
+  h.unshift(sig); h.length = Math.min(h.length, 8);
+  return q;
+}
+function viewTask(id) {
+  const t = TASK[id], host = $('#view');
+  if (!t) return go('#/check');
+  if (!ident()) { go('#/check'); setTimeout(() => { alert('請先輸入班級和座號，再開始做題。'); const e = $('#idCls'); if (e) e.focus(); }, 50); return; }
+  const s = TS.get(id);
+  const head = `<div class="page-head"><span class="chip ${t.ch === 6 ? 'c4' : ''}">${t.id}｜${secName(t.sec)}<span class="lc">｜學習內容 ${t.lc}</span></span><h2>我能${t.can}</h2></div>`;
+  if (s.self == null) {
+    host.innerHTML = head + `<div class="card"><h3>開始之前，先問問自己：</h3><p>對於「${t.can}」，你覺得自己——</p><div class="row">${SELF.map((x, i) => `<button class="btn ${i ? '' : 'primary'}" data-self="${i}">${x}</button>`).join('')}</div>
+      <p class="muted">這只是讓你之後比較：自己的感覺和實際表現一不一樣。想先讀一下？<a href="#/r/${id}?from=${id}">📖 看複習卡</a></p></div>`;
+    $$('[data-self]', host).forEach(b => b.onclick = () => { TS.set(id, { ...s, self: +b.dataset.self, streak: 0, n: 0, miss: 0 }); viewTask(id); });
+    return;
+  }
+  const q = freshQ(t); window.__q = q;
+  let h = head + `<div class="streak">${Array.from({ length: PASS }, (_, i) => `<i class="${i < (s.streak || 0) ? 'on' : ''}"></i>`).join('')}<span>連續答對 ${s.streak || 0} / ${PASS}${s.passed ? '　（已通過，現在是加練）' : '<small class="muted">　答錯就歸零、重新算</small>'}</span></div>`;
+  if (!s.passed && (s.miss || 0) >= 2) h += `<div class="rv-box">💡 你連續答錯 ${s.miss} 題了。先去看一下複習卡（約 3～5 分鐘），再回來做題，連對的進度會保留。<div class="row"><a class="btn warn" href="#/r/${id}?from=${id}">📖 先去看複習卡</a></div></div>`;
+  h += `<div class="card"><p class="q-stem">${q.stem}</p>${q.svg ? `<div class="svgbox">${q.svg}</div>` : ''}`;
+  if (q.type === 'num') h += `<div class="row"><input class="in wide" id="tAns" autocomplete="off" inputmode="decimal" placeholder="輸入答案">${q.unit ? `<span>${q.unit}</span>` : ''}<button class="btn primary" id="tGo">送出</button></div>${q.hint ? `<p class="muted">${q.hint}</p>` : ''}`;
+  else {
+    const order = q.fixed ? q.opts.map((_, i) => i) : shuffle(q.opts.map((_, i) => i));
+    h += `<p class="step">${q.type === 'tt' ? '① 答案：<small class="muted">（這題要選「答案」和「理由」兩個，都對才算對）</small>' : ''}</p><div class="q-opts" id="tO">${order.map(i => `<button class="q-opt" data-i="${i}">${q.opts[i]}</button>`).join('')}</div>`;
+    if (q.type === 'tt') { const ro = shuffle(q.ropts.map((_, i) => i)); h += `<p class="step">② 理由：</p><div class="q-opts" id="tR">${ro.map(i => `<button class="q-opt" data-i="${i}">${q.ropts[i]}</button>`).join('')}</div>`; }
+  }
+  h += `<div class="fb" id="tFb" hidden></div>${q.type === 'num' ? '' : `<div class="row" id="tGoRow"><button class="btn primary" id="tGo" disabled>送出</button></div>`}</div><div class="row"><a class="btn" href="#/check">← 回檢核總覽</a><a class="btn" href="#/r/${id}?from=${id}">📖 卡住了？看複習卡</a></div>`;
+  host.innerHTML = h;
+
+  let pa = null, pr = null;
+  const ready = () => { $('#tGo').disabled = pa == null || (q.type === 'tt' && pr == null); };
+  $$('#tO .q-opt', host).forEach(b => b.onclick = () => { $$('#tO .q-opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pa = +b.dataset.i; ready(); });
+  $$('#tR .q-opt', host).forEach(b => b.onclick = () => { $$('#tR .q-opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pr = +b.dataset.i; ready(); });
+  const inp = $('#tAns'); if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') $('#tGo').click(); }; }
+  $('#tGo').onclick = () => {
+    let ok, why = '';
+    if (q.type === 'num') {
+      const v = inp.value; if (!v.trim()) return;
+      if (isNaN(parseNum(v))) { const fb = $('#tFb'); fb.hidden = false; fb.className = 'fb no'; fb.innerHTML = '<b>請輸入數字</b>　只能輸入數字（可以有小數點）。這次不算答錯，改好再送出。'; inp.focus(); return; }
+      ok = near(parseNum(v), q.ans, 1e-4, 1e-9);
+    } else {
+      ok = pa === q.a && (q.type !== 'tt' || pr === q.ra);
+      const mark = (sel, right, got) => $$(sel).forEach(b => {
+        const i = +b.dataset.i; b.disabled = true; b.classList.remove('sel');
+        if (i === right) { b.classList.add('is-right'); b.insertAdjacentHTML('beforeend', `<span class="mk ok">${got === right ? '你選的・' : ''}正確 ✓</span>`); }
+        else if (i === got) { b.classList.add('is-wrong'); b.insertAdjacentHTML('beforeend', '<span class="mk no">你選的 ✗</span>'); }
+      });
+      mark('#tO .q-opt', q.a, pa); mark('#tR .q-opt', q.ra, pr);
+      if (q.type === 'tt') why = (pa === q.a ? '答案 ✓' : '答案 ✗') + '　' + (pr === q.ra ? '理由 ✓' : '理由 ✗') + (ok ? '' : '。兩個都對才算過關；看看上面標 ✗ 的是哪一個。');
+    }
+    if (inp) inp.disabled = true;
+    const cur = TS.get(id), streak = ok ? (cur.streak || 0) + 1 : 0, n = (cur.n || 0) + 1, miss = ok ? 0 : (cur.miss || 0) + 1;
+    const nowPass = !cur.passed && streak >= PASS;
+    TS.set(id, { ...cur, streak, n, miss, wrongN: (cur.wrongN || 0) + (ok ? 0 : 1), passed: cur.passed || nowPass, passAt: nowPass ? new Date().toISOString() : cur.passAt, passN: nowPass ? n : cur.passN });
+    if (!ok) {
+      let given, right, kind;
+      if (q.type === 'num') { given = inp.value.trim(); right = fmtPlain(q.ans) + (q.unit ? ' ' + q.unit : ''); kind = '數值錯'; }
+      else {
+        given = strip(q.opts[pa]) + (q.type === 'tt' ? '／理由：' + strip(q.ropts[pr]) : '');
+        right = strip(q.opts[q.a]) + (q.type === 'tt' ? '／理由：' + strip(q.ropts[q.ra]) : '');
+        kind = q.type !== 'tt' ? '答案錯' : pa === q.a ? '答案對、理由錯' : pr === q.ra ? '答案錯、理由對' : '答案和理由都錯';
+      }
+      sendRecord({ kind: 'wrong', task: id, tag: q.tag || id, err: kind, given: given.slice(0, 120), right: right.slice(0, 120), n });
+    }
+    if (!cur.passed || nowPass) sendRecord({ kind: 'prog', task: id, name: t.can, n, streak, passed: !!(cur.passed || nowPass), self: SELF[cur.self] });
+    if (nowPass) sendRecord({ kind: 'pass', task: id, name: t.can, tries: n, self: SELF[cur.self] }, true);
+    const fb = $('#tFb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
+    const wy = [];     // 針對你選錯的那個選項，說明「為什麼不是它」
+    if (!ok && q.type !== 'num') {
+      if (pa !== q.a && q.w && q.w[pa]) wy.push(`<p class="why">你選的答案「${strip(q.opts[pa])}」不對：${q.w[pa]}</p>`);
+      if (q.type === 'tt' && pr !== q.ra && q.rw && q.rw[pr]) wy.push(`<p class="why">你選的理由「${strip(q.ropts[pr])}」不對：${q.rw[pr]}</p>`);
+    }
+    fb.innerHTML = `<b>${ok ? '✓ 答對了！' : '✗ 還差一點'}</b>${why ? `<p>${why}</p>` : ''}${wy.join('')}${!ok && q.type === 'num' ? `<p>正確答案：${fmt(q.ans)}${q.unit ? ' ' + q.unit : ''}</p>` : ''}<p>${q.exp}</p>` +
+      (!ok ? `<div class="rv-box" style="margin-top:8px">📖 這個地方還不穩？<a class="btn warn" href="#/r/${id}?from=${id}">看「${t.id}」複習卡</a>${miss >= 2 ? ' <b>（連錯 ' + miss + ' 題了，建議先複習）</b>' : ''}</div>` : '');
+    const gb = $('#tGo'); gb.disabled = false;
+    if (q.type === 'num') { const r2 = document.createElement('div'); r2.className = 'row'; r2.id = 'tGoRow'; fb.after(r2); r2.appendChild(gb); }
+    fb.scrollIntoView({ block: 'nearest' });
+    if (nowPass) {
+      gb.remove();
+      const i0 = TASKS.indexOf(t), nxt = [...TASKS.slice(i0 + 1), ...TASKS.slice(0, i0)].find(x => !TS.get(x.id).passed);   // 這題的「下一題」（往後找，找不到再從頭找）
+      fb.insertAdjacentHTML('afterend', `<div class="pass-box">🎉 <b>${t.id} 通過！</b><p>作答前你覺得「${SELF[cur.self]}」，實際用了 <b>${n}</b> 題達成連續答對 ${PASS} 題。${n === PASS ? '一次到位，觀念很穩！' : (cur.wrongN || 0) > 0 ? '中間答錯過 ' + (cur.wrongN || 0) + ' 題，但你後來學會了，很棒！' : ''}</p>
+        <div class="row"><a class="btn primary" href="#/check">回檢核總覽</a>${nxt ? `<a class="btn ok" href="#/t/${nxt.id}">下一個：${nxt.id} →</a>` : ''}<button class="btn" id="tMore">再加練一題</button></div></div>`);
+      $('#tMore').onclick = () => viewTask(id);
+    } else { gb.textContent = '下一題 →'; gb.onclick = () => viewTask(id); gb.focus(); }
+    $('.streak', host).outerHTML = `<div class="streak">${Array.from({ length: PASS }, (_, i) => `<i class="${i < streak ? 'on' : ''}"></i>`).join('')}<span>連續答對 ${streak} / ${PASS}${cur.passed || nowPass ? '' : '<small class="muted">　答錯就歸零、重新算</small>'}</span></div>`;
+    updateTop();
+  };
+}
+const fmtPlain = x => String(round(x, 6));
+
+/* ---------- 複習：地圖與卡片 ---------- */
+function viewReviewMap() {
+  let h = `<h2>📖 複習</h2><p class="muted">每個概念一張複習卡：先看「我要會什麼」，再看重點、互動模擬、容易搞錯的地方。讀完按「去做題」檢查自己有沒有真的懂。<br>顏色：<span style="color:var(--good);font-weight:700">綠＝已通過</span>、<span style="color:var(--warn);font-weight:700">黃＝建議先複習</span>。</p>`;
+  CHS.map(c => c.ch).forEach(ch => {
+    h += `<div class="ch-h c${ch === 5 ? 3 : 4}">第 ${ch} 章　${CHS.find(c => c.ch === ch).name}</div>`;
+    SECS.filter(s => s.ch === ch).forEach(sec => {
+      h += `<div class="map-sec"><div class="sec-h"><h3>${sec.name}</h3></div><div class="mp">`;
+      TASKS.filter(t => t.sec === sec.id).forEach(t => {
+        const st = statusOf(t);
+        h += `<a class="${ch === 6 ? 'c4' : ''} ${st.done ? 'done' : st.hint ? 'sugg' : ''}" href="#/r/${t.id}"><span class="id">${t.id}</span><span>${t.can}<br><span class="st ${st.cls}">${st.txt}</span></span></a>`;
+      });
+      h += `</div></div>`;
+    });
+  });
+  $('#view').innerHTML = h;
+}
+const seenRv = new Set();
+function viewCard(id, from) {
+  const t = TASK[id], c = CARDS[id], host = $('#view');
+  if (!t) return go('#/review');
+  const st = statusOf(t), i = TASKS.indexOf(t), prev = TASKS[i - 1], next = TASKS[i + 1];
+  let body = c ? (typeof c.body === 'function' ? c.body() : c.body) : '<p>（這張複習卡還在準備中）</p>';
+  body = body.replace(/\{\{sim:(\w+)(?::(\w+))?\}\}/g, (_, n, m) => `<div class="sim" data-sim="${n}" data-mode="${m || ''}"></div>`);
+  let h = `<div class="rcard"><div class="row" style="margin:0"><a class="btn" href="#/review">← 複習地圖</a><span class="chip ${t.ch === 6 ? 'c4' : ''}">${t.id}｜${secName(t.sec)}</span><span class="st ${st.cls}">${st.txt}</span></div>
+    <h2>我能${t.can}</h2><p class="lc">學習內容 ${t.lc}</p>`;
+  if (from === id) h += `<div class="rv-box">你是從任務 <b>${from}</b> 過來的。看完下面的重點，按最底下的按鈕就能回去繼續做題（連對進度會保留）。</div>`;
+  h += body;
+  if (c && c.traps && c.traps.length) h += `<div class="trap"><b>⚠ 容易搞錯</b><ul>${c.traps.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  if (c && c.quick) h += c.quick.map(([q, a]) => `<details class="qc"><summary>自我檢查：${q}</summary><p>${a}</p></details>`).join('');
+  h += `<div class="card" style="text-align:center"><p style="margin:0 0 8px"><b>讀完了嗎？</b>去做題檢查自己有沒有真的懂。</p><div class="row" style="justify-content:center"><a class="btn ok" href="#/t/${id}">${from === id || st.cls === 'go' || st.hint ? '✅ 我看懂了，回去做題' : '🎯 去做這個概念的題目'}</a></div></div>`;
+  h += `<div class="nav2">${prev ? `<a class="btn" href="#/r/${prev.id}">← ${prev.id} ${prev.can.slice(0, 12)}…</a>` : '<span></span>'}${next ? `<a class="btn" href="#/r/${next.id}">${next.id} ${next.can.slice(0, 12)}… →</a>` : ''}</div></div>`;
+  host.innerHTML = h;
+  $$('.sim[data-sim]', host).forEach(el => { const f = SIMS[el.dataset.sim]; if (f) f(el); else el.innerHTML = '<p class="muted">（模擬準備中）</p>'; });
+  const key = id + '|' + (from || '');
+  if (ident() && !seenRv.has(key)) { seenRv.add(key); sendRecord({ kind: 'rv', task: id, from: from || '' }); }
+}
+
+/* ---------- 路由 ---------- */
+const toTop = () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; };
+function route() {
+  const raw = location.hash.replace(/^#\/?/, ''), [path, qs] = raw.split('?'), parts = path.split('/');
+  const from = qs && (qs.match(/from=([A-Z]\d+)/) || [])[1];
+  window.scrollTo(0, 0);
+  stopAllSounds();                                   // 換頁就停掉模擬裡正在播的聲音
+  if (parts[0] === 'check') viewBoard();
+  else if (parts[0] === 't') viewTask(parts[1]);
+  else if (parts[0] === 'review') viewReviewMap();
+  else if (parts[0] === 'r') viewCard(parts[1], from);
+  else viewHome();
+  updateTop();
+  toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 60);      // 內容換好之後再捲一次（iOS 有時會停在舊的捲動位置）
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', route);
+route();
+flushOutbox();
+
+</script></body></html>
