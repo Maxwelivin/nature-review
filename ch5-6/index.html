@@ -290,13 +290,18 @@ function heatCurveSvg({ marks = true, names = false, w = 440, h = 250 } = {}) {
 /* 粒子模型盒：mols=[{a:['O','H','H'], ...}]，同一個分子的原子擠在一起；原子以顏色區分 */
 const ATC = { H: ['#ffffff', 9], O: ['#e53935', 12], C: ['#424242', 12], N: ['#1e63c4', 12], Cl: ['#43a047', 13], Na: ['#8e44ad', 13], He: ['#f6c343', 10], K: ['#9c7bd8', 13], X: ['#f39c12', 12], Y: ['#16a085', 12], Z: ['#7f8c8d', 12] };
 function atomBall(cx, cy, el) { const [c, r] = ATC[el] || ['#999', 11]; return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="#333" stroke-width="1.4"/>`; }
-function molSvg(atoms, cx, cy) {         // 小分子：最多 3 個原子，中間那個放中央
-  const n = atoms.length, lay = n === 1 ? [[0, 0]] : n === 2 ? [[-9, 0], [9, 0]] : [[-15, 4], [0, -4], [15, 4]];
-  const ord = n === 3 ? [atoms[1], atoms[0], atoms[2]] : atoms;
-  return ord.map((el, i) => atomBall(cx + lay[i][0], cy + lay[i][1], el)).join('');
+function molSvg(atoms, cx, cy) {         // 小分子：最多 3 個原子；3 原子時 atoms[1] 是中心原子
+  const n = atoms.length;
+  if (n === 1) return atomBall(cx, cy, atoms[0]);
+  if (n === 2) return atomBall(cx - 9, cy, atoms[0]) + atomBall(cx + 9, cy, atoms[1]);
+  const mid = atoms[1];
+  if (mid === 'C') return atomBall(cx - 17, cy, atoms[0]) + atomBall(cx + 17, cy, atoms[2]) + atomBall(cx, cy, mid);   // CO2：直線形
+  const d = ATC[mid][1] + ATC[atoms[0]][1] - 5, a = (mid === 'O' && atoms[0] === 'O' ? 117 : 104.5) / 2 * Math.PI / 180;   // 水、臭氧：彎曲形
+  const dx = d * Math.sin(a), dy = d * Math.cos(a), y0 = cy - dy / 2;
+  return atomBall(cx - dx, y0 + dy, atoms[0]) + atomBall(cx + dx, y0 + dy, atoms[2]) + atomBall(cx, y0, mid);
 }
 function particleBox(mols, { w = 160, h = 130, label = '' } = {}) {
-  const cols = Math.max(2, Math.min(3, Math.floor((w - 20) / 56))), rows = Math.ceil(mols.length / cols), cw = (w - 20) / cols, rh = (h - (label ? 30 : 16)) / Math.max(rows, 2);   // 3 原子分子約 54px 寬，欄寬不夠就改 2 欄
+  const cols = Math.max(2, Math.min(3, Math.floor((w - 20) / 64))), rows = Math.ceil(mols.length / cols), cw = (w - 20) / cols, rh = (h - (label ? 30 : 16)) / Math.max(rows, 2);   // 直線形 CO2 約 58px 寬，欄寬不夠就改 2 欄
   let s = `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="10" fill="#fbfdff" stroke="#9fb3c8" stroke-width="2"/>`;
   mols.forEach((m, i) => { const r = Math.floor(i / cols), c = i % cols; s += molSvg(m, 10 + cw * (c + .5) + (cols > 2 ? (r % 2 ? 8 : -4) : 0), 10 + rh * (r + .5)); });
   if (label) s += text(w / 2, h - 6, label, 'k', 14, 'middle', 'font-weight="700"');
